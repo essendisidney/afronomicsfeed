@@ -1264,55 +1264,7 @@
    "date": "2026-09-30",
    "baseline": true,
    "first_seen_at": null
-  },
-  {
-   "key": "bonds:waemu:2026-09-29:niger",
-   "kind": "bonds",
-   "market": "waemu",
-   "date": "2026-09-29",
-   "baseline": true,
-   "first_seen_at": null
-  },
-  {
-   "key": "bonds:waemu:2026-09-29:cote-divoire",
-   "kind": "bonds",
-   "market": "waemu",
-   "date": "2026-09-29",
-   "baseline": true,
-   "first_seen_at": null
-  },
-  {
-   "key": "bonds:morocco:2026-09-29",
-   "kind": "bonds",
-   "market": "morocco",
-   "date": "2026-09-29",
-   "baseline": true,
-   "first_seen_at": null
-  },
-  {
-   "key": "bonds:egypt:2026-09-29",
-   "kind": "bonds",
-   "market": "egypt",
-   "date": "2026-09-29",
-   "baseline": true,
-   "first_seen_at": null
-  },
-  {
-   "key": "bills:malawi:2026-09-29",
-   "kind": "bills",
-   "market": "malawi",
-   "date": "2026-09-29",
-   "baseline": true,
-   "first_seen_at": null
-  },
-  {
-   "key": "bills:egypt:2026-09-29",
-   "kind": "bills",
-   "market": "egypt",
-   "date": "2026-09-29",
-   "baseline": true,
-   "first_seen_at": null
   }
  ],
- "updated_at": "2026-11-27T22:48:20+00:00"
+ "updated_at": "2026-11-28T22:56:56+00:00"
 }

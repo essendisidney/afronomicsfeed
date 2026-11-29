@@ -25,8 +25,8 @@ teaser:
 gated: false
 urgency: file
 minutes: 2
-fileFor: "Anyone in Kenya applying for Quickmart shares before today's deadline"
-soWhat: "The rules in the offer announcement decide how much you can apply for, how you apply, and what happens to your money between today and 12 November. They are the same for every applicant."
+fileFor: "Anyone in Kenya applying for Quickmart shares before the 30 October deadline"
+soWhat: "The rules in the offer announcement decide how much you can apply for, how you apply, and what happens to your money between 30 October and 12 November. They are the same for every applicant."
 unknowns:
   - "How many shares have been applied for so far: the offer announcement sets no interim update, and results are due on 6 November."
   - "How shares will be shared out if the offer is oversubscribed: the announcement says allocations are notified on 6 November but does not set out how shares are allocated."

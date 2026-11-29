@@ -7,7 +7,8 @@ Fails (exit 1, with every problem listed) if the draft:
   - prints a number that is not one of the lead's figures (data/story_leads.json), or a plain count, year or date;
   - tells the reader to buy, sell or invest, or promises a return;
   - leaves out "Information, not advice", the lead's tool link, or a source;
-  - runs past 600 words, or is not a brief.
+  - runs past 600 words, or is not a brief;
+  - says "today", "this week" or the like in its title, summary, teaser or "file for" lines instead of the date.
 
 Every figure a story may print is worked out by scripts/story_finder.py from the publishers' own data, so a number
 that is not there is either a typo or an invention, and neither is published.
@@ -28,6 +29,7 @@ ADVICE = re.compile(
     r"\b(you should|we recommend|consider) (buy|sell|invest|switch|move)\w*|\b(buy|sell) now\b|\bguarantee\w*\b|\brisk[- ]free\b|\bsure bet\b|\bcan(?:not|'t) lose\b",
     re.I,
 )
+RELATIVE = re.compile(r"\b(today|tonight|tomorrow|yesterday|this (?:morning|afternoon|evening|week)|next week|last week)\b", re.I)
 MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December"
 DATE = re.compile(rf"\b\d{{1,2}} (?:{MONTHS})(?: \d{{4}})?\b|\b(?:{MONTHS}) \d{{4}}\b|\b\d{{4}}-\d{{2}}-\d{{2}}\b|\b\d{{4}}_\dQ\b")
 
@@ -72,6 +74,12 @@ def check(path: Path, lead: dict) -> list[str]:
     readable = re.sub(r'^\s*(?:url|date|asOf|minutes):.*$', "", front, flags=re.M) + "\n" + readable
     for m in ADVICE.finditer(readable):
         problems.append(f"advice or a promise: “{m.group(0)}”")
+    # Reader-facing lines stay on the site for months: "today" there is wrong from tomorrow (tests/site/test_dated_wording.py).
+    for line in re.findall(r'^(?:title|summary|fileFor|soWhat):\s*(.*)$|^\s+- "(.*)"$', front, re.M):
+        text = next((t for t in line if t), "")
+        m = RELATIVE.search(text)
+        if m:
+            problems.append(f"“{m.group(0)}” in a headline or summary line; write the date instead")
     ok = allowed_numbers(lead)
     text = DATE.sub(" ", readable)
     for raw in NUMBER.findall(text):

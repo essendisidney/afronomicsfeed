@@ -75,7 +75,7 @@ sources:
     url: "https://www.umoatitres.org/fr/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-senegal-du-09-10-2026/"
     date: "2026-10-09"
 asOf: "2026-10-26"
-summary: "Senegal has an IMF staff deal and a plan to renegotiate what it owes abroad, while keeping CFA franc debt out of it. The dated ladder from the 2024 audit to today, what is done and what is pending, and what Senegal's own XOF auctions have looked like since."
+summary: "Senegal has an IMF staff deal and a plan to renegotiate what it owes abroad, while keeping CFA franc debt out of it. The dated ladder from the 2024 audit to the date of this brief, what is done and what is pending, and what Senegal's own XOF auctions have looked like since."
 teaser:
   - "IMF staff agreed a 36-month programme of about USD 2.2bn on 1 September 2026; the Executive Board date is not yet published."
   - "S&P cut Senegal's foreign-currency rating to CC on 4 September, a week after Moody's cut to Caa2."

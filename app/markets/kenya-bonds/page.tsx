@@ -14,6 +14,7 @@ import { auctionCurve, loadBonds, yearsToMaturity } from "@/lib/data/kenya-bonds
 import { site } from "@/lib/site";
 import { fitDescription } from "@/lib/seo";
 import { FullHistoryLink } from "@/components/data/FullHistoryLink";
+import { PilotOffer } from "@/components/data/PilotOffer";
 import { xlsxHref } from "@/lib/downloads-core";
 import { ActionTile } from "@/components/ui/Card";
 
@@ -84,6 +85,7 @@ export default function KenyaBondsPage() {
               Excel workbook
             </a>
           </p>
+          <PilotOffer next="/markets/kenya-bonds" />
         </>
       }
     >

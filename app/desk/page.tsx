@@ -9,7 +9,9 @@ import { loadKenyaRates } from "@/lib/data/kenya-rates";
 import { loadHealth } from "@/lib/data/health";
 import { loadLatency } from "@/lib/data/latency";
 import { renderTime } from "@/lib/data/fetcher";
-import { rpc } from "@/lib/store";
+import { rpc, rpcRead } from "@/lib/store";
+import { loadLiveOps } from "@/lib/data/ops-live";
+import { billIndexLatest } from "@/lib/data/bill-index";
 import { moneyLabel } from "@/lib/billing/plans";
 import { DeskKey } from "./DeskKey";
 import { OwnerDevice } from "./OwnerDevice";
@@ -30,6 +32,8 @@ import { PilotsPanel } from "./PilotsPanel";
 import { ContentPanel, type Campaign } from "./ContentPanel";
 import { SignalsPanel, type Signals } from "./SignalsPanel";
 import { HealthPanel, type Freshness } from "./OpsPanels";
+import { AnalysisPanel } from "./AnalysisPanel";
+import { captureGaps, captureNeeds, insights as buildInsights, marketPulse, timelinessMissed, type Seen } from "./analysis-core";
 import {
   inboxFallback,
   inboxFromRaw,
@@ -194,6 +198,7 @@ function Ref({ id, title, note, open, children }: { id: string; title: string; n
 /** Five tabs, one job each. Server-rendered from ?tab=, so every tab is a plain link and works without JavaScript. */
 const TABS = [
   { id: "today", label: "Today", note: "Three numbers and what needs you" },
+  { id: "analysis", label: "Analysis", note: "What changed, capture health, markets, funnel" },
   { id: "treasury", label: "Treasury Desk", note: "The 60 targets, paying institutions, packs due" },
   { id: "people", label: "People", note: "Who signed up, and readers" },
   { id: "money", label: "Money and pilots", note: "Payments, keys, funnel" },
@@ -225,7 +230,8 @@ export default async function DeskPage({ searchParams }: { searchParams: Promise
 
   // Every desk function at once (each re-checks the key); the page waits for the slowest, not the sum.
   const call = (fn: string, args: Record<string, unknown> = {}) => (preview ? Promise.resolve(null) : rpc(fn, { p_secret: key, ...args }));
-  const [pay, aud, ppl, mon, ref, keyList, fun, rep, tod, inb, sig, fx, pl, trs, invs, bms, hooks] = await Promise.all([
+  const wantOps = tab === "today" || tab === "analysis";
+  const [pay, aud, ppl, mon, ref, keyList, fun, rep, tod, inb, sig, fx, pl, trs, invs, bms, hooks, ops, seenR] = await Promise.all([
     call("af_payments"),
     call("af_desk_audience"),
     call("af_desk_people"),
@@ -243,6 +249,8 @@ export default async function DeskPage({ searchParams }: { searchParams: Promise
     tab === "treasury" || tab === "today" ? call("af_desk_invoices") : Promise.resolve(null),
     tab === "treasury" || tab === "today" ? call("af_desk_benchmarks") : Promise.resolve(null),
     tab === "treasury" ? call("af_desk_webhooks") : Promise.resolve(null),
+    wantOps && !preview ? loadLiveOps() : Promise.resolve(null),
+    wantOps && !preview ? rpcRead("af_timeliness", {}, 900) : Promise.resolve(null),
   ]);
   const payments = value<Payments>(pay);
   const audience = value<Audience>(aud);
@@ -321,12 +329,44 @@ export default async function DeskPage({ searchParams }: { searchParams: Promise
   const setup: { label: string; detail: string }[] = [];
   if (!preview && (missing(tod) || missing(inb))) setup.push({ label: "Apply migration 0040", detail: "supabase/migrations/0040_desk_today.sql: days used, money today, inbox “mark handled”, traffic by campaign" });
   if (!preview && missing(pl)) setup.push({ label: "Apply migration 0047", detail: "supabase/migrations/0047_desk_people_list.sql: the People tab (one row per person who gave us an email)" });
+  if (!preview && (missing(invs) || missing(bms))) setup.push({ label: "Apply migration 0049", detail: "supabase/migrations/0049_benchmarks_invoices.sql: invoices and benchmark uploads on the Treasury tab (not in the database yet)" });
+  if (!preview && missing(hooks)) setup.push({ label: "Apply migration 0050", detail: "supabase/migrations/0050_webhooks.sql: result webhooks for paying institutions (not in the database yet)" });
   if (!preview && missing(fun)) setup.push({ label: "Apply migration 0034", detail: "the funnel, click counts and surveys" });
   if (!process.env.PAID_KEY_SECRET) setup.push({ label: "Set PAID_KEY_SECRET in Vercel", detail: "Paid keys are derived from the Paystack secret until it is set (security review L-5). A fresh 32-byte random value." });
   if (!process.env.DOWNLOAD_SECRET) setup.push({ label: "Set DOWNLOAD_SECRET in Vercel", detail: "Download sessions are signed with a key derived from PAID_KEY_SECRET or the cron secret until it is set." });
   if (!process.env.PAYSTACK_SECRET_KEY) setup.push({ label: "PAYSTACK_SECRET_KEY is not set here", detail: "Checkout and payment checks cannot run on this deployment." });
 
-  const needs = needsToday({
+  // Analysis: capture health, market moves and what changed, from data already loaded above.
+  const pulse = marketPulse(now);
+  const seen = seenR?.ok && Array.isArray(seenR.value) ? (seenR.value as Seen[]) : null;
+  const tl = seen ? timelinessMissed(seen, pulse) : null;
+  const gaps = captureGaps(desk.views_by_day, now, desk.views_by_day.map((d) => d.day).sort()[0] ?? weekAgoDay);
+  const idx = billIndexLatest();
+  const mw7 = money?.windows.find((w) => w.days === 7);
+  const mw30 = money?.windows.find((w) => w.days === 30);
+  const insightList = buildInsights({
+    now,
+    ops,
+    gaps,
+    pulse,
+    timeliness: tl,
+    fxLastDay: desk.fx_last_day,
+    wireLast: desk.wire_last,
+    views7d: desk.views_7d,
+    viewsPrev7d: desk.views_prev_7d,
+    people7d: people?.people_7d ?? null,
+    peoplePrev7d: people?.people_prev_7d ?? null,
+    actions: people?.actions_7d ?? [],
+    actionLabel: ACTION_LABEL,
+    subscribers7d: desk.subscribers_7d,
+    unsubscribed7d: desk.unsubscribed_7d,
+    payments7d: mw7?.payments ?? successes.filter((p) => Date.parse(p.paid_at) >= now - 7 * DAY).length,
+    payments30d: mw30?.payments ?? successes.filter((p) => Date.parse(p.paid_at) >= now - 30 * DAY).length,
+    index: idx ? { value: idx.latest.value, bpsWeek: idx.bpsWeek, bpsMonth: idx.bpsMonth, date: idx.latest.date } : null,
+  });
+  const lastViewDay = desk.views_by_day.filter((d) => d.views > 0).map((d) => d.day).sort().at(-1) ?? null;
+
+  const needs = [...captureNeeds(insightList), ...needsToday({
     payments: payments?.recent ?? [],
     inbox,
     setup,
@@ -339,7 +379,7 @@ export default async function DeskPage({ searchParams }: { searchParams: Promise
           targetsDue: treasury.targets.filter((t): t is typeof t & { next_date: string } => Boolean(t.next_date) && !["won", "lost"].includes(t.stage)),
         }
       : undefined,
-  });
+  })];
 
   // Content: the last 7 days of stories and LinkedIn posts, and what each campaign brought.
   const stories = readStoryLog(weekAgoDay);
@@ -409,6 +449,25 @@ export default async function DeskPage({ searchParams }: { searchParams: Promise
           <TodayPanel figures={todayFigures} needs={needs} />
           <Inbox items={inbox} now={now} canHandle={Boolean(rawInbox)} />
         </div>
+      ) : null}
+
+      {tab === "analysis" ? (
+        <AnalysisPanel
+          now={now}
+          insights={insightList}
+          ops={ops}
+          gaps={gaps}
+          pulse={pulse}
+          capture={{ fxLastDay: desk.fx_last_day, wireLast: desk.wire_last, wire24h: desk.wire_24h, lastViewDay, timelinessLatest: tl?.latestEntry ?? null, timelinessMissed: tl?.missed ?? [] }}
+          funnel={[
+            { label: "Readers", value: mw30?.people ?? null },
+            { label: "Newsletter sign-ups", value: mw30?.newsletter_signups ?? null },
+            { label: "Alert sign-ups", value: mw30?.alert_signups ?? null },
+            { label: "Pricing page readers", value: mw30?.buying_page_people ?? null },
+            { label: "Checkouts and leads", value: mw30 ? mw30.checkouts + mw30.leads + mw30.enquiries : null },
+            { label: "Payments", value: mw30?.payments ?? null },
+          ]}
+        />
       ) : null}
 
       {tab === "treasury" ? (

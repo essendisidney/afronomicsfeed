@@ -15,7 +15,7 @@ labels:
   - Analysis
   - Opinion
 asOf: "2026-10-15"
-summary: "In April 2024 the 364-day Treasury bill paid 16.99%. At today's auction it paid 9.04%. On KES 500,000, that is KES 72,009 a year after tax then and KES 38,308 now. The CBK cut its rate from 13% to 8.75%, and savers moved to money market funds, which have grown from KES 171 billion to KES 460 billion in two years."
+summary: "In April 2024 the 364-day Treasury bill paid 16.99%. At the 15 October 2026 auction it paid 9.04%. On KES 500,000, that is KES 72,009 a year after tax then and KES 38,308 now. The CBK cut its rate from 13% to 8.75%, and savers moved to money market funds, which have grown from KES 171 billion to KES 460 billion in two years."
 desk: "Afronomics Markets Desk"
 disclosure: "Afronomics and its founder hold no Kenyan Treasury bills and no units in any money market fund."
 sources:
@@ -144,7 +144,7 @@ forYou:
   - "If you borrow: average bank lending rates fell from 17.2% in November 2024 to 14.4% in September 2026, as the CBK cut its rate."
 ---
 
-In April 2024 Kenya's 364-day Treasury bill paid 16.99% a year. At today's auction it paid 9.04%.
+In April 2024 Kenya's 364-day Treasury bill paid 16.99% a year. At the 15 October 2026 auction it paid 9.04%.
 
 On KES 500,000 that is the difference between keeping KES 72,009 a year after tax and keeping KES 38,308. The saver's income from the same bill has nearly halved.
 

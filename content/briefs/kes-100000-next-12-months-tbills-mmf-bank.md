@@ -40,7 +40,7 @@ sources:
     url: "https://www.centralbank.go.ke/2026/09/07/next-mpc-meeting-5/"
     date: "2026-09-07"
 asOf: "2026-10-13"
-summary: "Kenya's one-year Treasury bill locks in 9.04% today; a money market fund floats with the market. We ran three paths for rates to October 2027 and worked out what each option would leave a saver with KES 100,000 after tax. Scenarios, not advice."
+summary: "Kenya's one-year Treasury bill locked in 9.04% as of 13 October 2026; a money market fund floats with the market. We ran three paths for rates to October 2027 and worked out what each option would leave a saver with KES 100,000 after tax. Scenarios, not advice."
 teaser:
   - "The average savings account leaves KES 3,009 a year after tax on KES 100,000; the one-year bill, about KES 7,680."
   - "If rates fall back to April's low, locking the bill beats rolling three-month bills by KES 558."

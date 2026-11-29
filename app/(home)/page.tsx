@@ -85,10 +85,22 @@ export default async function TodayPage() {
 
   return (
     <div>
-      <h1 className="sr-only">Afronomics Today: Africa&rsquo;s dated record of what money did, why it happened, and what happened next</h1>
       <SectionNav sections={sections} label="Today's sections" />
 
       <div className="mx-auto max-w-7xl px-4 pb-4 pt-1 sm:px-6 sm:pt-4">
+        {/* What this is and who pays for it, in two lines, before any figure. */}
+        <header className="mb-2 border-b border-rule pb-3 pt-2">
+          <h1 className="font-serif text-[1.55rem] leading-tight text-ink text-balance sm:text-[1.9rem]">
+            African money, from the source, with the date on every number.
+          </h1>
+          <p className="mt-1.5 max-w-3xl text-[14.5px] leading-6 text-ink-soft">
+            Treasury bills, bonds, currencies and savings rates read from central banks and fund managers, plus a public record of every forecast we make. Free to read.{" "}
+            <Link href={institutionalPilot.href} className="font-semibold text-forest underline underline-offset-2 hover:text-ink" data-track="pricing_cta_click">
+              Banks, SACCOs and funds: try the data free for {institutionalPilot.days} days
+            </Link>
+            .
+          </p>
+        </header>
         {/* One line that never wraps (both parts nowrap and short), so its height is the same before and after the fonts load. */}
         <p className="t-label flex items-center justify-between gap-3 whitespace-nowrap text-muted sm:justify-start">
           <span>

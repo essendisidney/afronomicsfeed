@@ -1,5 +1,5 @@
 ---
-title: "Quickmart's share offer closes at 5pm today: 500 shares minimum at KES 7.50, and no withdrawals"
+title: "Quickmart's share offer closes at 5pm on 30 October: 500 shares minimum at KES 7.50, and no withdrawals"
 date: "2026-10-30"
 authors:
   - "Afronomics Desk"
@@ -17,7 +17,7 @@ topics:
 institutions:
   - cma
   - nse
-summary: "Quickmart's offer of 2,000,000,000 existing shares at KES 7.50 closes at 5:00 pm today, 30 October 2026. The minimum is 500 shares, then multiples of 100; applications cannot be withdrawn; and if buyers take less than 75% of the shares the offer does not go ahead and the money is refunded without interest. Results are due on 6 November and trading on 12 November."
+summary: "Quickmart's offer of 2,000,000,000 existing shares at KES 7.50 closes at 5:00 pm on 30 October 2026. The minimum is 500 shares, then multiples of 100; applications cannot be withdrawn; and if buyers take less than 75% of the shares the offer does not go ahead and the money is refunded without interest. Results are due on 6 November and trading on 12 November."
 teaser:
   - "The minimum application is 500 shares at KES 7.50, then multiples of 100 shares."
   - "Applications are irrevocable: once in, they cannot be withdrawn or changed without the company's written consent."

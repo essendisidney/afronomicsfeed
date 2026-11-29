@@ -60,7 +60,15 @@ export async function POST(request: Request) {
     p_message: `30-day pilot request (self-serve). Markets: ${marketText}. Would pay for next: ${nextText}.${localText}`,
     p_source: `pilot:${str("source", 150) || "/data/frontier-local-debt"}`,
   });
-  if (!lead.ok) console.log(`[pilot] lead not stored: ${redactEmails(lead.reason)} ${JSON.stringify({ domain: emailDomain(email), organisation, markets, next })}`);
+  // Not saved (database down, 11–28 Nov 2026): say so, as the sign-up and enquiry forms do, rather than "pending"
+  // for a request nobody can see.
+  if (!lead.ok) {
+    console.log(`[pilot] lead not stored: ${redactEmails(lead.reason)} ${JSON.stringify({ domain: emailDomain(email), organisation, markets, next })}`);
+    return Response.json(
+      { ok: false, reason: `We could not save your request just now. Please try again in a minute, or write to ${site.contactEmail}.` } satisfies PilotResult,
+      { status: 503 },
+    );
+  }
   // af_lead returns false when this address has already sent five enquiries today: no new deal, no new key.
   if (lead.ok && lead.value === false) return Response.json({ ok: true, status: "duplicate", email } satisfies PilotResult);
 

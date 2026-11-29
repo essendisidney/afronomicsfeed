@@ -6,7 +6,7 @@
   "failed": 0,
   "late": 9,
   "gap": 1,
-  "ok": 29
+  "ok": 30
  },
  "items": [
   {
@@ -280,6 +280,15 @@
    "link": "/rates/policy"
   },
   {
+   "area": "Site",
+   "name": "Visit and sign-up records",
+   "status": "ok",
+   "detail": "Visits are being recorded.",
+   "latest": null,
+   "due_by": null,
+   "link": null
+  },
+  {
    "area": "T-bill auctions",
    "name": "Egypt",
    "status": "ok",
@@ -363,45 +372,39 @@
  ],
  "workflows": [
   {
-   "name": "African auctions",
-   "result": "failure",
-   "day": "2026-11-28",
-   "failures_in_row": 24
-  },
-  {
-   "name": "IndexNow",
-   "result": "failure",
-   "day": "2026-11-28",
-   "failures_in_row": 12
-  },
-  {
    "name": "Morning note",
    "result": "failure",
    "day": "2026-11-27",
-   "failures_in_row": 9
+   "failures_in_row": 8
+  },
+  {
+   "name": "Reader tests",
+   "result": "failure",
+   "day": "2026-11-29",
+   "failures_in_row": 5
   },
   {
    "name": "Documents",
    "result": "failure",
    "day": "2026-11-23",
-   "failures_in_row": 2
+   "failures_in_row": 1
   },
   {
    "name": "Index release",
    "result": "failure",
    "day": "2026-11-23",
-   "failures_in_row": 2
-  },
-  {
-   "name": "Weekly edition snapshot",
-   "result": "failure",
-   "day": "2026-11-23",
-   "failures_in_row": 2
+   "failures_in_row": 1
   },
   {
    "name": "Kenya quick check",
    "result": "failure",
    "day": "2026-11-26",
+   "failures_in_row": 1
+  },
+  {
+   "name": "Weekly edition snapshot",
+   "result": "failure",
+   "day": "2026-11-23",
    "failures_in_row": 1
   },
   {
@@ -411,21 +414,33 @@
    "failures_in_row": 0
   },
   {
+   "name": "African auctions",
+   "result": "success",
+   "day": "2026-11-29",
+   "failures_in_row": 0
+  },
+  {
+   "name": "Calls ledger",
+   "result": "success",
+   "day": "2026-11-29",
+   "failures_in_row": 0
+  },
+  {
    "name": "Forecast ledger",
    "result": "success",
    "day": "2026-11-28",
    "failures_in_row": 0
   },
   {
-   "name": "Remittance prices",
+   "name": "IndexNow",
    "result": "success",
-   "day": "2026-11-15",
+   "day": "2026-11-29",
    "failures_in_row": 0
   },
   {
    "name": "Site QA",
    "result": "success",
-   "day": "2026-11-28",
+   "day": "2026-11-29",
    "failures_in_row": 0
   }
  ]

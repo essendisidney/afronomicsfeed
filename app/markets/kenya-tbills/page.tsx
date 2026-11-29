@@ -17,6 +17,7 @@ import { tbillAnswers } from "@/lib/seo/answers";
 import { site } from "@/lib/site";
 import { fitDescription, fitTitle } from "@/lib/seo";
 import { FullHistoryLink } from "@/components/data/FullHistoryLink";
+import { PilotOffer } from "@/components/data/PilotOffer";
 import { xlsxHref } from "@/lib/downloads-core";
 import { ActionTile } from "@/components/ui/Card";
 import { Change } from "@/components/rates/Change";
@@ -96,6 +97,7 @@ export default function KenyaTbillsPage() {
               Excel workbook
             </a>
           </p>
+          <PilotOffer next="/markets/kenya-tbills" />
         </>
       }
     >

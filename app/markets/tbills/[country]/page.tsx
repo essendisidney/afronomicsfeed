@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { FullHistoryLink } from "@/components/data/FullHistoryLink";
+import { PilotOffer } from "@/components/data/PilotOffer";
 import { xlsxHref } from "@/lib/downloads-core";
 import { AlertButton } from "@/components/ui/AlertButton";
 import { CiteBlock } from "@/components/ui/CiteBlock";
@@ -95,6 +96,7 @@ export default async function BillMarketPage({ params }: Props) {
                 Excel workbook
               </a>
             </p>
+            <PilotOffer next={`/markets/tbills/${market.slug}`} />
           </>
         ) : null
       }

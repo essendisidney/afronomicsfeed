@@ -1,7 +1,7 @@
 "use client";
 
-import { usePathname } from "next/navigation";
 import { useSyncExternalStore } from "react";
+import { institutionalPilot } from "@/lib/billing/ratecard";
 import { FLAG_COOKIE, fullHistoryHref } from "@/lib/downloads-core";
 
 /** Whether this browser has a download session (the script-readable flag set next to the HttpOnly session cookie). */
@@ -17,20 +17,20 @@ function signedIn() {
 const subscribe = () => () => {};
 
 /**
- * The link next to a CSV download: "Full history CSV" for a key holder signed in on /downloads, otherwise
- * "Full history: sign in with your key". Server-rendered as the sign-in link (pages stay static), switched on the
+ * The link next to a CSV download: "Full history CSV" for a key holder signed in on /downloads, otherwise the free
+ * pilot ("Full history: free 30-day pilot", counted as pricing_cta_click). It used to say "sign in with your key",
+ * which reads as a dead end to anyone without one; key holders sign in from the PilotOffer line or /downloads. Server-rendered as the sign-in link (pages stay static), switched on the
  * client. The flag grants nothing: the CSV route checks the signed HttpOnly session itself.
  */
 export function FullHistoryLink({ csv, className = "text-forest underline underline-offset-2" }: { csv: string; className?: string }) {
   const on = useSyncExternalStore(subscribe, signedIn, () => false);
-  const pathname = usePathname() ?? "/";
   return on ? (
     <a href={fullHistoryHref(csv)} download className={className}>
       Full history CSV
     </a>
   ) : (
-    <a href={`/downloads?next=${encodeURIComponent(pathname)}`} className={className} rel="nofollow">
-      Full history: sign in with your key
+    <a href={institutionalPilot.href} className={className} data-track="pricing_cta_click">
+      Full history: free {institutionalPilot.days}-day pilot
     </a>
   );
 }

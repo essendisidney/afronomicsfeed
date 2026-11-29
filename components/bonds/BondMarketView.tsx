@@ -15,6 +15,7 @@ import { bondAuctionPath } from "./auction";
 import { bondFacts, longDate, millions, shortName, tableOrder, tenorText, todayIso, type Issuer } from "./stats";
 import { ActionTile } from "@/components/ui/Card";
 import { FullHistoryLink } from "@/components/data/FullHistoryLink";
+import { PilotOffer } from "@/components/data/PilotOffer";
 import { MARKETS_CARD_ALT, shareImage } from "@/lib/share-image";
 
 const TABLE_LIMIT = 100;
@@ -95,6 +96,7 @@ export function BondMarketView({ market, rows, updatedAt, issuer = null, issuers
           <p className="mt-2 px-1 text-[13px] font-medium">
             <FullHistoryLink csv={n.csv} />
           </p>
+          <PilotOffer next={`/markets/bonds/${market.slug}`} />
         </>
       }
     >

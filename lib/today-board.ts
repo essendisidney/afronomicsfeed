@@ -61,8 +61,14 @@ function cbr(): BoardTile | null {
   };
 }
 
+/** Days a daily-published yield can stay exactly the same before we treat the manager's page as not current (the same rule as scripts/data_health.py). */
+const FUND_STALE_DAYS = 7;
+const daysApart = (a: string, b: string) => Math.round((Date.parse(`${a.slice(0, 10)}T00:00:00Z`) - Date.parse(`${b.slice(0, 10)}T00:00:00Z`)) / 86_400_000);
+
 function topFund(): BoardTile | null {
-  const top = fundLeague()[0];
+  // The headline figure must be current: a fund whose daily yield has not moved for a week is skipped here (it stays in
+  // the full table, flagged by data health), and monthly fact-sheet averages are allowed to stand for their month.
+  const top = fundLeague().find((f) => f.basis != null || daysApart(f.readOn, f.unchangedSince) < FUND_STALE_DAYS);
   if (!top) return null;
   return {
     id: "mmf",

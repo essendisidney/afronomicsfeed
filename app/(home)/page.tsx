@@ -36,6 +36,9 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: homeTitle, description: fitDescription(homeDescription, 200) },
 };
 
+/** Days after which a story stops leading Today if there are data moves to lead with instead. */
+const LEAD_STALE_DAYS = 10;
+
 const todayFmt = new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "Africa/Nairobi" });
 
 /**
@@ -51,7 +54,11 @@ export default async function TodayPage() {
   const tiles = numbersThatMoved();
   const receipts = visibleReceipts();
   // Rotation (lib/rotation.ts): the lead, the rows and the tools take turns every 3 hours, Nairobi time.
-  const lead = pickLead(receipts, now);
+  const picked = pickLead(receipts, now);
+  // A story older than LEAD_STALE_DAYS no longer leads Today when the week's data moves can lead instead: the page
+  // opens on what changed, and the story stays in its topic row with its date. Nothing is hidden, only reordered.
+  const pickedAge = picked ? Math.floor((now + 3 * 3_600_000) / 86_400_000) - Math.floor(Date.parse(`${picked.date.slice(0, 10)}T00:00:00Z`) / 86_400_000) : 0;
+  const lead = picked && (pickedAge <= LEAD_STALE_DAYS || moves.length === 0) ? picked : null;
   const rows = frontPageRows(lead?.slug ?? null, receipts, now);
   const homeTools = rotate(tools.filter((t) => t.home), slotOf(now));
   const ledger = loadLedger();
@@ -66,7 +73,7 @@ export default async function TodayPage() {
 
   const sections: SectionLink[] = [
     { id: "today", label: "Today" },
-    { id: "top-story", label: "Top story" },
+    { id: "top-story", label: lead ? "Top story" : "What changed" },
     ...rows.map((r) => ({ id: r.anchor, label: r.chip })),
     { id: "tools", label: "Tools" },
     { id: "morning", label: "The Morning" },
@@ -137,12 +144,12 @@ export default async function TodayPage() {
         </section>
 
         <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
-          <section id="top-story" aria-label="Top story" className="min-w-0 scroll-mt-28 lg:col-span-8">
+          <section id="top-story" aria-label={lead ? "Top story" : "What changed this week"} className={`min-w-0 scroll-mt-28 ${lead ? "lg:col-span-8" : "lg:col-span-12"}`}>
             {lead ? (
               <LeadStory r={lead} now={now} />
             ) : (
               <div className="rounded-2xl border border-rule bg-surface px-5 py-2 sm:px-6">
-                <h2 className="t-h2 pt-4 text-ink">What changed</h2>
+                <h2 className="t-h2 pt-4 text-ink">What changed this week</h2>
                 {changed}
               </div>
             )}

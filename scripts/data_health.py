@@ -255,9 +255,40 @@ def workflows() -> list[dict]:
     return sorted(out.values(), key=lambda w: (-w["failures_in_row"], w["name"]))
 
 
+SUPABASE_URL = "https://ugjpcybhqwvzidcbqpik.supabase.co"
+PUBLISHABLE_KEY = "sb_publishable_pytbevd21MRA9Vgasf0TLw_kAugNejO"  # the public key in lib/store.ts
+
+
+def recording(previous: list[dict]) -> list[dict]:
+    """Is the site's database answering and counting visits? From 11 to 28 Nov 2026 it was offline: the site stayed up,
+    but no visit, sign-up or pilot request was saved, and nothing said so for 18 days. Two days with no visit recorded
+    (the site sees dozens a day) or no answer at all is flagged on the next data run. Only inside GitHub Actions, so
+    tests and local runs make no network call; elsewhere the last known state is kept."""
+    if not os.environ.get("GITHUB_ACTIONS"):
+        return [x for x in previous if x.get("area") == "Site"]
+    url = (os.environ.get("SUPABASE_URL") or SUPABASE_URL).rstrip("/")
+    key = PUBLISHABLE_KEY
+    req = urllib.request.Request(
+        f"{url}/rest/v1/rpc/af_traffic", data=json.dumps({"p_days": 2}).encode(), method="POST",
+        headers={"apikey": key, "Authorization": f"Bearer {key}", "Content-Type": "application/json"},
+    )
+    name = "Visit and sign-up records"
+    try:
+        with urllib.request.urlopen(req, timeout=20) as r:
+            rows = json.load(r)
+    except Exception as e:
+        print(f"recording: database not answering ({e})")
+        return [item("Site", name, "failed", "The site's database is not answering: visits, sign-ups and pilot requests are not being saved.")]
+    views = int((rows[0] if isinstance(rows, list) and rows else {}).get("views") or 0)
+    if views == 0:
+        return [item("Site", name, "failed", "No visit recorded in the last two days: the counter or the database has stopped.")]
+    return [item("Site", name, "ok", "Visits are being recorded.")]
+
+
 def main() -> int:
     today = datetime.now(NAIROBI).date()
-    items = bills(today) + bonds(today) + funds(today) + policy(today) + others(today)
+    before = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
+    items = bills(today) + bonds(today) + funds(today) + policy(today) + others(today) + recording(before.get("items", []))
     order = {"failed": 0, "late": 1, "gap": 2, "ok": 3}
     items.sort(key=lambda x: (order[x["status"]], x["area"], x["name"]))
     summary = {s: sum(1 for x in items if x["status"] == s) for s in order}

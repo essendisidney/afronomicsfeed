@@ -1,6 +1,7 @@
 import { SectionTitle } from "@/components/data/parts";
 import { Scorecard } from "./Scorecard";
-import { AddWebhook, CopyLink, CreateInvoice, StopWebhook, GrantEntitlement, LoadTargets, MarkInvoicePaid, MarkPack, RenameOrg, ReviewBenchmark, SetKraPin, STAGES, UpdateTarget } from "./TreasuryActions";
+import { AddWebhook, CopyLink, CreateInvoice, StopWebhook, GrantEntitlement, LoadTargets, MarkInvoicePaid, MarkPack, RenameOrg, ReviewBenchmark, SetKraPin, UpdateTarget } from "./TreasuryActions";
+import { STAGES } from "./treasury-stages";
 
 export type Treasury = {
   period: string;

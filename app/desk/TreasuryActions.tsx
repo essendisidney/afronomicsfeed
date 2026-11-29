@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent, type ReactNode } from "react";
+import { STAGES } from "./treasury-stages";
 import { useRouter } from "next/navigation";
 
 /** Posts a Treasury Desk action to /desk/actions, then refreshes the server-rendered desk. */
@@ -45,15 +46,6 @@ function Form({ action, children, submit, reset = true, className = "" }: { acti
   );
 }
 
-export const STAGES = [
-  { id: "prospect", label: "Target" },
-  { id: "contacted", label: "Contacted" },
-  { id: "qualified", label: "Conversation" },
-  { id: "pilot", label: "Sample sent" },
-  { id: "proposal", label: "Quoted" },
-  { id: "won", label: "Paying" },
-  { id: "lost", label: "Lost / not now" },
-] as const;
 
 export function LoadTargets() {
   return (

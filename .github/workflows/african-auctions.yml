@@ -223,3 +223,9 @@ jobs:
           if [ -z "$AF_CRON_SECRET" ]; then echo "AF_CRON_SECRET not set; skipping"; exit 0; fi
           curl -fsS --retry 2 --retry-delay 30 -m 300 -X POST -H "Authorization: Bearer $AF_CRON_SECRET" https://www.afronomicsfeed.com/api/send/bond-alerts
         continue-on-error: true
+      # Last: does www.afronomicsfeed.com serve the site? No continue-on-error, so an unreachable site (13-28 Nov 2026:
+      # a lapsed address answering 402) fails the run and GitHub's failed-run notice goes out; /status is down with it.
+      - name: Site reachable
+        if: ${{ !cancelled() }}
+        run: python scripts/data_health.py --site-check
+        timeout-minutes: 2

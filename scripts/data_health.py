@@ -285,10 +285,44 @@ def recording(previous: list[dict]) -> list[dict]:
     return [item("Site", name, "ok", "Visits are being recorded.")]
 
 
+SITE = "https://www.afronomicsfeed.com/"
+
+
+def reachable() -> tuple[bool, str]:
+    """Does the public address serve this site? From 13 to 28 Nov 2026 it did not: first a certificate for another
+    host ("testexp"), then HTTP 402 from the address's registrar or host, while the jobs kept writing data nobody
+    could see. A valid certificate (urllib checks it), status 200 and the site's own name on the page."""
+    req = urllib.request.Request(SITE, headers={"User-Agent": "afronomics-data-health"})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            body = r.read(200_000).decode("utf-8", "replace")
+            if r.status != 200 or "Afronomics" not in body:
+                return False, f"{SITE} answered {r.status} without the site's name: the address may not point to the site."
+    except Exception as e:
+        return False, f"{SITE} cannot be reached ({str(e)[:160]}): check the domain's renewal and DNS, then Vercel."
+    return True, "The public address serves the site."
+
+
+def site_items(previous: list[dict]) -> list[dict]:
+    """The address check and the visit-records check, as /status and desk items. Inside GitHub Actions only."""
+    if not os.environ.get("GITHUB_ACTIONS"):
+        return [x for x in previous if x.get("area") == "Site"]
+    ok, detail = reachable()
+    if not ok:
+        print(f"::error title=Site unreachable::{detail}")
+    return [item("Site", "Public address", "ok" if ok else "failed", detail)] + recording(previous)
+
+
 def main() -> int:
+    if "--site-check" in sys.argv:
+        # Last step of the data run, without continue-on-error: an unreachable site fails the run, so GitHub's
+        # failed-run notice reaches the owner even though /status and the desk are down with it.
+        ok, detail = reachable()
+        print(detail if ok else f"::error title=Site unreachable::{detail}")
+        return 0 if ok else 1
     today = datetime.now(NAIROBI).date()
     before = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
-    items = bills(today) + bonds(today) + funds(today) + policy(today) + others(today) + recording(before.get("items", []))
+    items = bills(today) + bonds(today) + funds(today) + policy(today) + others(today) + site_items(before.get("items", []))
     order = {"failed": 0, "late": 1, "gap": 2, "ok": 3}
     items.sort(key=lambda x: (order[x["status"]], x["area"], x["name"]))
     summary = {s: sum(1 for x in items if x["status"] == s) for s in order}

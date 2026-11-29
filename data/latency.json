@@ -1240,31 +1240,7 @@
    "date": "2026-10-01",
    "baseline": true,
    "first_seen_at": null
-  },
-  {
-   "key": "bonds:waemu:2026-09-30:mali",
-   "kind": "bonds",
-   "market": "waemu",
-   "date": "2026-09-30",
-   "baseline": true,
-   "first_seen_at": null
-  },
-  {
-   "key": "bills:uganda:2026-09-30",
-   "kind": "bills",
-   "market": "uganda",
-   "date": "2026-09-30",
-   "baseline": true,
-   "first_seen_at": null
-  },
-  {
-   "key": "bills:mozambique:2026-09-30",
-   "kind": "bills",
-   "market": "mozambique",
-   "date": "2026-09-30",
-   "baseline": true,
-   "first_seen_at": null
   }
  ],
- "updated_at": "2026-11-28T22:56:56+00:00"
+ "updated_at": "2026-11-29T23:18:35+00:00"
 }

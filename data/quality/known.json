@@ -2,7 +2,7 @@
  "note": "Reviewed data-quality issues: each stays listed until fixed at the source. The gate (scripts/quality_check.py) fails on anything not here.",
  "issues": [
   {
-   "key": "data/mozambique/tbill_auctions.json|https://www.bancomoc.mz/media/dfrd4b4d/s%C3%A9rie-leil%C3%B5es-bilhetes-de-tesouro.xlsx|91|12.55|accepted above received",
+   "key": "data/mozambique/tbill_auctions.json|https://www.bancomoc.mz/media/eoub40ij/s%C3%A9rie-leil%C3%B5es-bilhetes-de-tesouro.xlsx|91|12.55|accepted above received",
    "reason": "Accepted (994m) above bids received (944m) as read from Banco de Mo\u00e7ambique's series spreadsheet; likely a transposition in the source or the read. Fix: check the 11 Jun 2025 auction against the bank's notice.",
    "logged": "2026-10-28"
   },

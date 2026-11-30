@@ -4,9 +4,9 @@
  "checked_on": "2026-11-30",
  "summary": {
   "failed": 0,
-  "late": 10,
+  "late": 6,
   "gap": 1,
-  "ok": 30
+  "ok": 34
  },
  "items": [
   {
@@ -19,38 +19,11 @@
    "link": "/markets/bonds/waemu"
   },
   {
-   "area": "Eurobond yields",
-   "name": "Nigeria",
-   "status": "late",
-   "detail": "latest prices 25 Nov",
-   "latest": "2026-11-25",
-   "due_by": "2026-11-29",
-   "link": "/markets/eurobonds"
-  },
-  {
    "area": "Money market funds",
    "name": "CIC Money Market Fund",
    "status": "late",
    "detail": "published yield unchanged at 8.43% since 06 Oct: the page may not be current",
    "latest": "2026-10-06",
-   "due_by": null,
-   "link": "/rates/kenya/money-market-funds"
-  },
-  {
-   "area": "Money market funds",
-   "name": "Kasha Money Market Fund",
-   "status": "late",
-   "detail": "published yield unchanged at 10.33% since 12 Nov: the page may not be current",
-   "latest": "2026-11-12",
-   "due_by": null,
-   "link": "/rates/kenya/money-market-funds"
-  },
-  {
-   "area": "Money market funds",
-   "name": "Madison Money Market Fund",
-   "status": "late",
-   "detail": "published yield unchanged at 10.5% since 10 Nov: the page may not be current",
-   "latest": "2026-11-10",
    "due_by": null,
    "link": "/rates/kenya/money-market-funds"
   },
@@ -71,15 +44,6 @@
    "latest": "2026-10-01",
    "due_by": null,
    "link": "/rates/kenya/money-market-funds"
-  },
-  {
-   "area": "Policy rates",
-   "name": "Mozambique",
-   "status": "late",
-   "detail": "9.25% read 13 Oct",
-   "latest": "2026-10-13",
-   "due_by": null,
-   "link": "/rates/policy"
   },
   {
    "area": "Savings bonds",
@@ -139,9 +103,9 @@
    "area": "Bond auctions",
    "name": "Egypt",
    "status": "ok",
-   "detail": "latest result 24 Nov (auctions weekly)",
-   "latest": "2026-11-24",
-   "due_by": "2026-12-06",
+   "detail": "latest result 01 Dec (auctions weekly)",
+   "latest": "2026-12-01",
+   "due_by": "2026-12-13",
    "link": "/markets/bonds/egypt"
   },
   {
@@ -199,6 +163,15 @@
    "link": "/markets/eurobonds"
   },
   {
+   "area": "Eurobond yields",
+   "name": "Nigeria",
+   "status": "ok",
+   "detail": "latest prices 27 Nov",
+   "latest": "2026-11-27",
+   "due_by": "2026-12-01",
+   "link": "/markets/eurobonds"
+  },
+  {
    "area": "Money market funds",
    "name": "Etica Money Market Fund (KES)",
    "status": "ok",
@@ -208,11 +181,29 @@
    "link": "/rates/kenya/money-market-funds"
   },
   {
+   "area": "Money market funds",
+   "name": "Kasha Money Market Fund",
+   "status": "ok",
+   "detail": "10.35% read 30 Nov",
+   "latest": "2026-11-30",
+   "due_by": null,
+   "link": "/rates/kenya/money-market-funds"
+  },
+  {
+   "area": "Money market funds",
+   "name": "Madison Money Market Fund",
+   "status": "ok",
+   "detail": "10.55% read 30 Nov",
+   "latest": "2026-11-30",
+   "due_by": null,
+   "link": "/rates/kenya/money-market-funds"
+  },
+  {
    "area": "Policy rates",
    "name": "Egypt",
    "status": "ok",
-   "detail": "20.0% read 29 Nov",
-   "latest": "2026-11-29",
+   "detail": "20.0% read 30 Nov",
+   "latest": "2026-11-30",
    "due_by": null,
    "link": "/rates/policy"
   },
@@ -220,8 +211,8 @@
    "area": "Policy rates",
    "name": "Ghana",
    "status": "ok",
-   "detail": "11.0% read 29 Nov",
-   "latest": "2026-11-29",
+   "detail": "11.0% read 30 Nov",
+   "latest": "2026-11-30",
    "due_by": null,
    "link": "/rates/policy"
   },
@@ -229,8 +220,8 @@
    "area": "Policy rates",
    "name": "Kenya",
    "status": "ok",
-   "detail": "8.75% read 29 Nov",
-   "latest": "2026-11-29",
+   "detail": "8.75% read 30 Nov",
+   "latest": "2026-11-30",
    "due_by": null,
    "link": "/rates/policy"
   },
@@ -238,8 +229,17 @@
    "area": "Policy rates",
    "name": "Malawi",
    "status": "ok",
-   "detail": "24.0% read 29 Nov",
-   "latest": "2026-11-29",
+   "detail": "24.0% read 30 Nov",
+   "latest": "2026-11-30",
+   "due_by": null,
+   "link": "/rates/policy"
+  },
+  {
+   "area": "Policy rates",
+   "name": "Mozambique",
+   "status": "ok",
+   "detail": "9.25% read 30 Nov",
+   "latest": "2026-11-30",
    "due_by": null,
    "link": "/rates/policy"
   },
@@ -247,8 +247,8 @@
    "area": "Policy rates",
    "name": "Nigeria",
    "status": "ok",
-   "detail": "23.0% read 29 Nov",
-   "latest": "2026-11-29",
+   "detail": "23.0% read 30 Nov",
+   "latest": "2026-11-30",
    "due_by": null,
    "link": "/rates/policy"
   },
@@ -256,8 +256,8 @@
    "area": "Policy rates",
    "name": "South Africa",
    "status": "ok",
-   "detail": "7.25% read 29 Nov",
-   "latest": "2026-11-29",
+   "detail": "7.25% read 30 Nov",
+   "latest": "2026-11-30",
    "due_by": null,
    "link": "/rates/policy"
   },
@@ -265,8 +265,8 @@
    "area": "Policy rates",
    "name": "Tanzania",
    "status": "ok",
-   "detail": "6.25% read 29 Nov",
-   "latest": "2026-11-29",
+   "detail": "6.25% read 30 Nov",
+   "latest": "2026-11-30",
    "due_by": null,
    "link": "/rates/policy"
   },
@@ -274,8 +274,8 @@
    "area": "Policy rates",
    "name": "Zambia",
    "status": "ok",
-   "detail": "10.75% read 29 Nov",
-   "latest": "2026-11-29",
+   "detail": "10.75% read 30 Nov",
+   "latest": "2026-11-30",
    "due_by": null,
    "link": "/rates/policy"
   },
@@ -328,9 +328,9 @@
    "area": "T-bill auctions",
    "name": "Malawi",
    "status": "ok",
-   "detail": "latest auction 24 Nov (auctions weekly)",
-   "latest": "2026-11-24",
-   "due_by": "2026-12-03",
+   "detail": "latest auction 30 Nov (auctions weekly)",
+   "latest": "2026-11-30",
+   "due_by": "2026-12-10",
    "link": "/markets/tbills/malawi"
   },
   {
@@ -381,18 +381,6 @@
  ],
  "workflows": [
   {
-   "name": "Morning note",
-   "result": "failure",
-   "day": "2026-11-27",
-   "failures_in_row": 7
-  },
-  {
-   "name": "Reader tests",
-   "result": "failure",
-   "day": "2026-11-29",
-   "failures_in_row": 7
-  },
-  {
    "name": "Documents",
    "result": "failure",
    "day": "2026-11-23",
@@ -408,12 +396,6 @@
    "name": "Kenya quick check",
    "result": "failure",
    "day": "2026-11-26",
-   "failures_in_row": 1
-  },
-  {
-   "name": "Weekly edition snapshot",
-   "result": "failure",
-   "day": "2026-11-23",
    "failures_in_row": 1
   },
   {
@@ -447,9 +429,27 @@
    "failures_in_row": 0
   },
   {
+   "name": "Morning note",
+   "result": "success",
+   "day": "2026-11-30",
+   "failures_in_row": 0
+  },
+  {
+   "name": "Reader tests",
+   "result": "success",
+   "day": "2026-11-30",
+   "failures_in_row": 0
+  },
+  {
    "name": "Site QA",
    "result": "success",
-   "day": "2026-11-29",
+   "day": "2026-11-30",
+   "failures_in_row": 0
+  },
+  {
+   "name": "Weekly edition snapshot",
+   "result": "success",
+   "day": "2026-11-30",
    "failures_in_row": 0
   }
  ]

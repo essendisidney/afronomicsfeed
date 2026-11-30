@@ -33,6 +33,9 @@ import { ContentPanel, type Campaign } from "./ContentPanel";
 import { SignalsPanel, type Signals } from "./SignalsPanel";
 import { HealthPanel, type Freshness } from "./OpsPanels";
 import { AnalysisPanel } from "./AnalysisPanel";
+import { OverviewPanel, type Ask, type Channel, type Kpi, type StatusState, type StatusTile } from "./OverviewPanel";
+import { ExplorePanel } from "./ExplorePanel";
+import { buildSeries, fmt, windowCompare, type Pulse, type Series } from "./pulse-core";
 import { captureGaps, captureNeeds, insights as buildInsights, marketPulse, timelinessMissed, type Seen } from "./analysis-core";
 import {
   inboxFallback,
@@ -197,7 +200,8 @@ function Ref({ id, title, note, open, children }: { id: string; title: string; n
 
 /** Five tabs, one job each. Server-rendered from ?tab=, so every tab is a plain link and works without JavaScript. */
 const TABS = [
-  { id: "today", label: "Today", note: "Three numbers and what needs you" },
+  { id: "today", label: "Overview", note: "Is everything working, how it is going, what needs you" },
+  { id: "explore", label: "Explore", note: "Chart, compare and export any metric over 90 days" },
   { id: "analysis", label: "Analysis", note: "What changed, capture health, markets, funnel" },
   { id: "treasury", label: "Treasury Desk", note: "The 60 targets, paying institutions, packs due" },
   { id: "people", label: "People", note: "Who signed up, and readers" },
@@ -207,8 +211,8 @@ const TABS = [
 type Tab = (typeof TABS)[number]["id"];
 const isTab = (t: string | undefined): t is Tab => TABS.some((x) => x.id === t);
 
-export default async function DeskPage({ searchParams }: { searchParams: Promise<{ tab?: string }> }) {
-  const { tab: tabParam } = await searchParams;
+export default async function DeskPage({ searchParams }: { searchParams: Promise<{ tab?: string; a?: string; b?: string }> }) {
+  const { tab: tabParam, a: exploreA, b: exploreB } = await searchParams;
   const tab: Tab = isTab(tabParam) ? tabParam : "today";
   const key = (await cookies()).get("af_desk")?.value ?? "";
   // Local development only: the desk key "preview-empty" opens the desk with no data, to check layout and empty
@@ -231,7 +235,8 @@ export default async function DeskPage({ searchParams }: { searchParams: Promise
   // Every desk function at once (each re-checks the key); the page waits for the slowest, not the sum.
   const call = (fn: string, args: Record<string, unknown> = {}) => (preview ? Promise.resolve(null) : rpc(fn, { p_secret: key, ...args }));
   const wantOps = tab === "today" || tab === "analysis";
-  const [pay, aud, ppl, mon, ref, keyList, fun, rep, tod, inb, sig, fx, pl, trs, invs, bms, hooks, ops, seenR] = await Promise.all([
+  const wantPulse = tab === "today" || tab === "explore";
+  const [pay, aud, ppl, mon, ref, keyList, fun, rep, tod, inb, sig, fx, pl, trs, invs, bms, hooks, ops, seenR, pulseR] = await Promise.all([
     call("af_payments"),
     call("af_desk_audience"),
     call("af_desk_people"),
@@ -251,6 +256,7 @@ export default async function DeskPage({ searchParams }: { searchParams: Promise
     tab === "treasury" ? call("af_desk_webhooks") : Promise.resolve(null),
     wantOps && !preview ? loadLiveOps() : Promise.resolve(null),
     wantOps && !preview ? rpcRead("af_timeliness", {}, 900) : Promise.resolve(null),
+    wantPulse ? call("af_desk_pulse") : Promise.resolve(null),
   ]);
   const payments = value<Payments>(pay);
   const audience = value<Audience>(aud);
@@ -332,6 +338,7 @@ export default async function DeskPage({ searchParams }: { searchParams: Promise
   if (!preview && (missing(invs) || missing(bms))) setup.push({ label: "Apply migration 0049", detail: "supabase/migrations/0049_benchmarks_invoices.sql: invoices and benchmark uploads on the Treasury tab (not in the database yet)" });
   if (!preview && missing(hooks)) setup.push({ label: "Apply migration 0050", detail: "supabase/migrations/0050_webhooks.sql: result webhooks for paying institutions (not in the database yet)" });
   if (!preview && missing(fun)) setup.push({ label: "Apply migration 0034", detail: "the funnel, click counts and surveys" });
+  if (!preview && wantPulse && missing(pulseR)) setup.push({ label: "Apply migration 0051", detail: "supabase/migrations/0051_desk_pulse.sql: 90-day trends on Overview and the Explore tab (one read-only function)" });
   if (!process.env.PAID_KEY_SECRET) setup.push({ label: "Set PAID_KEY_SECRET in Vercel", detail: "Paid keys are derived from the Paystack secret until it is set (security review L-5). A fresh 32-byte random value." });
   if (!process.env.DOWNLOAD_SECRET) setup.push({ label: "Set DOWNLOAD_SECRET in Vercel", detail: "Download sessions are signed with a key derived from PAID_KEY_SECRET or the cron secret until it is set." });
   if (!process.env.PAYSTACK_SECRET_KEY) setup.push({ label: "PAYSTACK_SECRET_KEY is not set here", detail: "Checkout and payment checks cannot run on this deployment." });
@@ -425,6 +432,38 @@ export default async function DeskPage({ searchParams }: { searchParams: Promise
     newPeople7d: peopleList?.new_7d ?? desk.subscribers_7d,
     knownPeople: peopleList?.total ?? null,
   };
+  // Overview and Explore: every daily count (af_desk_pulse, migration 0051) as one aligned set of series.
+  const pulseData = value<Pulse>(pulseR, (v) => Boolean(v && Array.isArray((v as Pulse).days)));
+  const series: Series | null = pulseData ? buildSeries(pulseData, perUsd) : null;
+  const status = overviewStatus({ ops, pulse, tl, fxLastDay: desk.fx_last_day, wireLast: desk.wire_last, wire24h: desk.wire_24h, now });
+  const kpis = overviewKpis(series, { desk, people, todayFigures });
+  const channels: Channel[] = series
+    ? (() => {
+        const w = (id: string) => windowCompare(series.values[id], 7);
+        const all = w("readers");
+        const rows = [
+          { label: "Google", ...w("from_google") },
+          { label: "LinkedIn", ...w("from_linkedin") },
+          { label: "AI assistants", ...w("from_ai") },
+        ];
+        const known = rows.reduce((n, r) => n + r.current, 0);
+        const knownPrev = rows.reduce((n, r) => n + (r.previous ?? 0), 0);
+        return [
+          ...rows.map((r) => ({ label: r.label, current: r.current, previous: r.previous })),
+          { label: "Direct, other sites and apps", current: Math.max(0, all.current - known), previous: all.previous == null ? null : Math.max(0, all.previous - knownPrev) },
+        ];
+      })()
+    : [];
+  const monthAgoIso = new Date(now - 30 * DAY).toISOString();
+  const asks: Ask[] = [
+    ...(signals?.search_misses ?? []).map((m) => ({ text: m.query, count: m.count, source: "search" as const })),
+    ...(pulseData?.feedback ?? desk.feedback.map((f) => ({ ...f, found: f.found, path: f.path })))
+      .filter((f) => ("when" in f ? f.when : "") >= monthAgoIso && !f.found && f.looking_for?.trim())
+      .map((f) => ({ text: f.looking_for!.trim().slice(0, 160), count: 1, source: "feedback" as const, path: f.path })),
+  ];
+  const seenByMarket: Record<string, string> = {};
+  for (const s of pulseData?.seen ?? seen ?? []) if (!seenByMarket[s.market] || s.first_seen_at > seenByMarket[s.market]) seenByMarket[s.market] = s.first_seen_at;
+
   const moneyNote = `Real payments only (status “success”; tests never counted). Today starts at midnight Nairobi. US dollars at ${fxNote}.${today0040 ? "" : " Before migration 0040, today is read from the 50 latest payments."}`;
 
   return (
@@ -446,9 +485,37 @@ export default async function DeskPage({ searchParams }: { searchParams: Promise
 
       {tab === "today" ? (
         <div className="space-y-10">
-          <TodayPanel figures={todayFigures} needs={needs} />
+          <OverviewPanel
+            status={status}
+            kpis={kpis}
+            kpiNote={
+              series
+                ? "Complete UTC days to yesterday against the 7 before; bars are the last 30 days. Tap a number to chart it in Explore."
+                : "Trends and sparklines arrive with migration 0051; until then these are the desk’s existing weekly counts."
+            }
+            insights={insightList}
+            asks={asks}
+            channels={channels}
+            topPages={desk.top_pages}
+            markets={pulse}
+            seenByMarket={seenByMarket}
+            now={now}
+            needs={<TodayPanel figures={null} needs={needs} />}
+          />
           <Inbox items={inbox} now={now} canHandle={Boolean(rawInbox)} />
         </div>
+      ) : null}
+
+      {tab === "explore" ? (
+        series ? (
+          <ExplorePanel series={series} initialA={exploreA} initialB={exploreB} />
+        ) : (
+          <div className="max-w-2xl rounded-xl border border-rule bg-surface px-4 py-3 text-sm text-ink-soft">
+            Explore charts every metric the desk counts over 90 days. It needs one read-only database function:{" "}
+            <code className="text-[12px]">supabase/migrations/0051_desk_pulse.sql</code>. Apply it in Supabase (SQL editor or{" "}
+            <code className="text-[12px]">supabase db push</code>) and this tab fills in; nothing else changes.
+          </div>
+        )
       ) : null}
 
       {tab === "analysis" ? (
@@ -820,4 +887,125 @@ export default async function DeskPage({ searchParams }: { searchParams: Promise
       </p>
     </PageShell>
   );
+}
+
+const worst = (...xs: StatusState[]): StatusState => (["down", "warn", "unknown", "ok"] as const).find((t) => xs.includes(t)) ?? "ok";
+const agoShort = (iso: string | null, now: number) => {
+  if (!iso) return "never";
+  const h = (now - Date.parse(iso)) / 3600000;
+  return h < 1 ? `${Math.max(1, Math.round(h * 60))} min ago` : h < 48 ? `${Math.round(h)} h ago` : `${Math.round(h / 24)} d ago`;
+};
+
+/** The Overview's "is everything working" strip: site, scheduled runs, markets, timeliness, FX, headlines, the Morning. */
+function overviewStatus(x: {
+  ops: Awaited<ReturnType<typeof loadLiveOps>> | null;
+  pulse: ReturnType<typeof marketPulse>;
+  tl: ReturnType<typeof timelinessMissed> | null;
+  fxLastDay: string | null;
+  wireLast: string | null;
+  wire24h: number;
+  now: number;
+}): StatusTile[] {
+  const { ops, now } = x;
+  const reached = Boolean(ops?.reached);
+  const failing = ops?.workflows.filter((w) => w.failStreak > 0) ?? [];
+  const stale = x.pulse.filter((p) => p.stale);
+  const fxAge = x.fxLastDay ? Math.floor((now - Date.parse(x.fxLastDay)) / DAY) : null;
+  const wireH = x.wireLast ? (now - Date.parse(x.wireLast)) / 3600000 : null;
+  const morning = ops?.workflows.find((w) => w.name === "Morning note");
+  const siteCheck = ops?.workflows.find((w) => w.name === "African auctions");
+  return [
+    {
+      label: "Live site",
+      value: !reached ? "—" : ops!.behind == null ? "Deployed" : ops!.behind === 0 ? "Current" : `${ops!.behind} behind`,
+      note: !reached ? "GitHub not reached" : ops!.behind ? `missing work since ${agoShort(ops!.behindSince, now)}` : siteCheck ? `site check ${siteCheck.conclusion === "success" ? "passed" : "failed"} ${agoShort(siteCheck.at, now)}` : "on main",
+      state: !reached ? "unknown" : worst(ops!.behind ? ((now - Date.parse(ops!.behindSince ?? new Date(now).toISOString())) / 3600000 > 3 ? "down" : "warn") : "ok", siteCheck && siteCheck.failStreak > 0 ? "down" : "ok"),
+      href: "?tab=analysis#capture",
+    },
+    {
+      label: "Scheduled runs",
+      value: !reached ? "—" : failing.length ? `${failing.length} failing` : "All passing",
+      note: !reached ? "GitHub not reached" : failing.length ? failing.map((w) => w.name).join(", ") : `${ops!.workflows.length} workflows`,
+      state: !reached ? "unknown" : failing.some((w) => w.failStreak >= 2) ? "down" : failing.length ? "warn" : "ok",
+      href: failing[0]?.url ?? "?tab=analysis#capture",
+    },
+    {
+      label: "Markets fresh",
+      value: `${x.pulse.length - stale.length} / ${x.pulse.length}`,
+      note: stale.length ? `late: ${stale.map((p) => p.country).join(", ")}` : "all inside their cycle",
+      state: stale.length >= 3 ? "down" : stale.length ? "warn" : "ok",
+      href: "#markets-glance",
+    },
+    {
+      label: "Timeliness record",
+      value: x.tl ? agoShort(x.tl.latestEntry, now) : "—",
+      note: !x.tl ? "not read" : x.tl.missed.length ? `missed ${x.tl.missed.join(", ")}` : "every latest result seen",
+      state: !x.tl ? "unknown" : x.tl.missed.length >= 3 ? "down" : x.tl.missed.length ? "warn" : "ok",
+      href: "?tab=analysis#capture",
+    },
+    {
+      label: "FX archive",
+      value: x.fxLastDay ?? "never",
+      note: fxAge == null ? "no capture" : fxAge === 0 ? "captured today" : `${fxAge} d ago`,
+      state: fxAge == null || fxAge >= 2 ? "down" : "ok",
+      href: "?tab=site#ops",
+    },
+    {
+      label: "Headlines",
+      value: `${x.wire24h} / 24 h`,
+      note: `last ${agoShort(x.wireLast, now)}`,
+      state: wireH == null || wireH > 36 ? "down" : x.wire24h === 0 ? "warn" : "ok",
+      href: "/news",
+    },
+    {
+      label: "The Morning",
+      value: !morning ? "—" : morning.conclusion === "success" ? "Sent" : "Failed",
+      note: morning ? `${morning.at.slice(0, 10)}${morning.failStreak ? ` · ${morning.failStreak} in a row` : ""}` : "no run found",
+      state: !morning ? "unknown" : morning.failStreak >= 2 ? "down" : morning.failStreak ? "warn" : "ok",
+      href: morning?.url ?? "/morning",
+    },
+  ];
+}
+
+/** The Overview's eight numbers: from the 90-day series when migration 0051 is in, else from the existing desk counts. */
+function overviewKpis(series: Series | null, x: { desk: Desk; people: People | null; todayFigures: TodayFigures }): Kpi[] {
+  const def: { id: string; label: string; better?: "down"; note: string }[] = [
+    { id: "readers", label: "Readers", note: "one browser a day" },
+    { id: "views", label: "Page views", note: "pages, not API" },
+    { id: "api_calls", label: "API calls", note: "keyed and open" },
+    { id: "subscribers", label: "Newsletter sign-ups", note: "new subscribers" },
+    { id: "alerts", label: "Rate alerts", note: "created" },
+    { id: "leads", label: "Leads", note: "enquiries and pilots" },
+    { id: "revenue_usd", label: "Revenue", note: "real payments, US$" },
+    { id: "event:search_miss", label: "Failed searches", better: "down", note: "searches that found nothing" },
+  ];
+  if (series) {
+    return def
+      .filter((d) => series.values[d.id])
+      .map((d) => {
+        const v = series.values[d.id];
+        const w = windowCompare(v, 7);
+        const money = d.id === "revenue_usd";
+        return {
+          id: d.id,
+          label: d.label,
+          value: fmt(w.current, money),
+          note: `${d.note} · today ${fmt(w.today, money)}`,
+          change: w.change,
+          better: d.better ?? "up",
+          spark: v.slice(-31, -1),
+          href: `?tab=explore&a=${encodeURIComponent(d.id)}`,
+        };
+      });
+  }
+  const { desk, people } = x;
+  const pc = (a: number | null, b: number | null) => (a != null && b ? Math.round(((a - b) / b) * 100) : null);
+  return [
+    { id: "readers", label: "Readers", value: people ? String(people.people_7d) : "—", note: "one browser a day", change: pc(people?.people_7d ?? null, people?.people_prev_7d ?? null), better: "up", spark: null, href: "?tab=people#readers" },
+    { id: "views", label: "Page views", value: String(desk.views_7d), note: "pages, not API", change: pc(desk.views_7d, desk.views_prev_7d), better: "up", spark: null, href: "?tab=site#ref-traffic" },
+    { id: "api_calls", label: "API calls", value: String(desk.api_7d.reduce((n, r) => n + r.calls, 0)), note: "keyed and open", change: null, better: "up", spark: null, href: "?tab=site#ref-traffic" },
+    { id: "subscribers", label: "Newsletter sign-ups", value: String(desk.subscribers_7d), note: `${desk.subscribers} in all`, change: null, better: "up", spark: null, href: "?tab=people" },
+    { id: "alerts", label: "Rate alerts", value: String(desk.alert_subs_7d), note: `${desk.alert_subs} in all`, change: null, better: "up", spark: null, href: "?tab=people" },
+    { id: "people", label: "New people", value: String(x.todayFigures.newPeople7d), note: "gave us an email", change: null, better: "up", spark: null, href: "?tab=people" },
+  ];
 }

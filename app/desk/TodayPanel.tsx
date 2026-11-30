@@ -34,14 +34,16 @@ function Figure({ label, value, note, href }: { label: string; value: string; no
 
 const MAX_NEEDS = 5;
 
-export function TodayPanel({ figures: f, needs }: { figures: TodayFigures; needs: Need[] }) {
-  const change = f.people7d != null && f.peoplePrev7d ? Math.round(((f.people7d - f.peoplePrev7d) / f.peoplePrev7d) * 100) : null;
+/** `figures` null shows the needs list alone (the Overview tab has its own numbers). */
+export function TodayPanel({ figures: f, needs }: { figures: TodayFigures | null; needs: Need[] }) {
+  const change = f && f.people7d != null && f.peoplePrev7d ? Math.round(((f.people7d - f.peoplePrev7d) / f.peoplePrev7d) * 100) : null;
   const top = needs.slice(0, MAX_NEEDS);
   return (
     <section aria-labelledby="today-h" className="space-y-4">
       <h2 id="today-h" className="sr-only">
         Today
       </h2>
+      {f ? (
       <div className="grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-rule bg-rule sm:grid-cols-3">
         <Figure label="Collected, 30 days" value={f.collected30d} note={`${f.payments30d} payment${f.payments30d === 1 ? "" : "s"} · real only`} href="?tab=money" />
         <Figure
@@ -57,6 +59,7 @@ export function TodayPanel({ figures: f, needs }: { figures: TodayFigures; needs
           href="?tab=people"
         />
       </div>
+      ) : null}
 
       <div id="needs" className="scroll-mt-20 rounded-xl border border-rule bg-surface px-4 py-3">
         <p className="font-serif text-xl text-ink">{needs.length ? `${needs.length} thing${needs.length === 1 ? "" : "s"} need${needs.length === 1 ? "s" : ""} you` : "Nothing needs you today"}</p>

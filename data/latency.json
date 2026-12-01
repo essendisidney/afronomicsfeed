@@ -24,7 +24,7 @@
  },
  "overall": {
   "timed": 38,
-  "results": 91,
+  "results": 92,
   "p50_h": 5.0,
   "p90_h": 15.2
  },
@@ -88,7 +88,7 @@
    "kind": "bills",
    "market": "egypt",
    "name": "Egypt",
-   "results": 6,
+   "results": 7,
    "timed": 0,
    "p50_h": null,
    "p90_h": null,
@@ -224,6 +224,15 @@
    "market": "egypt",
    "date": "2026-12-01",
    "first_seen_at": "2026-11-30T15:21:52+00:00",
+   "published_at": null,
+   "published_how": null
+  },
+  {
+   "key": "bills:egypt:2026-12-01",
+   "kind": "bills",
+   "market": "egypt",
+   "date": "2026-12-01",
+   "first_seen_at": "2026-12-01T06:48:16+00:00",
    "published_at": null,
    "published_how": null
   },
@@ -1234,31 +1243,7 @@
    "date": "2026-10-02",
    "baseline": true,
    "first_seen_at": null
-  },
-  {
-   "key": "bonds:waemu:2026-10-01:niger",
-   "kind": "bonds",
-   "market": "waemu",
-   "date": "2026-10-01",
-   "baseline": true,
-   "first_seen_at": null
-  },
-  {
-   "key": "bills:zambia:2026-10-01",
-   "kind": "bills",
-   "market": "zambia",
-   "date": "2026-10-01",
-   "baseline": true,
-   "first_seen_at": null
-  },
-  {
-   "key": "bills:mozambique:2026-10-01",
-   "kind": "bills",
-   "market": "mozambique",
-   "date": "2026-10-01",
-   "baseline": true,
-   "first_seen_at": null
   }
  ],
- "updated_at": "2026-11-30T15:26:00+00:00"
+ "updated_at": "2026-12-01T06:54:30+00:00"
 }

@@ -129,6 +129,8 @@ function briefCard(a: Article): StoryCard | null {
 
 const PER_ROW = 4;
 
+const byDateDesc = (a: StoryCard, b: StoryCard) => b.date.localeCompare(a.date) || a.order - b.order || a.key.localeCompare(b.key);
+
 /**
  * The four rows without the lead story; empty rows are dropped. Each row's newest card stays first; with `now`, the
  * other places take turns among the next cards (lib/rotation.ts), so the page changes every few hours.
@@ -144,7 +146,9 @@ export function frontPageRows(leadSlug: string | null, receipts: Receipt[] = vis
       // "See all": the Receipts filtered to the row's most common sector, or the stories list when the row has no Receipts.
       const sectors = receipts.filter((r) => sectorTopic[r.sector] === row.id).map((r) => r.sector);
       const top = sectors.sort((a, b) => sectors.filter((s) => s === b).length - sectors.filter((s) => s === a).length)[0];
-      return { ...row, items: now == null ? items.slice(0, PER_ROW) : rotateRow(items, PER_ROW, now, i), more: top ? `/receipts?sector=${top}` : "/stories" };
+      // Rotation picks which cards show; they are then shown newest first, so a row never reads out of date order.
+      const shown = now == null ? items.slice(0, PER_ROW) : rotateRow(items, PER_ROW, now, i).sort(byDateDesc);
+      return { ...row, items: shown, more: top ? `/receipts?sector=${top}` : "/stories" };
     })
     .filter((row) => row.items.length > 0);
 }

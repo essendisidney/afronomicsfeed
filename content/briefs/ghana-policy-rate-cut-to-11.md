@@ -60,6 +60,6 @@ A trader in Kumasi with a working-capital loan, and a teacher in Tamale with ced
 - The next Bank of Ghana bill auction results.
 - The Committee's next decision, due in January 2027.
 
-Every African central bank's rate, with its source and date, is on our [Africa's policy rates](/rates/policy) page. [Get rate changes by email](/alerts).
+The policy rate of each central bank we track, with its source and date, is on our [Africa's policy rates](/rates/policy) page. [Get rate changes by email](/alerts).
 
 *Information, not advice.*

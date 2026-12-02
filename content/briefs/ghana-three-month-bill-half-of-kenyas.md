@@ -47,7 +47,7 @@ gated: false
 urgency: watch
 minutes: 3
 fileFor: "Savers and treasurers comparing short-term government paper across African markets"
-soWhat: "Two years ago Ghana's short bills paid more than twice Kenya's. Today the order has flipped for three- and six-month money, and a rate table from 2024 now points the wrong way."
+soWhat: "In November 2024 Ghana’s short bills paid more than twice Kenya’s. By November 2026 the order had flipped for three- and six-month money, and a rate table from 2024 now points the wrong way."
 unknowns:
   - "After-tax returns: Kenya withholds 15% on bill interest; this brief compares rates before tax only."
   - "Currency: a cedi rate and a shilling rate earn in different currencies, so neither rate alone says which pays more once exchanged."

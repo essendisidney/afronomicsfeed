@@ -1,12 +1,19 @@
 {
  "dataset": "Kenya savings and lending rates",
  "compiled_by": "Afronomics (afronomicsfeed.com)",
- "updated_at": "2026-12-01T06:52:26+00:00",
+ "updated_at": "2026-12-02T05:49:16+00:00",
  "bank_rates": {
   "publisher": "Central Bank of Kenya",
   "source": "https://www.centralbank.go.ke/commercial-banks-weighted-average-rates/",
   "unit": "percent per annum, weighted average across commercial banks",
   "rows": [
+   {
+    "month": "2026-10",
+    "deposit": 6.94,
+    "savings": 3.25,
+    "lending": 14.37,
+    "overdraft": 13.01
+   },
    {
     "month": "2026-09",
     "deposit": 6.94,
@@ -2251,7 +2258,7 @@
  },
  "money_market_funds": {
   "note": "Each yield is read from the fund manager's own website at the time shown; funds publishing yields only as images or PDFs are not yet included.",
-  "as_of": "2026-12-01T06:52:26+00:00",
+  "as_of": "2026-12-02T05:49:16+00:00",
   "rows": [
    {
     "name": "Zimele Fixed Income Fund (Savings Plan)",
@@ -2270,22 +2277,22 @@
     "effective_annual_yield": 10.55
    },
    {
+    "name": "Etica Money Market Fund (KES)",
+    "manager": "Etica Capital",
+    "source": "https://eticacap.com/wp-content/uploads/2026/12/Etica-Unit-Trust-Funds-Fact-Sheet-November-30-2026.pdf",
+    "status": "ok",
+    "daily_yield": null,
+    "effective_annual_yield": 10.37,
+    "basis": "average for November 2026, net of fees, from the monthly fact sheet",
+    "period_end": "2026-11-30"
+   },
+   {
     "name": "Kasha Money Market Fund",
     "manager": "Orient Asset Managers",
     "source": "https://www.orientasset.co.ke/",
     "status": "ok",
     "daily_yield": 9.85,
     "effective_annual_yield": 10.35
-   },
-   {
-    "name": "Etica Money Market Fund (KES)",
-    "manager": "Etica Capital",
-    "source": "https://eticacap.com/wp-content/uploads/2026/11/Etica-Unit-Trust-Funds-Fact-Sheet-October-31-2026.pdf",
-    "status": "ok",
-    "daily_yield": null,
-    "effective_annual_yield": 10.13,
-    "basis": "average for October 2026, net of fees, from the monthly fact sheet",
-    "period_end": "2026-10-31"
    },
    {
     "name": "CIC Money Market Fund",

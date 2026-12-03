@@ -48,7 +48,9 @@ async function readOnce(url: string, kind: "json" | "text", options: FetchOption
 
 async function read(url: string, kind: "json" | "text", options: FetchOptions): Promise<unknown | null> {
   const key = `${kind}:${url}`;
-  const hit = inflight.get(key);
+  // revalidate 0 means "read it now": no data cache, and no in-process memo either.
+  const memo = options.revalidate !== 0;
+  const hit = memo ? inflight.get(key) : undefined;
   if (hit && Date.now() - hit.at < MEMO_MS) return hit.promise;
 
   const promise = (async () => {
@@ -60,7 +62,7 @@ async function read(url: string, kind: "json" | "text", options: FetchOptions): 
     return null;
   })();
 
-  inflight.set(key, { at: Date.now(), promise });
+  if (memo) inflight.set(key, { at: Date.now(), promise });
   const value = await promise;
   // Do not pin a failure for the whole memo window.
   if (value === null) inflight.delete(key);

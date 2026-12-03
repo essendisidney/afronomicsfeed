@@ -3,12 +3,14 @@ import { fetchJson } from "./fetcher";
 /**
  * Live operations for the desk, read from the public GitHub API: is the deployed site on the latest commit, and is
  * each scheduled workflow passing. Unlike data/health.json (written by the data run itself), this still reports when
- * the runs stop or the site stops deploying, which is when it matters most. Cached ten minutes; about 18 calls an
- * hour, inside GitHub's unauthenticated limit. GITHUB_TOKEN, when set, is not needed and not used.
+ * the runs stop or the site stops deploying, which is when it matters most. Read fresh on every desk view (two or three
+ * calls), never from the data cache: a cached read is served stale-while-revalidate, so the first view after a quiet
+ * night showed the previous visit's runs (a day-old "3 failing" and yesterday's Morning). The desk is owner-only, so
+ * this stays well inside GitHub's unauthenticated limit. GITHUB_TOKEN, when set, is not needed and not used.
  */
 
 const API = "https://api.github.com/repos/essendisidney/afronomicsfeed";
-const OPTS = { revalidate: 600, timeoutMs: 6000, retries: 0, accept: "application/vnd.github+json" } as const;
+const OPTS = { revalidate: 0, timeoutMs: 6000, retries: 0, accept: "application/vnd.github+json" } as const;
 
 type Run = { name: string | null; path: string; status: string; conclusion: string | null; created_at: string; html_url: string; event: string };
 

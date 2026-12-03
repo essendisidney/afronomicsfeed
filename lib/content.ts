@@ -80,6 +80,7 @@ function assertFrontmatter(data: unknown, filePath: string): ArticleFrontmatter 
     fileFor: fm.fileFor,
     soWhat: fm.soWhat,
     unknowns: Array.isArray(fm.unknowns) ? fm.unknowns : undefined,
+    expires: typeof fm.expires === "string" ? fm.expires : undefined,
   };
 }
 

@@ -12,6 +12,7 @@ sources:
     url: "https://ipo.quickmart.co.ke/wp-content/uploads/2026/10/OFFER-ANNOUNCEMENT-FINAL_4OCT.pdf"
     date: "2026-10-05"
 asOf: "2026-10-30"
+expires: "2026-10-30"
 topics:
   - nse-disclosures
 institutions:

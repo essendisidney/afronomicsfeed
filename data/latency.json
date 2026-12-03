@@ -23,10 +23,10 @@
   "bonds:zambia": "2026-10-13"
  },
  "overall": {
-  "timed": 38,
-  "results": 93,
-  "p50_h": 5.0,
-  "p90_h": 15.2
+  "timed": 40,
+  "results": 97,
+  "p50_h": 5.7,
+  "p90_h": 19.4
  },
  "summary": [
   {
@@ -44,7 +44,7 @@
    "kind": "bills",
    "market": "nigeria",
    "name": "Nigeria",
-   "results": 5,
+   "results": 6,
    "timed": 0,
    "p50_h": null,
    "p90_h": null,
@@ -66,18 +66,18 @@
    "kind": "bills",
    "market": "uganda",
    "name": "Uganda",
-   "results": 3,
-   "timed": 3,
+   "results": 4,
+   "timed": 4,
    "p50_h": null,
    "p90_h": null,
    "publisher_time": "Last-Modified of the result's own document",
-   "status": "3 timed results so far; figures from 5"
+   "status": "4 timed results so far; figures from 5"
   },
   {
    "kind": "bills",
    "market": "tanzania",
    "name": "Tanzania",
-   "results": 2,
+   "results": 3,
    "timed": 0,
    "p50_h": null,
    "p90_h": null,
@@ -198,10 +198,10 @@
    "kind": "bonds",
    "market": "morocco",
    "name": "Morocco",
-   "results": 7,
-   "timed": 7,
-   "p50_h": 2.2,
-   "p90_h": 9.8,
+   "results": 8,
+   "timed": 8,
+   "p50_h": 2.8,
+   "p90_h": 17.4,
    "publisher_time": "Last-Modified of the result's own document",
    "status": "measured"
   },
@@ -218,6 +218,44 @@
   }
  ],
  "results": [
+  {
+   "key": "bills:uganda:2026-12-02",
+   "kind": "bills",
+   "market": "uganda",
+   "date": "2026-12-02",
+   "first_seen_at": "2026-12-03T07:11:32+00:00",
+   "published_at": "2026-12-02T10:39:39+00:00",
+   "published_how": "Last-Modified of the result's own document",
+   "delay_h": 20.53
+  },
+  {
+   "key": "bills:tanzania:2026-12-02",
+   "kind": "bills",
+   "market": "tanzania",
+   "date": "2026-12-02",
+   "first_seen_at": "2026-12-03T07:05:12+00:00",
+   "published_at": null,
+   "published_how": null
+  },
+  {
+   "key": "bills:nigeria:2026-12-02",
+   "kind": "bills",
+   "market": "nigeria",
+   "date": "2026-12-02",
+   "first_seen_at": "2026-12-03T07:04:44+00:00",
+   "published_at": null,
+   "published_how": null
+  },
+  {
+   "key": "bonds:morocco:2026-12-01",
+   "kind": "bonds",
+   "market": "morocco",
+   "date": "2026-12-01",
+   "first_seen_at": "2026-12-03T07:09:10+00:00",
+   "published_at": "2026-12-02T08:04:19+00:00",
+   "published_how": "Last-Modified of the result's own document",
+   "delay_h": 23.08
+  },
   {
    "key": "bonds:egypt:2026-12-01",
    "kind": "bonds",
@@ -1246,5 +1284,5 @@
    "first_seen_at": null
   }
  ],
- "updated_at": "2026-12-02T05:51:50+00:00"
+ "updated_at": "2026-12-03T07:12:30+00:00"
 }

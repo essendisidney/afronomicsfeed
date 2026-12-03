@@ -7,9 +7,6 @@ category: brief
 labels:
   - Facts
   - Analysis
-topics:
-  - inflation
-  - cost-of-living
 sources:
   - name: "Kenya National Bureau of Statistics — The Kenya Consumer Price Index and Inflation Report, November 2026, Table 3 (released 30 November 2026)"
     url: "https://www.knbs.or.ke/wp-content/uploads/2026/11/Kenya-Consumer-Price-Indices-and-Inflation-Rates-November-2026.pdf"

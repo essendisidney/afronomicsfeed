@@ -585,6 +585,42 @@
    "unit": "KES bn",
    "check_source": "National Treasury, Budget Statement for 2027/28 (scheduled for 18 March 2027)",
    "check_date": "2027-03-18"
+  },
+  {
+   "id": "RC-2026-12-03-december-bond-long-money-1",
+   "receipt": "2026-12-03-december-bond-long-money",
+   "written_at": "2026-12-03T10:59:08Z",
+   "statement": "FXD1/2020/015 sells on 9 December 2026 at a lower rate than its June 2026 sale, 13.312%",
+   "measure": "Weighted average rate of accepted bids for FXD1/2020/015, CBK Treasury bond results for the issue dated 14 December 2026",
+   "comparator": "<",
+   "threshold": 13.312,
+   "unit": "%",
+   "check_source": "CBK, Treasury bond results, FXD1/2020/015 dated 14 December 2026 (centralbank.go.ke, historical Treasury bond results)",
+   "check_date": "2026-12-11"
+  },
+  {
+   "id": "RC-2026-12-03-december-bond-long-money-2",
+   "receipt": "2026-12-03-december-bond-long-money",
+   "written_at": "2026-12-03T10:59:08Z",
+   "statement": "FXD1/2020/015 sells on 9 December 2026 at a higher rate than the 12.6193% paid on 23 November for FXD1/2019/015, which has a year less to run",
+   "measure": "Weighted average rate of accepted bids for FXD1/2020/015, CBK Treasury bond results for the issue dated 14 December 2026",
+   "comparator": ">",
+   "threshold": 12.6193,
+   "unit": "%",
+   "check_source": "CBK, Treasury bond results, FXD1/2020/015 dated 14 December 2026 (centralbank.go.ke, historical Treasury bond results)",
+   "check_date": "2026-12-11"
+  },
+  {
+   "id": "RC-2026-12-03-december-bond-long-money-3",
+   "receipt": "2026-12-03-december-bond-long-money",
+   "written_at": "2026-12-03T10:59:08Z",
+   "statement": "The CBK accepts at least the KES 30 billion offered",
+   "measure": "Amount accepted for FXD1/2020/015, CBK Treasury bond results for the issue dated 14 December 2026",
+   "comparator": ">=",
+   "threshold": 30000,
+   "unit": "KES m",
+   "check_source": "CBK, Treasury bond results, FXD1/2020/015 dated 14 December 2026 (centralbank.go.ke, historical Treasury bond results)",
+   "check_date": "2026-12-11"
   }
  ],
  "outcomes": [],

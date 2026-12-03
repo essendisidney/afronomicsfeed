@@ -4,6 +4,7 @@ import { FullHistoryLink } from "@/components/data/FullHistoryLink";
 import { PilotOffer } from "@/components/data/PilotOffer";
 import { xlsxHref } from "@/lib/downloads-core";
 import { AlertButton } from "@/components/ui/AlertButton";
+import { ActionTile } from "@/components/ui/Card";
 import { CiteBlock } from "@/components/ui/CiteBlock";
 import { Change } from "@/components/rates/Change";
 import { FollowSheet } from "@/components/rates/FollowSheet";
@@ -83,15 +84,12 @@ export default async function BillMarketPage({ params }: Props) {
       aside={
         rows.length ? (
           <>
-            <a href={`/api/data/tbills/${market.slug}`} download className="block rounded-2xl bg-ink px-5 py-5 text-paper hover:bg-forest">
-              <p className="text-[13px] font-medium opacity-80">Download</p>
-              <p className="mt-1 font-serif text-2xl">CSV download</p>
-              <p className="text-[12px] opacity-80">Latest 12 months free; full history with a key</p>
-              <p className="text-[12px] opacity-80">Source: {market.publisher}</p>
-            </a>
+            <ActionTile href={`/api/data/tbills/${market.slug}`} download kicker="Download" title="The table as CSV">
+              <span className="block">Latest 12 months free; full history with a key</span>
+              <span className="block">Source: {market.publisher}</span>
+            </ActionTile>
             <p className="mt-2 px-1 text-[13px] font-medium">
-              <FullHistoryLink csv={`/api/data/tbills/${market.slug}`} />
-              <span aria-hidden="true"> · </span>
+              <FullHistoryLink csv={`/api/data/tbills/${market.slug}`} whenSignedOut="none" after={<span aria-hidden="true"> · </span>} />
               <a href={xlsxHref(`/api/data/tbills/${market.slug}`)} download className="text-forest underline underline-offset-2">
                 Excel workbook
               </a>

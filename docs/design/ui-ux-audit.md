@@ -463,3 +463,98 @@ are the timing overclaims above, the newsletter cadence lines and one "best" wit
 Checks: `npx tsc --noEmit -p .`, `npx eslint` on changed files, `python -m pytest -q tests/site` (292 passed, 13
 skipped), `npm run build`, `scripts/site-qa.mjs --serve` PASS on the usual list (84 pages × 4 variants) and on the
 slice and this week's pages (163 × 4), both with `--skip-links '^/api/data/'` because this sandbox has no internet.
+
+---
+
+# Weekly pass 5: 3 December 2026 (ISO week 49, slice g–l)
+
+**Scope.** (a) Header, phone menu and tab bar, footer, Today, `/pricing` (with the pilot form and reader plans), the pilot
+path (`/data/frontier-local-debt#pilot`), `/data/frontier-local-debt`, `/markets/bonds`. (b) Pages changed in the last 7
+days: Today (`app/(home)/page.tsx`, `lib/front-page.ts`, `lib/today-board.ts`), the data pages that gained the pilot
+offer next to their download (#269: `/markets/kenya-tbills`, `/markets/kenya-bonds`, `/markets/tbills/*`,
+`/markets/bonds/*`), this week's briefs (Ghana policy rate, Nigeria one-year bill, KES 100,000 over 12 months,
+Senegal, Quickmart) and `/data/poverty-premium`. The desk (`/desk`) changed too but is key-gated and not a visitor page.
+(c) Slice g–l (week 49 mod 4 = 1, the second of a–f, g–l, m–r, s–z): all 38 sitemap pages, i.e. `/guides/*`, `/imprint`,
+`/institutions` and its six pages, `/learn` and its 24 language pages, `/legal/*`, `/licensing`. All at 390px and
+1280px, light and dark, on a production build, read as a pension-fund treasurer and as a Kenyan reader on a phone.
+(d) The latest Site QA run on `main` (run 47041733407, 3 Dec 05:27 UTC, on `a5b57d1`) passed; its artifact could not be
+downloaded from this sandbox (the artifact store's host is not reachable), so `scripts/site-qa.mjs` was run locally on
+the usual list and on a second list of the slice and this week's pages.
+
+Screenshots: session scratchpad, `…/scratchpad/uiux-2026-12-03/` (`NN-before-…` / `NN-after-…`, deviceScaleFactor 2).
+
+## Baseline
+
+| Check | Before | After |
+| --- | --- | --- |
+| Site QA, usual list (84 pages × 4 variants) | PASS (links to `/api/data/*` skipped: no internet here) | PASS |
+| Site QA, slice and this week's pages (51 × 4) | **FAIL, 20**: tap targets (language chips on `/learn/{fr,pt,ar,sw}`, 33px) | PASS |
+| Pilot links beside each market download (anonymous reader) | 2 in a row ("Full history: free 30-day pilot", then the PilotOffer line) | 1 |
+
+## Findings, ranked (trust and conversion first)
+
+1. **`/pricing` sold the free Morning and free alerts as paid features.** The reader-plan comparison said Open gets the
+   Morning "On the site" and Pro gets it "By email"; the Pro card listed "the Morning note by email"; the section said
+   "paid plans add the Morning note, alerts…". Every subscriber already gets the Morning by email free (the home page
+   form, `/api/send/morning`, the welcome email), and `/alerts` offers push and email alerts free. A Kenyan reader who
+   has the free Morning reads Pro as padded. *Fixed:* both comparison rows are ticks for every plan; the Pro copy lists
+   briefs, alerts, tools and downloads; "paid plans add full analysis and seats". The same claim is gone from
+   `lib/site.ts` (Open now "the Morning and the Weekly by email"), the Pro rate-card line (`lib/billing/ratecard.ts`,
+   which also said "the moment each market reports": now "as each market reports") and the Kenyan reader survey option.
+   No price changed. **For the founder:** if email delivery of the Morning or of alerts is meant to become Pro-only,
+   the sign-up form and `/alerts` need changing instead.
+2. **The pilot was offered twice back to back beside every market download** (added this week, #269): "Full history:
+   free 30-day pilot · Excel workbook", then directly under it "Need every auction as CSV or API? … free 30-day pilot".
+   *Fixed:* `FullHistoryLink` takes `whenSignedOut="none"` on the market pages, so a reader without a key sees the Excel
+   link and the PilotOffer line; a signed-in key holder still gets "Full history CSV". The PilotOffer (the deliberate
+   addition) is unchanged.
+3. **T-bill market pages showed a pale slab in dark mode.** `/markets/tbills/<country>` still used a hand-rolled
+   `bg-ink text-paper` tile ("CSV download"), which inverts in dark (pass 1, finding 7). *Fixed:* the kit `ActionTile`,
+   titled "The table as CSV" like every other market page.
+4. **`/guides/where-your-shilling-earns-most` was hard to read on a phone.** The pinned first column wrapped each fund name
+   and its source over four to six lines, and the third column ("KES 100,000 earns in a…") was cut off. *Fixed:* kit
+   `DataTable mobile="cards"` (one card per option, rate and earnings as label and value); the table is unchanged from
+   640px, now with a labelled, keyboard-focusable scroll region. The closing link no longer repeats the page title
+   ("Kenya savings and loan rates").
+5. **`/markets/bonds` at desktop left Morocco alone under two full rows**, with two empty columns beside it. *Fixed:* a last
+   card alone on its row spans the row and lays its four facts out in one line (computed from the count, so it stays
+   right as markets are added).
+6. **`/institutions` was an off-kit page.** No breadcrumbs, square cards, a jargon headline ("Cite the right primary"),
+   "pieces" for stories, and SASRA's mandate in lower case ("saccos"). *Fixed:* `PageShell` on the index and the six
+   institution pages (breadcrumbs, kit heading), rounded cards two across from 640px, "Who publishes what", "22
+   stories", "SACCOs"; the institution pages' "Official site ↗" link is 44px on phones.
+7. **`/markets/kenya-tbills` yearly totals broke on a phone** ("KES / 1236.0bn" over two lines, no thousands separator).
+   *Fixed:* one line, 20px on phones (24px from 640px), "KES 1,236.0bn"; the same formatter fixes the auction cards.
+8. **Language chips on `/learn/fr`, `/learn/pt`, `/learn/ar`, `/learn/sw` were 33px** (the QA failure in this slice).
+   *Fixed:* 44px on phones as on `/learn`, and the current language is marked `aria-current="page"`.
+
+## Left, and why
+
+- **The pilot form and the page survey ask the same question.** On `/pricing` and `/data/frontier-local-debt` the pilot
+  form asks "Which would you pay for next? FX / Eurobonds / Inflation" and the footer survey then asks "What would you
+  pay for next?" with the same options. Both feed the founder's demand data, so dropping one is the founder's call.
+- **`/pricing` hero lede runs nine lines on a phone** and the frontier-debt lede eleven; trimming them means rewording
+  positioning copy.
+- **Section chart labels read "Jan 25 27.13%"** on the frontier-debt market cards (January 2025, not 25 January).
+- **Today's "Companies & IPOs" leads with the Quickmart offer that closed on 30 October.** Editorial ordering, not layout.
+- **`/markets/bonds` counts 3,852 bond results; `/data/frontier-local-debt` says 19,899** (bonds and bills). Both are
+  right; a buyer comparing the two pages may not see why.
+- **`/institutions/*` lists every story in full** (CBK: 22 cards with bullets, about 18,000px on a phone). A compact card
+  for index pages is the same template decision as `/brief` and `/archive` (pass 4).
+- Carried over: D-028 fund ordering ("Top money market fund by yield", "Highest published, after tax" on the guide);
+  Kenya's two "30y", Nigeria's two "5y" and Egypt's two "1.5y" rows without issue codes; USD approximations from two
+  sources; breadcrumb height; `/pricing` Institutions/Readers switch; welcome email "every weekday at 7:00"; country
+  files blaming the source when the World Bank does not answer.
+
+## Changed in code
+
+`app/pricing/page.tsx`, `lib/site.ts`, `lib/billing/ratecard.ts`, `components/ui/MicroSurvey.tsx`,
+`components/data/FullHistoryLink.tsx`, `app/markets/kenya-tbills/page.tsx`, `app/markets/kenya-bonds/page.tsx`,
+`app/markets/tbills/[country]/page.tsx`, `components/bonds/BondMarketView.tsx`, `app/markets/bonds/page.tsx`,
+`app/guides/where-your-shilling-earns-most/page.tsx`, `app/institutions/page.tsx`, `app/institutions/[slug]/page.tsx`,
+`lib/taxonomy.ts`, `app/learn/[lang]/page.tsx`. No prices or figures changed; the claims changed are the Morning and
+alerts presented as paid-only, and one "the moment each market reports".
+
+Checks: `npx tsc --noEmit -p .`, `npx eslint` on changed files, `pytest tests/readers -q` (82 passed), `pytest tests/site
+-q` (304 passed, 13 skipped), `npx next build`, `scripts/site-qa.mjs` PASS on the usual list (84 pages × 4 variants) and
+on the slice and this week's pages, both with `--skip-links '^/api/data/'` because this sandbox has no internet.

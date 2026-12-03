@@ -34,7 +34,7 @@ const QUESTIONS: Record<Q, { ask: string; note?: string; options: [string, strin
     options: [
       ["sms_50", "Auction results by SMS · KES 50 a month"],
       ["whatsapp_300", "Rate and auction alerts on WhatsApp · KES 300 a month"],
-      ["pro_1500", "Pro: the Morning, every brief, all tools · KES 1,500 a month"],
+      ["pro_1500", "Pro: every brief, alerts, all tools · KES 1,500 a month"],
       ["free_only", "Nothing: I'd only use it free"],
       ["other", "Something else"],
     ],

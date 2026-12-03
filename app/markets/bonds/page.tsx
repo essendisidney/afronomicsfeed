@@ -70,10 +70,17 @@ export default function BondAuctionsIndex() {
       />
       <SectionTitle kicker="Markets" title="Pick a market" note="Ordered by results held. Dates are the newest result in each dataset; some publishers date results by settlement." />
       <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {markets.map(({ market, facts, issuers }) => {
+        {markets.map(({ market, facts, issuers }, index) => {
           const settlement = market.dateKind === "settlement";
+          // A last card alone on its row (7 markets: one under two full rows of three) spans the row and lays its four
+          // facts out in one line, instead of leaving two empty columns beside it.
+          const last = index === markets.length - 1;
+          const loneSm = last && markets.length % 2 === 1;
+          const loneLg = last && markets.length % 3 === 1;
+          const span = `${loneSm ? "sm:col-span-2" : ""} ${loneLg ? "lg:col-span-3" : loneSm ? "lg:col-span-1" : ""}`;
+          const facts4 = `${loneSm ? "sm:grid-cols-4" : ""} ${loneLg ? "lg:grid-cols-4" : loneSm ? "lg:grid-cols-2" : ""}`;
           return (
-            <li key={market.slug} className="flex flex-col rounded-2xl border border-rule bg-surface px-5 py-5">
+            <li key={market.slug} className={`flex flex-col rounded-2xl border border-rule bg-surface px-5 py-5 ${span}`}>
               <div className="flex items-baseline justify-between gap-3">
                 <h2 className="font-serif text-2xl text-ink">
                   {facts ? (
@@ -89,7 +96,7 @@ export default function BondAuctionsIndex() {
               <p className="mt-1 text-xs leading-5 text-muted">{market.publisher}</p>
               {facts ? (
                 <>
-                  <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 text-sm">
+                  <dl className={`mt-4 grid grid-cols-2 gap-x-4 gap-y-3 text-sm ${facts4}`}>
                     <div>
                       <dt className="text-[12px] text-muted">Results held</dt>
                       <dd className="font-mono text-ink">{facts.results.toLocaleString("en-US")}</dd>

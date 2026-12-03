@@ -79,8 +79,7 @@ export default function KenyaBondsPage() {
             <span className="block">Every row links to its CBK notice</span>
           </ActionTile>
           <p className="mt-2 px-1 text-[13px] font-medium">
-            <FullHistoryLink csv={"/api/data/kenya-bonds"} />
-            <span aria-hidden="true"> · </span>
+            <FullHistoryLink csv={"/api/data/kenya-bonds"} whenSignedOut="none" after={<span aria-hidden="true"> · </span>} />
             <a href={xlsxHref("/api/data/kenya-bonds")} download className="text-forest underline underline-offset-2">
               Excel workbook
             </a>

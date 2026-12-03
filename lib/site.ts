@@ -260,13 +260,13 @@ export const pricing = {
     name: "Open",
     price: "$0",
     period: "",
-    detail: "The Wire, all 54 country files, the data hub with history and CSV downloads, the Morning on the site and the weekly newsletter.",
+    detail: "The Wire, all 54 country files, the data hub with history and CSV downloads, and the Morning and the Weekly by email.",
   },
   pro: {
     name: "Pro",
     price: "KES 1,500",
     period: "/mo",
-    detail: "About $12. Every brief and weekly analysis in full, the Morning note, auction alerts the moment each market reports, and the full field set from the data API.",
+    detail: "About $12. Every brief and weekly analysis in full, auction alerts as each market reports, and the full field set from the data API.",
   },
   professional: {
     name: "Team",

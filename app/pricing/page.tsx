@@ -40,8 +40,8 @@ const rows: Array<[string, boolean | string, boolean | string, boolean | string,
   ["T-bill monitor for ten markets, auction pages and the Sovereign Bill Index", true, true, true, true],
   ["Data hub rankings and CSV downloads", true, true, true, true],
   ["The Afronomics Weekly newsletter", true, true, true, true],
-  ["The Morning note, every weekday before 07:30 Nairobi", "On the site", "By email", "By email", "By email"],
-  ["Treasury-bill auction alerts (push in ten markets, email for Kenya)", "Push", "Push and email", "Push and email", "Push and email"],
+  ["The Morning note by email, every weekday before 07:30 Nairobi", true, true, true, true],
+  ["Treasury-bill auction alerts (push in ten markets, email for Kenya)", true, true, true, true],
   ["Open data API: latest 12 months, no key, 5-minute cache, with attribution", true, true, true, true],
   ["Full briefs, weekly analysis and explainers", "Summaries", true, true, true],
   ["Seats", "1", "1", "5", "By agreement"],
@@ -57,7 +57,7 @@ const rows: Array<[string, boolean | string, boolean | string, boolean | string,
  */
 const readerCopy: Record<string, { label?: string; detail?: string }> = {
   [pricing.pro.name]: {
-    detail: "About $12. Every brief and weekly analysis in full, the Morning note by email, Treasury-bill auction alerts, and the web tools and CSV downloads. One seat.",
+    detail: "About $12. Every brief and weekly analysis in full, Treasury-bill auction alerts, and the web tools and CSV downloads. One seat.",
   },
   [pricing.professional.name]: {
     detail: "About $49. Five Pro seats on one invoice and priority requests for new datasets.",
@@ -312,7 +312,7 @@ export default async function PricingPage({
         <SectionTitle
           kicker="For readers"
           title="Reader plans"
-          note="For individual readers and small teams. Everything on the site is free to read and cite; paid plans add the Morning note, alerts, full analysis and seats."
+          note="For individual readers and small teams. Everything on the site is free to read and cite; paid plans add full analysis and seats."
         />
 
         <div className="mt-6 grid gap-px overflow-hidden rounded-2xl border border-rule bg-rule md:grid-cols-2 lg:grid-cols-4">

@@ -21,16 +21,40 @@ const subscribe = () => () => {};
  * pilot ("Full history: free 30-day pilot", counted as pricing_cta_click). It used to say "sign in with your key",
  * which reads as a dead end to anyone without one; key holders sign in from the PilotOffer line or /downloads. Server-rendered as the sign-in link (pages stay static), switched on the
  * client. The flag grants nothing: the CSV route checks the signed HttpOnly session itself.
+ *
+ * `whenSignedOut="none"` renders nothing for a reader without a key: for the market pages, where `PilotOffer` sits
+ * directly underneath and already offers the pilot (two pilot links in a row read as clutter). `after` follows the
+ * link when it shows (a separator before the next link).
  */
-export function FullHistoryLink({ csv, className = "text-forest underline underline-offset-2" }: { csv: string; className?: string }) {
+export function FullHistoryLink({
+  csv,
+  className = "text-forest underline underline-offset-2",
+  whenSignedOut = "pilot",
+  after,
+}: {
+  csv: string;
+  className?: string;
+  whenSignedOut?: "pilot" | "none";
+  after?: React.ReactNode;
+}) {
   const on = useSyncExternalStore(subscribe, signedIn, () => false);
-  return on ? (
-    <a href={fullHistoryHref(csv)} download className={className}>
-      Full history CSV
-    </a>
-  ) : (
-    <a href={institutionalPilot.href} className={className} data-track="pricing_cta_click">
-      Full history: free {institutionalPilot.days}-day pilot
-    </a>
+  if (on) {
+    return (
+      <>
+        <a href={fullHistoryHref(csv)} download className={className}>
+          Full history CSV
+        </a>
+        {after}
+      </>
+    );
+  }
+  if (whenSignedOut === "none") return null;
+  return (
+    <>
+      <a href={institutionalPilot.href} className={className} data-track="pricing_cta_click">
+        Full history: free {institutionalPilot.days}-day pilot
+      </a>
+      {after}
+    </>
   );
 }

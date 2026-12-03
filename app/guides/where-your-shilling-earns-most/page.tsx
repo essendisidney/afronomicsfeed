@@ -3,6 +3,7 @@ import Link from "next/link";
 import { NewsletterBand } from "@/components/data/NewsletterBand";
 import { PageShell } from "@/components/data/PageShell";
 import { SectionTitle } from "@/components/data/parts";
+import { DataTable } from "@/components/ui/DataTable";
 import { rateOptions, type RateOption } from "@/lib/data/kenya-rates";
 import { saccoLatest } from "@/lib/data/saccos";
 import { site } from "@/lib/site";
@@ -27,40 +28,54 @@ function fromOption(o: RateOption): Row {
   return { name: o.name, net: o.net, gross: o.gross, note: o.tax ? `${(o.tax * 100).toFixed(0)}% withholding tax deducted` : "tax-free", lockIn: o.lockIn, publisher: o.publisher, source: o.source, when: asOf(o.asOf) };
 }
 
-function Table({ rows }: { rows: Row[] }) {
+/** One card per option on a phone (the pinned-column table left the name column four lines tall), a table from 640px. */
+function Table({ rows, label }: { rows: Row[]; label: string }) {
   return (
-    <div className="mt-3 overflow-x-auto">
-      <table className="data-table">
-        <thead>
-          <tr>
-            <th>Option</th>
-            <th className="text-right">Rate after tax</th>
-            <th className="text-right">KES 100,000 earns in a year</th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((r) => (
-            <tr key={r.name}>
-              <td className="text-sm">
-                {r.name}
-                <span className="block text-[11px] text-muted">
-                  {r.lockIn} ·{" "}
-                  <a href={r.source} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
-                    {r.publisher}
-                  </a>
-                  , {r.when}
-                </span>
-              </td>
-              <td className="text-right text-sm font-semibold">
-                {r.net != null ? `${r.net.toFixed(2)}%` : `${r.gross.toFixed(2)}%*`}
-                <span className="block text-[11px] font-normal text-muted">{r.note}</span>
-              </td>
-              <td className="text-right text-sm">{kes((AMOUNT * (r.net ?? r.gross)) / 100)}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+    <DataTable
+      className="mt-3"
+      label={label}
+      mobile="cards"
+      rows={rows}
+      rowKey={(r) => r.name}
+      columns={[
+        {
+          key: "option",
+          header: "Option",
+          className: "text-sm",
+          cell: (r) => (
+            <>
+              {r.name}
+              <span className="block text-[11px] font-normal text-muted">
+                {r.lockIn} ·{" "}
+                <a href={r.source} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
+                  {r.publisher}
+                </a>
+                , {r.when}
+              </span>
+            </>
+          ),
+        },
+        {
+          key: "net",
+          header: "Rate after tax",
+          numeric: true,
+          className: "text-sm",
+          cell: (r) => (
+            <>
+              <span className="font-semibold text-ink">{r.net != null ? `${r.net.toFixed(2)}%` : `${r.gross.toFixed(2)}%*`}</span>
+              <span className="block text-[11px] font-normal text-muted">{r.note}</span>
+            </>
+          ),
+        },
+        {
+          key: "earns",
+          header: `${kes(AMOUNT)} earns in a year`,
+          numeric: true,
+          className: "text-sm",
+          cell: (r) => kes((AMOUNT * (r.net ?? r.gross)) / 100),
+        },
+      ]}
+    />
   );
 }
 
@@ -112,17 +127,17 @@ export default function ShillingGuidePage() {
     >
       <section>
         <SectionTitle kicker="1" title="Money you may need any time" note="You can withdraw within days. Fund yields change daily; past yields are not a promise." />
-        <Table rows={anyTime} />
+        <Table rows={anyTime} label="Money you may need any time" />
       </section>
       <section className="mt-12">
         <SectionTitle kicker="2" title="Money you can leave for months" note="Higher rates for leaving it: a bill is held to maturity and needs at least KES 50,000." />
-        <Table rows={months} />
+        <Table rows={months} label="Money you can leave for months" />
         {sacco ? <p className="mt-2 text-[12px] text-muted">* SACCO deposit interest is the industry average for {sacco.year}, before tax; SACCOs also pay a dividend on share capital (industry average {sacco.dividend_pct.toFixed(2)}%). Individual SACCOs pay more or less.</p> : null}
       </section>
       {years.length ? (
         <section className="mt-12">
           <SectionTitle kicker="3" title="Money for years" note="Treasury bonds pay more for longer. Selling before maturity can mean a lower price." />
-          <Table rows={years} />
+          <Table rows={years} label="Money for years" />
         </section>
       ) : null}
 
@@ -148,7 +163,7 @@ export default function ShillingGuidePage() {
         Rates are each publisher&rsquo;s latest and change; this page updates on its own. Information, not advice: Afronomics does not recommend any
         product or provider. Full comparison:{" "}
         <Link href="/rates/kenya" className="underline underline-offset-2">
-          where the shilling earns most
+          Kenya savings and loan rates
         </Link>
         .
       </p>

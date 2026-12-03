@@ -94,8 +94,8 @@ export function BondMarketView({ market, rows, updatedAt, issuer = null, issuers
               {market.slug === "waemu" ? "All eight WAEMU issuers" : `${market.country}`} · source: {market.publisher}
             </span>
           </ActionTile>
-          <p className="mt-2 px-1 text-[13px] font-medium">
-            <FullHistoryLink csv={n.csv} />
+          <p className="mt-2 px-1 text-[13px] font-medium empty:hidden">
+            <FullHistoryLink csv={n.csv} whenSignedOut="none" />
           </p>
           <PilotOffer next={`/markets/bonds/${market.slug}`} />
         </>

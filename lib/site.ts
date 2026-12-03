@@ -35,7 +35,7 @@ export const nav = [
     label: "Stories",
     short: "Stories",
     hint: "Verdicts, briefs, explainers, the Casebook",
-    match: ["/receipts", "/pulse", "/stories", "/brief", "/weekly", "/explainers", "/news", "/archive", "/topics", "/institutions", "/casebook"],
+    match: ["/receipts", "/stories", "/brief", "/weekly", "/explainers", "/news", "/archive", "/topics", "/institutions", "/casebook"],
   },
   {
     href: "/numbers",
@@ -203,7 +203,6 @@ export const footerColumns = [
     title: "Stories",
     links: [
       { href: "/receipts", label: "All stories" },
-      { href: "/pulse", label: "Pulse" },
       { href: "/stories", label: "Briefs & explainers" },
       { href: "/weekly", label: "Weekly" },
       { href: "/casebook", label: "Casebook" },
@@ -261,13 +260,13 @@ export const pricing = {
     name: "Open",
     price: "$0",
     period: "",
-    detail: "The Wire, all 54 country files, the data hub with history and CSV downloads, the Morning on the site and the weekly newsletter.",
+    detail: "The Wire, all 54 country files, the data hub with history and CSV downloads, and the Morning and the Weekly by email.",
   },
   pro: {
     name: "Pro",
     price: "KES 1,500",
     period: "/mo",
-    detail: "About $12. Every brief and weekly analysis in full, the Morning note, auction alerts as each market reports, and the full field set from the data API.",
+    detail: "About $12. Every brief and weekly analysis in full, auction alerts as each market reports, and the full field set from the data API.",
   },
   professional: {
     name: "Team",

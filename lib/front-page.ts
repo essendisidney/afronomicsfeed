@@ -138,7 +138,11 @@ const byDateDesc = (a: StoryCard, b: StoryCard) => b.date.localeCompare(a.date) 
 export function frontPageRows(leadSlug: string | null, receipts: Receipt[] = visibleReceipts(), now?: number) {
   const cards = [
     ...receipts.filter((r) => r.slug !== leadSlug).map(receiptCard),
-    ...getArticlesByCategory("brief").map(briefCard).filter((c): c is StoryCard => c != null),
+    ...getArticlesByCategory("brief")
+      // A brief past its `expires` date (a closed offer, a passed deadline) leaves the front page; it stays in the archive.
+      .filter((a) => !a.expires || a.expires >= nairobiDay(now ?? Date.now()))
+      .map(briefCard)
+      .filter((c): c is StoryCard => c != null),
   ].sort((a, b) => b.date.localeCompare(a.date) || a.order - b.order || a.key.localeCompare(b.key));
   return topicRows
     .map((row, i) => {

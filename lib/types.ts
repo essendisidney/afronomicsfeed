@@ -26,6 +26,8 @@ export type ArticleFrontmatter = {
   fileFor?: string;
   soWhat?: string;
   unknowns?: string[];
+  /** ISO date after which the brief is out of date (an offer that closed, a deadline that passed): it leaves the front page but stays in the archive. */
+  expires?: string;
 };
 
 export type Article = ArticleFrontmatter & {

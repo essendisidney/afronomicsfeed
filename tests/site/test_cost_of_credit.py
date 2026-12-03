@@ -7,6 +7,7 @@ Runs the TypeScript directly with node's type stripping (Node 22.6 or later); sk
 import json
 import shutil
 import subprocess
+from datetime import date, timedelta
 from pathlib import Path
 
 import pytest
@@ -110,7 +111,10 @@ def test_reading_from_the_files_we_hold():
         return r["pct"] + r.get("daily_kes_per_1000", 0) * r["days"] / 10
 
     mobile = [{"product": r["product"], "provider": r["provider"], "source": r["source"], "readOn": r["read_on"], "termCostPct": term(r), "days": r["days"], "from": r["from"]} for r in loans]
-    as_of = max(r["read_on"] for r in loans)
+    # Date the reading from the newest source we hold, so a CBK month that ends after the last provider read still counts.
+    y, m = map(int, latest["month"].split("-"))
+    bank_end = (date(y + m // 12, m % 12 + 1, 1) - timedelta(days=1)).isoformat()
+    as_of = max(max(r["read_on"] for r in loans), bank_end)
     r = run({"r": {"asOf": as_of, "bank": {"month": latest["month"], "lending": latest["lending"], "source": rates["bank_rates"]["source"]}, "mobile": mobile}})["r"]
     for row in r["mobileProducts"]:
         assert row["source"].startswith("https://") and row["readOn"]

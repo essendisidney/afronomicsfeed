@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { cache } from "react";
+import { loadHealth } from "./health";
 import { auctionCurve } from "./kenya-bonds";
 import { latestByTenor, loadTbills } from "./kenya-tbills";
 
@@ -136,7 +137,10 @@ export function fairBench() {
   const { options } = rateOptions();
   const bill91 = options.find((o) => o.name === "91-day Treasury bill");
   const bill364 = options.find((o) => o.name === "364-day Treasury bill");
-  const funds = options.filter((o) => o.group === "Money market funds").sort((a, b) => b.net - a.net);
+  // A fund whose published yield data_health.py marks late (unchanged for weeks, or its page not updated) is not a
+  // fair benchmark: the reader would be measured against a rate nobody may be paying now.
+  const doubted = new Set((loadHealth()?.items ?? []).filter((x) => x.area === "Money market funds" && x.status === "late").map((x) => x.name));
+  const funds = options.filter((o) => o.group === "Money market funds" && !doubted.has(o.name)).sort((a, b) => b.net - a.net);
   const bank = loadKenyaRates().bank_rates?.rows?.[0];
   if (!bill91 || !bill364 || !bank) return null;
   return {

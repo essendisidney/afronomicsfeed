@@ -3,12 +3,57 @@
  "publisher": "Bank of Uganda",
  "source_page": "https://www.bou.or.ug/bouwebsite/FinancialMarkets/tbillsauctionresults.html",
  "compiled_by": "Afronomics (afronomicsfeed.com)",
- "updated_at": "2026-11-18T13:06:51+00:00",
+ "updated_at": "2026-12-03T07:11:32+00:00",
  "units": {
   "amounts": "UGX millions",
   "rates": "money-market yield, percent per annum (discount rate and effective yield also given)"
  },
  "rows": [
+  {
+   "tenor": 364,
+   "auction_no": 1239,
+   "auction_date": "2026-12-02",
+   "value_date": "2026-12-03",
+   "offered_ugx_m": 375000.0,
+   "received_ugx_m": 709108.7,
+   "accepted_ugx_m": 470608.7,
+   "discount_rate": 13.041,
+   "weighted_avg_rate": 14.99,
+   "effective_yield": 14.993,
+   "price_per_100": 86.995,
+   "bid_to_cover": 1.507,
+   "source": "https://bou.or.ug/uploads/Press_Release_Report_for_the_91_Days_182_Days_364_Days_T_Bills_Auction_02_Dec_2026_ccde18a7ed.pdf"
+  },
+  {
+   "tenor": 182,
+   "auction_no": 1239,
+   "auction_date": "2026-12-02",
+   "value_date": "2026-12-03",
+   "offered_ugx_m": 40500.0,
+   "received_ugx_m": 57243.6,
+   "accepted_ugx_m": 6243.6,
+   "discount_rate": 12.209,
+   "weighted_avg_rate": 13.001,
+   "effective_yield": 13.425,
+   "price_per_100": 93.912,
+   "bid_to_cover": 9.168,
+   "source": "https://bou.or.ug/uploads/Press_Release_Report_for_the_91_Days_182_Days_364_Days_T_Bills_Auction_02_Dec_2026_ccde18a7ed.pdf"
+  },
+  {
+   "tenor": 91,
+   "auction_no": 1239,
+   "auction_date": "2026-12-02",
+   "value_date": "2026-12-03",
+   "offered_ugx_m": 16400.0,
+   "received_ugx_m": 154556.5,
+   "accepted_ugx_m": 8656.5,
+   "discount_rate": 10.573,
+   "weighted_avg_rate": 10.859,
+   "effective_yield": 11.31,
+   "price_per_100": 97.364,
+   "bid_to_cover": 17.854,
+   "source": "https://bou.or.ug/uploads/Press_Release_Report_for_the_91_Days_182_Days_364_Days_T_Bills_Auction_02_Dec_2026_ccde18a7ed.pdf"
+  },
   {
    "tenor": 364,
    "auction_no": 1238,
@@ -8359,6 +8404,15 @@
    ]
   },
   "https://bou.or.ug/uploads/Press_Release_Report_for_the_91_Days_182_Days_364_Days_T_Bills_Auction_18_Nov_2026_df4ee8a393.pdf": {
+   "status": "parsed",
+   "ocr": false,
+   "tenors": [
+    91,
+    182,
+    364
+   ]
+  },
+  "https://bou.or.ug/uploads/Press_Release_Report_for_the_91_Days_182_Days_364_Days_T_Bills_Auction_02_Dec_2026_ccde18a7ed.pdf": {
    "status": "parsed",
    "ocr": false,
    "tenors": [

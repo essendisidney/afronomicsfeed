@@ -5,13 +5,15 @@ import { PageShell } from "@/components/data/PageShell";
 import { SectionTitle } from "@/components/data/parts";
 import { DataTerms } from "@/components/billing/DataTerms";
 import { EnquiryForm } from "@/components/ui/EnquiryForm";
+import { DeveloperKeyForm } from "@/components/ui/DeveloperKeyForm";
+import { DEV_MONTHS, DEV_ROWS } from "@/lib/api";
 import { billMarkets } from "@/lib/data/sovereign-bills";
 import { site } from "@/lib/site";
 import { fitDescription } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Data API: African bond and T-bill auctions as JSON",
-  description: fitDescription("A free JSON API for African government bond and Treasury bill auction results and the Afronomics borrowing-cost measures, every row linked to its source. The latest 12 months are free with no key; full history and commercial use need a pilot or paid key."),
+  description: fitDescription("A free JSON API for African government bond and Treasury bill auction results and the Afronomics borrowing-cost measures, every row linked to its source. The latest 12 months are free with no key, 24 months with a free developer key; full history and commercial use need a pilot or paid key."),
   alternates: { canonical: `${site.url}/developers` },
 };
 
@@ -84,7 +86,11 @@ export default function DevelopersPage() {
             borrowing-cost measures
           </Link>
           , open to any script or spreadsheet. The latest 12 months, up to 100 rows a call, need no key and no sign-up: call it, keep the credit
-          line, and link back. Full history, larger calls and any commercial use, including internal use at a fund, bank or firm, need a{" "}
+          line, and link back.{" "}
+          <a href="#key" className="font-semibold text-forest underline underline-offset-2">
+            A free developer key
+          </a>{" "}
+          widens that to {DEV_MONTHS} months and {DEV_ROWS} rows a call. Full history, larger calls and any commercial use, including internal use at a fund, bank or firm, need a{" "}
           <Link href="/pricing#pilot" className="font-semibold text-forest underline underline-offset-2">
             pilot or paid key
           </Link>
@@ -100,6 +106,20 @@ export default function DevelopersPage() {
         </p>
       }
     >
+      <section id="key" className="mb-14 max-w-3xl scroll-mt-24 border border-rule bg-paper-2 px-5 py-6 sm:px-6">
+        <SectionTitle kicker="Free developer key" title={`${DEV_MONTHS} months of history, ${DEV_ROWS} rows a call, free`} />
+        <p className="mt-3 text-sm leading-6 text-ink-soft">
+          Any email address, sent at once, no expiry. It is for building and testing; full history, 5,000 rows a call and commercial use need a{" "}
+          <Link href="/pricing#pilot" className="underline underline-offset-2">
+            pilot or paid key
+          </Link>
+          .
+        </p>
+        <div className="mt-5">
+          <DeveloperKeyForm />
+        </div>
+      </section>
+
       <SectionTitle kicker="Endpoints" title="Four calls cover everything" />
       <div className="overflow-x-auto">
         <table className="data-table mt-2">
@@ -174,6 +194,10 @@ export default function DevelopersPage() {
             </Link>{" "}
             with your key: for 12 hours the site&apos;s CSV links give the full history, counted against the key. The key never goes into a link. Analyst keys
             work for CSV files only, not the JSON API.
+          </li>
+          <li>
+            A free developer key (<a href="#key" className="underline underline-offset-2">above</a>) returns rows from the latest {DEV_MONTHS} months, up to{" "}
+            {DEV_ROWS} a call, with <code className="text-[13px]">X-Afronomics-Key: developer</code>. It does not unlock full-history downloads.
           </li>
           <li>
             A key that is unknown, revoked or expired is not an error: the call gets the free tier, with{" "}

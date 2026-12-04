@@ -43,3 +43,13 @@ def test_failures_in_a_row_stop_at_the_last_success(monkeypatch):
 def test_no_token_means_no_network_and_no_entries(monkeypatch):
     monkeypatch.delenv("GITHUB_TOKEN", raising=False)
     assert data_health.workflows() == []
+
+
+def test_domain_expiry_warns_before_it_lapses():
+    from datetime import date
+
+    today = date(2026, 12, 4)
+    assert data_health.expiry_status(date(2027, 9, 1), today)[0] == "ok"
+    assert data_health.expiry_status(date(2026, 12, 20), today)[0] == "late"
+    status, detail = data_health.expiry_status(date(2026, 12, 8), today)
+    assert status == "failed" and "4 days" in detail

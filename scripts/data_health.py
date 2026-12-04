@@ -303,6 +303,35 @@ def reachable() -> tuple[bool, str]:
     return True, "The public address serves the site."
 
 
+RDAP = "https://rdap.verisign.com/com/v1/domain/afronomicsfeed.com"
+
+
+def expiry_status(expires: date, today: date) -> tuple[str, str]:
+    """ok, late (renew soon) or failed (days away), from the registration's expiry date."""
+    left = (expires - today).days
+    when = f"{expires.day} {expires.strftime('%b %Y')}"
+    if left < 7:
+        return "failed", f"The domain registration ends {when}, in {left} days. Renew it now at the registrar, or the site goes dark as it did 13–28 Nov 2026."
+    if left < 30:
+        return "late", f"The domain registration ends {when}, in {left} days. Renew it, and turn on auto-renew at the registrar."
+    return "ok", f"The domain registration runs to {when}."
+
+
+def domain_item(today: date) -> list[dict]:
+    """The domain's expiry from the .com registry (RDAP). The November 2026 outage began at the registrar, which no
+    other check sees coming. A failed lookup is a gap, never a failure: the registry being slow is not the site down."""
+    try:
+        req = urllib.request.Request(RDAP, headers={"User-Agent": "afronomics-data-health", "Accept": "application/rdap+json"})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            events = json.loads(r.read().decode("utf-8")).get("events", [])
+        raw = next(e["eventDate"] for e in events if e.get("eventAction") == "expiration")
+        expires = datetime.fromisoformat(raw.replace("Z", "+00:00")).date()
+    except Exception as e:
+        return [item("Site", "Domain registration", "gap", f"Could not read the expiry date from the registry ({str(e)[:120]}).")]
+    status, detail = expiry_status(expires, today)
+    return [item("Site", "Domain registration", status, detail, due=expires)]
+
+
 def site_items(previous: list[dict]) -> list[dict]:
     """The address check and the visit-records check, as /status and desk items. Inside GitHub Actions only."""
     if not os.environ.get("GITHUB_ACTIONS"):
@@ -310,7 +339,8 @@ def site_items(previous: list[dict]) -> list[dict]:
     ok, detail = reachable()
     if not ok:
         print(f"::error title=Site unreachable::{detail}")
-    return [item("Site", "Public address", "ok" if ok else "failed", detail)] + recording(previous)
+    today = datetime.now(NAIROBI).date()
+    return [item("Site", "Public address", "ok" if ok else "failed", detail)] + domain_item(today) + recording(previous)
 
 
 def main() -> int:

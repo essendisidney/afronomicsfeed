@@ -23,10 +23,10 @@
   "bonds:zambia": "2026-10-13"
  },
  "overall": {
-  "timed": 41,
-  "results": 98,
-  "p50_h": 6.0,
-  "p90_h": 19.2
+  "timed": 42,
+  "results": 99,
+  "p50_h": 6.1,
+  "p90_h": 19.0
  },
  "summary": [
   {
@@ -55,10 +55,10 @@
    "kind": "bills",
    "market": "ghana",
    "name": "Ghana",
-   "results": 6,
-   "timed": 6,
-   "p50_h": 4.9,
-   "p90_h": 13.6,
+   "results": 7,
+   "timed": 7,
+   "p50_h": 6.8,
+   "p90_h": 13.1,
    "publisher_time": "upload time in the Bank of Ghana's media index",
    "status": "measured"
   },
@@ -227,6 +227,16 @@
    "published_at": "2026-12-03T14:27:03+00:00",
    "published_how": "Last-Modified of the result's own document",
    "delay_h": 16.39
+  },
+  {
+   "key": "bills:ghana:2026-12-03",
+   "kind": "bills",
+   "market": "ghana",
+   "date": "2026-12-03",
+   "first_seen_at": "2026-12-04T16:57:13+00:00",
+   "published_at": "2026-12-04T09:27:41+00:00",
+   "published_how": "upload time in the Bank of Ghana's media index",
+   "delay_h": 7.49
   },
   {
    "key": "bills:uganda:2026-12-02",
@@ -1294,5 +1304,5 @@
    "first_seen_at": null
   }
  ],
- "updated_at": "2026-12-04T06:57:59+00:00"
+ "updated_at": "2026-12-04T17:04:47+00:00"
 }

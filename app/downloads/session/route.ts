@@ -56,6 +56,8 @@ export async function POST(request: Request) {
   if (!check.ok) return back(request, "unavailable", next);
   const plan = typeof check.value === "string" ? check.value : null;
   if (!plan) return back(request, "invalid", next);
+  // A free developer key (migration 0052) widens the API's free window; it is not a download licence.
+  if (plan === "developer") return back(request, "developer", next);
 
   const minted = mintSession(key, plan);
   if (!minted) return back(request, "unavailable", next);

@@ -10,6 +10,7 @@ import { lenderHref, loadLenders } from "@/lib/data/loan-apps";
 import { billMarkets } from "@/lib/data/sovereign-bills";
 import { site } from "@/lib/site";
 import { visibleCases } from "@/lib/cases";
+import { allPulses } from "@/lib/pulse";
 import { institutions as registryInstitutions } from "@/lib/registry";
 import { learnLangs, loadLessons } from "@/lib/learn-i18n";
 import { institutions, topics } from "@/lib/taxonomy";
@@ -150,6 +151,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...countries.map((country) => page(`/countries/${country.slug}`, "daily", 0.8)),
     ...indicatorDefs.map((def) => page(`/data/${def.slug}`, "weekly", 0.7)),
     ...currencyCodes.map((code) => page(`/markets/currencies/${pairSlug(code)}`, "hourly", 0.6)),
+    page("/pulse", "daily", 0.8),
+    ...allPulses().map((p) => ({
+      url: `${site.url}/pulse/${p.slug}`,
+      lastModified: new Date(`${p.date}T00:00:00+03:00`),
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+    })),
     ...getAllArticles().map((article) => ({
       url: `${site.url}${articleHref(article.category, article.slug)}`,
       lastModified: new Date(`${article.date}T00:00:00+03:00`),

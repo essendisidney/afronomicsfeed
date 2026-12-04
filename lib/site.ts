@@ -35,7 +35,7 @@ export const nav = [
     label: "Stories",
     short: "Stories",
     hint: "Verdicts, briefs, explainers, the Casebook",
-    match: ["/receipts", "/stories", "/brief", "/weekly", "/explainers", "/news", "/archive", "/topics", "/institutions", "/casebook"],
+    match: ["/receipts", "/pulse", "/stories", "/brief", "/weekly", "/explainers", "/news", "/archive", "/topics", "/institutions", "/casebook"],
   },
   {
     href: "/numbers",
@@ -203,6 +203,7 @@ export const footerColumns = [
     title: "Stories",
     links: [
       { href: "/receipts", label: "All stories" },
+      { href: "/pulse", label: "Pulse" },
       { href: "/stories", label: "Briefs & explainers" },
       { href: "/weekly", label: "Weekly" },
       { href: "/casebook", label: "Casebook" },

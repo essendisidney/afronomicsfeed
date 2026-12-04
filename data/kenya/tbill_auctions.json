@@ -3,12 +3,60 @@
  "publisher": "Central Bank of Kenya",
  "source_page": "https://www.centralbank.go.ke/bills-bonds/treasury-bills/",
  "compiled_by": "Afronomics (afronomicsfeed.com)",
- "updated_at": "2026-11-26T21:08:44+00:00",
+ "updated_at": "2026-12-04T06:50:15+00:00",
  "units": {
   "amounts": "KES millions",
   "rates": "percent per annum"
  },
  "rows": [
+  {
+   "tenor": 364,
+   "issue": "2641",
+   "maturity": "2027-12-06",
+   "offered_kes_m": 10000.0,
+   "received_kes_m": 7651.79,
+   "accepted_kes_m": 7651.79,
+   "competitive_kes_m": 4442.02,
+   "noncompetitive_kes_m": 3209.77,
+   "weighted_avg_rate": 8.9841,
+   "market_weighted_avg_rate": 8.9841,
+   "price_per_100": 91.7772,
+   "value_date": "2026-12-07",
+   "subscription_pct": 76.52,
+   "source": "https://www.centralbank.go.ke/uploads/91_day_historical_treasury_bill_results/949987500_RESULTS%202711-091%202685-182%202641-364%20DATED%2007-12-2026.pdf"
+  },
+  {
+   "tenor": 182,
+   "issue": "2685",
+   "maturity": "2027-06-07",
+   "offered_kes_m": 10000.0,
+   "received_kes_m": 3150.92,
+   "accepted_kes_m": 3142.33,
+   "competitive_kes_m": 957.92,
+   "noncompetitive_kes_m": 2184.4,
+   "weighted_avg_rate": 8.809,
+   "market_weighted_avg_rate": 8.8139,
+   "price_per_100": 95.7924,
+   "value_date": "2026-12-07",
+   "subscription_pct": 31.51,
+   "source": "https://www.centralbank.go.ke/uploads/91_day_historical_treasury_bill_results/949987500_RESULTS%202711-091%202685-182%202641-364%20DATED%2007-12-2026.pdf"
+  },
+  {
+   "tenor": 91,
+   "issue": "2711",
+   "maturity": "2027-03-08",
+   "offered_kes_m": 8000.0,
+   "received_kes_m": 39945.47,
+   "accepted_kes_m": 39945.47,
+   "competitive_kes_m": 32441.95,
+   "noncompetitive_kes_m": 7503.52,
+   "weighted_avg_rate": 8.7493,
+   "market_weighted_avg_rate": 8.7493,
+   "price_per_100": 97.8652,
+   "value_date": "2026-12-07",
+   "subscription_pct": 499.32,
+   "source": "https://www.centralbank.go.ke/uploads/91_day_historical_treasury_bill_results/949987500_RESULTS%202711-091%202685-182%202641-364%20DATED%2007-12-2026.pdf"
+  },
   {
    "tenor": 364,
    "issue": "2640",
@@ -44813,6 +44861,14 @@
    ]
   },
   "https://www.centralbank.go.ke/uploads/91_day_historical_treasury_bill_results/1181646288_RESULTS%202710-091%202685-182%202640-364%20DATED%2030-11-2026.pdf": {
+   "status": "parsed",
+   "tenors": [
+    91,
+    182,
+    364
+   ]
+  },
+  "https://www.centralbank.go.ke/uploads/91_day_historical_treasury_bill_results/949987500_RESULTS%202711-091%202685-182%202641-364%20DATED%2007-12-2026.pdf": {
    "status": "parsed",
    "tenors": [
     91,

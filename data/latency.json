@@ -23,20 +23,20 @@
   "bonds:zambia": "2026-10-13"
  },
  "overall": {
-  "timed": 40,
-  "results": 97,
-  "p50_h": 5.7,
-  "p90_h": 19.4
+  "timed": 41,
+  "results": 98,
+  "p50_h": 6.0,
+  "p90_h": 19.2
  },
  "summary": [
   {
    "kind": "bills",
    "market": "kenya",
    "name": "Kenya",
-   "results": 7,
-   "timed": 7,
-   "p50_h": 5.3,
-   "p90_h": 23.1,
+   "results": 8,
+   "timed": 8,
+   "p50_h": 5.7,
+   "p90_h": 25.6,
    "publisher_time": "Last-Modified of the result's own document",
    "status": "measured"
   },
@@ -218,6 +218,16 @@
   }
  ],
  "results": [
+  {
+   "key": "bills:kenya:2026-12-07",
+   "kind": "bills",
+   "market": "kenya",
+   "date": "2026-12-07",
+   "first_seen_at": "2026-12-04T06:50:15+00:00",
+   "published_at": "2026-12-03T14:27:03+00:00",
+   "published_how": "Last-Modified of the result's own document",
+   "delay_h": 16.39
+  },
   {
    "key": "bills:uganda:2026-12-02",
    "kind": "bills",
@@ -1284,5 +1294,5 @@
    "first_seen_at": null
   }
  ],
- "updated_at": "2026-12-03T07:12:30+00:00"
+ "updated_at": "2026-12-04T06:57:59+00:00"
 }

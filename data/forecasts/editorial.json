@@ -585,6 +585,78 @@
    "unit": "KES bn",
    "check_source": "National Treasury, Budget Statement for 2027/28 (scheduled for 18 March 2027)",
    "check_date": "2027-03-18"
+  },
+  {
+   "id": "RC-2026-12-03-december-bond-long-money-1",
+   "receipt": "2026-12-03-december-bond-long-money",
+   "written_at": "2026-12-03T10:59:08Z",
+   "statement": "FXD1/2020/015 sells on 9 December 2026 at a lower rate than its June 2026 sale, 13.312%",
+   "measure": "Weighted average rate of accepted bids for FXD1/2020/015, CBK Treasury bond results for the issue dated 14 December 2026",
+   "comparator": "<",
+   "threshold": 13.312,
+   "unit": "%",
+   "check_source": "CBK, Treasury bond results, FXD1/2020/015 dated 14 December 2026 (centralbank.go.ke, historical Treasury bond results)",
+   "check_date": "2026-12-11"
+  },
+  {
+   "id": "RC-2026-12-03-december-bond-long-money-2",
+   "receipt": "2026-12-03-december-bond-long-money",
+   "written_at": "2026-12-03T10:59:08Z",
+   "statement": "FXD1/2020/015 sells on 9 December 2026 at a higher rate than the 12.6193% paid on 23 November for FXD1/2019/015, which has a year less to run",
+   "measure": "Weighted average rate of accepted bids for FXD1/2020/015, CBK Treasury bond results for the issue dated 14 December 2026",
+   "comparator": ">",
+   "threshold": 12.6193,
+   "unit": "%",
+   "check_source": "CBK, Treasury bond results, FXD1/2020/015 dated 14 December 2026 (centralbank.go.ke, historical Treasury bond results)",
+   "check_date": "2026-12-11"
+  },
+  {
+   "id": "RC-2026-12-03-december-bond-long-money-3",
+   "receipt": "2026-12-03-december-bond-long-money",
+   "written_at": "2026-12-03T10:59:08Z",
+   "statement": "The CBK accepts at least the KES 30 billion offered",
+   "measure": "Amount accepted for FXD1/2020/015, CBK Treasury bond results for the issue dated 14 December 2026",
+   "comparator": ">=",
+   "threshold": 30000,
+   "unit": "KES m",
+   "check_source": "CBK, Treasury bond results, FXD1/2020/015 dated 14 December 2026 (centralbank.go.ke, historical Treasury bond results)",
+   "check_date": "2026-12-11"
+  },
+  {
+   "id": "RC-2026-12-04-borrowing-at-home-first-quarter-1",
+   "receipt": "2026-12-04-borrowing-at-home-first-quarter",
+   "written_at": "2026-12-04T01:17:49Z",
+   "statement": "Net domestic financing for July to December 2026 is more than KES 515 billion, half the KES 1,030 billion planned for the year",
+   "measure": "Net domestic financing, July to December 2026, National Treasury Quarterly Economic and Budgetary Review, second quarter 2026/27",
+   "comparator": ">",
+   "threshold": 515,
+   "unit": "KES bn",
+   "check_source": "National Treasury, Quarterly Economic and Budgetary Review, second quarter 2026/27 (due within 45 days of the quarter's end, PFM Act section 83)",
+   "check_date": "2027-02-14"
+  },
+  {
+   "id": "RC-2026-12-04-borrowing-at-home-first-quarter-2",
+   "receipt": "2026-12-04-borrowing-at-home-first-quarter",
+   "written_at": "2026-12-04T01:17:49Z",
+   "statement": "Total revenue including A-I-A for July to December 2026 comes in below its target",
+   "measure": "Total revenue including Ministerial A-I-A, July to December 2026: outturn minus target",
+   "comparator": "<",
+   "threshold": 0,
+   "unit": "KES bn",
+   "check_source": "National Treasury, Quarterly Economic and Budgetary Review, second quarter 2026/27 (due within 45 days of the quarter's end, PFM Act section 83)",
+   "check_date": "2027-02-14"
+  },
+  {
+   "id": "RC-2026-12-04-borrowing-at-home-first-quarter-3",
+   "receipt": "2026-12-04-borrowing-at-home-first-quarter",
+   "written_at": "2026-12-04T01:17:49Z",
+   "statement": "Gross domestic debt is above KES 8,100 billion in the latest week shown in the CBK Weekly Bulletin of 8 January 2027",
+   "measure": "Gross Domestic Debt, latest week in Table 7 of the CBK Weekly Bulletin dated 8 January 2027",
+   "comparator": ">",
+   "threshold": 8100,
+   "unit": "KES bn",
+   "check_source": "CBK Weekly Bulletin, 8 January 2027 (centralbank.go.ke, weekly bulletins)",
+   "check_date": "2027-01-08"
   }
  ],
  "outcomes": [],

@@ -12,6 +12,7 @@ import { renderTime } from "@/lib/data/fetcher";
 import { editorialRows, editorialScore } from "@/lib/editorial";
 import { formatDate } from "@/lib/format";
 import { frontPageRows } from "@/lib/front-page";
+import { allPulses } from "@/lib/pulse";
 import { loadLedger, score } from "@/lib/ledger";
 import { visibleReceipts } from "@/lib/receipts";
 import { pickLead, rotate, slotOf } from "@/lib/rotation";
@@ -53,6 +54,7 @@ export default async function TodayPage() {
   const moves = await whatChanged();
   const tiles = numbersThatMoved();
   const receipts = visibleReceipts();
+  const pulse = allPulses()[0];
   // Rotation (lib/rotation.ts): the lead, the rows and the tools take turns every 3 hours, Nairobi time.
   const picked = pickLead(receipts, now);
   // A story older than LEAD_STALE_DAYS no longer leads Today when the week's data moves can lead instead: the page
@@ -142,6 +144,18 @@ export default async function TodayPage() {
           </Link>
           <FoundCounter />
         </section>
+
+        {pulse ? (
+          <Link
+            href={`/pulse/${pulse.slug}`}
+            className="group mt-4 flex min-h-11 items-baseline gap-3 rounded-xl border border-rule bg-surface px-4 py-2.5 text-[14px] leading-5 hover:border-ink"
+          >
+            <span className="t-label shrink-0 text-gold">Pulse</span>
+            <span className="shrink-0 font-semibold text-ink tabular">{pulse.number}</span>
+            <span className="min-w-0 truncate text-ink-soft group-hover:text-ink">{pulse.title}</span>
+            <span aria-hidden="true" className="ml-auto shrink-0 text-forest">→</span>
+          </Link>
+        ) : null}
 
         <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
           <section id="top-story" aria-label={lead ? "Top story" : "What changed this week"} className={`min-w-0 scroll-mt-28 ${lead ? "lg:col-span-8" : "lg:col-span-12"}`}>

@@ -14,7 +14,7 @@ labels:
   - Analysis
   - Opinion
 asOf: "2026-12-05"
-summary: "Kenya's Central Bank Rate was 13.00% in July 2024 and is 8.75% today, 4.25 points lower. Over the same months banks' average lending rate fell from 16.84% to 14.37%, 2.47 points. The gap between the two widened from 3.84 to 5.62 points. The Monetary Policy Committee meets on 9 December; since the last cut, in February, the average loan has moved 0.41 points."
+summary: "Kenya's Central Bank Rate was 13.00% in July 2024 and 8.75% on 5 December 2026, 4.25 points lower. Over the same months banks' average lending rate fell from 16.84% to 14.37%, 2.47 points. The gap between the two widened from 3.84 to 5.62 points. The Monetary Policy Committee meets on 9 December; since the last cut, in February, the average loan has moved 0.41 points."
 desk: "Afronomics Banking Desk"
 disclosure: "Afronomics and its founder have no financial interest in this matter."
 sources:
@@ -72,7 +72,7 @@ followUps:
   - { date: "2027-01-15", what: "CBK weighted average rates for November 2026: did the average loan move?" }
   - { date: "2027-02-15", what: "CBK weighted average rates for December 2026, the first month after the 9 December decision" }
 tiles:
-  - label: "Central Bank Rate, July 2024 to today"
+  - label: "Central Bank Rate, July 2024 to December 2026"
     value: "13.00% → 8.75%"
     note: "Down 4.25 points; first cut on 6 August 2024, last on 10 February 2026"
     source: "CBK, MPC press release, meeting of 10 February 2026"
@@ -129,7 +129,7 @@ forYou:
 verify: []
 ---
 
-Kenya's Central Bank Rate was **13.00%** in July 2024. Today it is **8.75%**: **4.25 points** lower, after the first cut on 6 August 2024 and the last on 10 February 2026.
+Kenya's Central Bank Rate was **13.00%** in July 2024. On 5 December 2026 it is **8.75%**: **4.25 points** lower, after the first cut on 6 August 2024 and the last on 10 February 2026.
 
 Banks' average lending rate went from **16.84%** in July 2024 to **14.37%** in October 2026, the latest month the CBK has published. That is **2.47 points**. The Monetary Policy Committee meets again on Wednesday, 9 December.
 

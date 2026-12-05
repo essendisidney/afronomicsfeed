@@ -4,23 +4,11 @@
 "source": "https://tenders.go.ke/api/ocds/tenders?fy=2026-2027",
 "financial_year": "2026/2027",
 "published": "2026-11-30T23:59:11+03:00",
-"read_at": "2026-12-04T17:03:30+00:00",
+"read_at": "2026-12-05T00:59:51+00:00",
 "compiled_by": "Afronomics (afronomicsfeed.com)",
 "releases_in_file": 9229,
 "note": "Open means the closing date is today or later. Check the full notice and documents on tenders.go.ke before bidding.",
 "tenders": [
-{
-"id": "20261124151510-314633-MCFDMA/T/002/2026/2027",
-"ref": "MCFDMA/T/002/2026/2027",
-"title": "Supply and Delivery of Steel Drums",
-"buyer": "Makueni County Government",
-"category": "goods",
-"method": "open",
-"published": "2026-11-24",
-"closes": "2026-12-04T23:00+03:00",
-"value": null,
-"first_seen": "2026-12-01T09:53+03:00"
-},
 {
 "id": "20261123144918-314376-CAUGPE/1286/0001/2026-27",
 "ref": "CAUGPE/1286/0001/2026-27",
@@ -3913,6 +3901,7 @@
 "20261124111209-314547-KP10/9A/DT/NER/02/26-27": "2026-12-01T09:53+03:00",
 "20261124115711-314554-PPRA/RFP/001/2026–2027": "2026-12-01T09:53+03:00",
 "20261124150537-314626-FLLOCA/PIU/NC/01/2026-2027.": "2026-12-01T09:53+03:00",
+"20261124151510-314633-MCFDMA/T/002/2026/2027": "2026-12-01T09:53+03:00",
 "20261124163412-314685-RFQ/BTTC/PMC/01/2026/2027": "2026-12-01T09:53+03:00",
 "20261124170610-314692-NCC/GOV/T/071/2026-2027": "2026-12-01T09:53+03:00",
 "20261124200049-314714-KP1/9A.3/OT/14/26-27": "2026-12-01T09:53+03:00",

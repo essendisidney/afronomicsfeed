@@ -1278,31 +1278,7 @@
    "date": "2026-10-06",
    "baseline": true,
    "first_seen_at": null
-  },
-  {
-   "key": "bonds:kenya:2026-10-05",
-   "kind": "bonds",
-   "market": "kenya",
-   "date": "2026-10-05",
-   "baseline": true,
-   "first_seen_at": null
-  },
-  {
-   "key": "bills:southafrica:2026-10-05",
-   "kind": "bills",
-   "market": "southafrica",
-   "date": "2026-10-05",
-   "baseline": true,
-   "first_seen_at": null
-  },
-  {
-   "key": "bills:kenya:2026-10-05",
-   "kind": "bills",
-   "market": "kenya",
-   "date": "2026-10-05",
-   "baseline": true,
-   "first_seen_at": null
   }
  ],
- "updated_at": "2026-12-04T17:04:47+00:00"
+ "updated_at": "2026-12-05T01:01:01+00:00"
 }

@@ -1,7 +1,7 @@
 {
  "dataset": "Afronomics data health",
  "note": "Whether each figure on the site is as fresh as its publisher's own release rhythm says it should be. Written by scripts/data_health.py at the end of each data run.",
- "checked_on": "2026-12-04",
+ "checked_on": "2026-12-05",
  "summary": {
   "failed": 0,
   "late": 6,
@@ -184,8 +184,8 @@
    "area": "Money market funds",
    "name": "Kasha Money Market Fund",
    "status": "ok",
-   "detail": "10.35% read 04 Dec",
-   "latest": "2026-12-04",
+   "detail": "10.35% read 05 Dec",
+   "latest": "2026-12-05",
    "due_by": null,
    "link": "/rates/kenya/money-market-funds"
   },
@@ -193,8 +193,8 @@
    "area": "Money market funds",
    "name": "Madison Money Market Fund",
    "status": "ok",
-   "detail": "10.51% read 04 Dec",
-   "latest": "2026-12-04",
+   "detail": "10.51% read 05 Dec",
+   "latest": "2026-12-05",
    "due_by": null,
    "link": "/rates/kenya/money-market-funds"
   },
@@ -202,8 +202,8 @@
    "area": "Policy rates",
    "name": "Egypt",
    "status": "ok",
-   "detail": "20.0% read 04 Dec",
-   "latest": "2026-12-04",
+   "detail": "20.0% read 05 Dec",
+   "latest": "2026-12-05",
    "due_by": null,
    "link": "/rates/policy"
   },
@@ -211,8 +211,8 @@
    "area": "Policy rates",
    "name": "Ghana",
    "status": "ok",
-   "detail": "11.0% read 04 Dec",
-   "latest": "2026-12-04",
+   "detail": "11.0% read 05 Dec",
+   "latest": "2026-12-05",
    "due_by": null,
    "link": "/rates/policy"
   },
@@ -229,8 +229,8 @@
    "area": "Policy rates",
    "name": "Malawi",
    "status": "ok",
-   "detail": "24.0% read 04 Dec",
-   "latest": "2026-12-04",
+   "detail": "24.0% read 05 Dec",
+   "latest": "2026-12-05",
    "due_by": null,
    "link": "/rates/policy"
   },
@@ -238,8 +238,8 @@
    "area": "Policy rates",
    "name": "Mozambique",
    "status": "ok",
-   "detail": "9.25% read 04 Dec",
-   "latest": "2026-12-04",
+   "detail": "9.25% read 05 Dec",
+   "latest": "2026-12-05",
    "due_by": null,
    "link": "/rates/policy"
   },
@@ -247,8 +247,8 @@
    "area": "Policy rates",
    "name": "Nigeria",
    "status": "ok",
-   "detail": "23.0% read 04 Dec",
-   "latest": "2026-12-04",
+   "detail": "23.0% read 05 Dec",
+   "latest": "2026-12-05",
    "due_by": null,
    "link": "/rates/policy"
   },
@@ -256,8 +256,8 @@
    "area": "Policy rates",
    "name": "South Africa",
    "status": "ok",
-   "detail": "7.25% read 04 Dec",
-   "latest": "2026-12-04",
+   "detail": "7.25% read 05 Dec",
+   "latest": "2026-12-05",
    "due_by": null,
    "link": "/rates/policy"
   },
@@ -265,8 +265,8 @@
    "area": "Policy rates",
    "name": "Tanzania",
    "status": "ok",
-   "detail": "6.25% read 04 Dec",
-   "latest": "2026-12-04",
+   "detail": "6.25% read 05 Dec",
+   "latest": "2026-12-05",
    "due_by": null,
    "link": "/rates/policy"
   },
@@ -274,8 +274,8 @@
    "area": "Policy rates",
    "name": "Zambia",
    "status": "ok",
-   "detail": "10.75% read 04 Dec",
-   "latest": "2026-12-04",
+   "detail": "10.75% read 05 Dec",
+   "latest": "2026-12-05",
    "due_by": null,
    "link": "/rates/policy"
   },
@@ -395,7 +395,7 @@
   {
    "name": "Calls ledger",
    "result": "success",
-   "day": "2026-12-04",
+   "day": "2026-12-05",
    "failures_in_row": 0
   },
   {
@@ -443,13 +443,13 @@
   {
    "name": "Probe",
    "result": "success",
-   "day": "2026-12-04",
+   "day": "2026-12-05",
    "failures_in_row": 0
   },
   {
    "name": "Reader tests",
    "result": "success",
-   "day": "2026-12-04",
+   "day": "2026-12-05",
    "failures_in_row": 0
   },
   {

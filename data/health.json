@@ -1,12 +1,12 @@
 {
  "dataset": "Afronomics data health",
  "note": "Whether each figure on the site is as fresh as its publisher's own release rhythm says it should be. Written by scripts/data_health.py at the end of each data run.",
- "checked_on": "2026-12-05",
+ "checked_on": "2026-12-06",
  "summary": {
   "failed": 0,
-  "late": 6,
+  "late": 7,
   "gap": 1,
-  "ok": 34
+  "ok": 33
  },
  "items": [
   {
@@ -17,6 +17,15 @@
    "latest": "2026-11-11",
    "due_by": "2026-11-18",
    "link": "/markets/bonds/waemu"
+  },
+  {
+   "area": "Eurobond yields",
+   "name": "Kenya",
+   "status": "late",
+   "detail": "latest prices 26 Nov",
+   "latest": "2026-11-26",
+   "due_by": "2026-12-05",
+   "link": "/markets/eurobonds"
   },
   {
    "area": "Money market funds",
@@ -155,15 +164,6 @@
   },
   {
    "area": "Eurobond yields",
-   "name": "Kenya",
-   "status": "ok",
-   "detail": "latest prices 26 Nov",
-   "latest": "2026-11-26",
-   "due_by": "2026-12-05",
-   "link": "/markets/eurobonds"
-  },
-  {
-   "area": "Eurobond yields",
    "name": "Nigeria",
    "status": "ok",
    "detail": "latest prices 03 Dec",
@@ -184,8 +184,8 @@
    "area": "Money market funds",
    "name": "Kasha Money Market Fund",
    "status": "ok",
-   "detail": "10.35% read 05 Dec",
-   "latest": "2026-12-05",
+   "detail": "10.35% read 06 Dec",
+   "latest": "2026-12-06",
    "due_by": null,
    "link": "/rates/kenya/money-market-funds"
   },
@@ -193,8 +193,8 @@
    "area": "Money market funds",
    "name": "Madison Money Market Fund",
    "status": "ok",
-   "detail": "10.51% read 05 Dec",
-   "latest": "2026-12-05",
+   "detail": "10.51% read 06 Dec",
+   "latest": "2026-12-06",
    "due_by": null,
    "link": "/rates/kenya/money-market-funds"
   },
@@ -407,7 +407,7 @@
   {
    "name": "Forecast ledger",
    "result": "success",
-   "day": "2026-12-04",
+   "day": "2026-12-05",
    "failures_in_row": 0
   },
   {
@@ -419,7 +419,7 @@
   {
    "name": "IndexNow",
    "result": "success",
-   "day": "2026-12-04",
+   "day": "2026-12-05",
    "failures_in_row": 0
   },
   {

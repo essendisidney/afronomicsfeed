@@ -693,6 +693,42 @@
    "unit": "points",
    "check_source": "CBK, Commercial banks' weighted average rates; CBK MPC press release of 9 December 2026",
    "check_date": "2027-02-15"
+  },
+  {
+   "id": "RC-2026-12-06-egypt-one-year-bill-26-35-1",
+   "receipt": "2026-12-06-egypt-one-year-bill-26-35",
+   "written_at": "2026-12-06T01:06:15Z",
+   "statement": "Egypt's one-year Treasury bill clears above 25.00% at its last auction dated in December 2026",
+   "measure": "Weighted average rate, 364-day EGP Treasury bill, last issue dated in December 2026, Central Bank of Egypt T-bills historical data",
+   "comparator": ">",
+   "threshold": 25.0,
+   "unit": "%",
+   "check_source": "Central Bank of Egypt, EGP T-bills historical data (cbe.org.eg)",
+   "check_date": "2027-01-05"
+  },
+  {
+   "id": "RC-2026-12-06-egypt-one-year-bill-26-35-2",
+   "receipt": "2026-12-06-egypt-one-year-bill-26-35",
+   "written_at": "2026-12-06T01:06:15Z",
+   "statement": "The Central Bank of Egypt's overnight deposit rate is 20.00% or higher on 31 December 2026",
+   "measure": "Central Bank of Egypt overnight deposit rate in force on 31 December 2026",
+   "comparator": ">=",
+   "threshold": 20.0,
+   "unit": "%",
+   "check_source": "Central Bank of Egypt, Overnight deposit and lending rate (cbe.org.eg)",
+   "check_date": "2027-01-02"
+  },
+  {
+   "id": "RC-2026-12-06-egypt-one-year-bill-26-35-3",
+   "receipt": "2026-12-06-egypt-one-year-bill-26-35",
+   "written_at": "2026-12-06T01:06:15Z",
+   "statement": "Egypt's one-year Treasury bill is still above February's 22.777% at the first issue dated in March 2027",
+   "measure": "Weighted average rate, 364-day EGP Treasury bill, first issue dated in March 2027, Central Bank of Egypt T-bills historical data",
+   "comparator": ">",
+   "threshold": 22.777,
+   "unit": "%",
+   "check_source": "Central Bank of Egypt, EGP T-bills historical data (cbe.org.eg)",
+   "check_date": "2027-03-10"
   }
  ],
  "outcomes": [],

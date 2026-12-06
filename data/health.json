@@ -202,8 +202,8 @@
    "area": "Policy rates",
    "name": "Egypt",
    "status": "ok",
-   "detail": "20.0% read 05 Dec",
-   "latest": "2026-12-05",
+   "detail": "20.0% read 06 Dec",
+   "latest": "2026-12-06",
    "due_by": null,
    "link": "/rates/policy"
   },
@@ -211,8 +211,8 @@
    "area": "Policy rates",
    "name": "Ghana",
    "status": "ok",
-   "detail": "11.0% read 05 Dec",
-   "latest": "2026-12-05",
+   "detail": "11.0% read 06 Dec",
+   "latest": "2026-12-06",
    "due_by": null,
    "link": "/rates/policy"
   },
@@ -229,8 +229,8 @@
    "area": "Policy rates",
    "name": "Malawi",
    "status": "ok",
-   "detail": "24.0% read 05 Dec",
-   "latest": "2026-12-05",
+   "detail": "24.0% read 06 Dec",
+   "latest": "2026-12-06",
    "due_by": null,
    "link": "/rates/policy"
   },
@@ -238,8 +238,8 @@
    "area": "Policy rates",
    "name": "Mozambique",
    "status": "ok",
-   "detail": "9.25% read 05 Dec",
-   "latest": "2026-12-05",
+   "detail": "9.25% read 06 Dec",
+   "latest": "2026-12-06",
    "due_by": null,
    "link": "/rates/policy"
   },
@@ -247,8 +247,8 @@
    "area": "Policy rates",
    "name": "Nigeria",
    "status": "ok",
-   "detail": "23.0% read 05 Dec",
-   "latest": "2026-12-05",
+   "detail": "23.0% read 06 Dec",
+   "latest": "2026-12-06",
    "due_by": null,
    "link": "/rates/policy"
   },
@@ -256,8 +256,8 @@
    "area": "Policy rates",
    "name": "South Africa",
    "status": "ok",
-   "detail": "7.25% read 05 Dec",
-   "latest": "2026-12-05",
+   "detail": "7.25% read 06 Dec",
+   "latest": "2026-12-06",
    "due_by": null,
    "link": "/rates/policy"
   },
@@ -265,8 +265,8 @@
    "area": "Policy rates",
    "name": "Tanzania",
    "status": "ok",
-   "detail": "6.25% read 05 Dec",
-   "latest": "2026-12-05",
+   "detail": "6.25% read 06 Dec",
+   "latest": "2026-12-06",
    "due_by": null,
    "link": "/rates/policy"
   },
@@ -395,25 +395,13 @@
   {
    "name": "Calls ledger",
    "result": "success",
-   "day": "2026-12-05",
-   "failures_in_row": 0
-  },
-  {
-   "name": "Documents",
-   "result": "success",
-   "day": "2026-12-01",
+   "day": "2026-12-06",
    "failures_in_row": 0
   },
   {
    "name": "Forecast ledger",
    "result": "success",
    "day": "2026-12-05",
-   "failures_in_row": 0
-  },
-  {
-   "name": "Index release",
-   "result": "success",
-   "day": "2026-11-30",
    "failures_in_row": 0
   },
   {
@@ -435,39 +423,21 @@
    "failures_in_row": 0
   },
   {
-   "name": "Poverty Premium",
-   "result": "success",
-   "day": "2026-12-01",
-   "failures_in_row": 0
-  },
-  {
    "name": "Probe",
    "result": "success",
-   "day": "2026-12-05",
+   "day": "2026-12-06",
    "failures_in_row": 0
   },
   {
    "name": "Reader tests",
    "result": "success",
-   "day": "2026-12-05",
-   "failures_in_row": 0
-  },
-  {
-   "name": "Remittance prices",
-   "result": "success",
-   "day": "2026-12-02",
+   "day": "2026-12-06",
    "failures_in_row": 0
   },
   {
    "name": "Site QA",
    "result": "success",
-   "day": "2026-12-05",
-   "failures_in_row": 0
-  },
-  {
-   "name": "Weekly edition snapshot",
-   "result": "success",
-   "day": "2026-11-30",
+   "day": "2026-12-06",
    "failures_in_row": 0
   }
  ]

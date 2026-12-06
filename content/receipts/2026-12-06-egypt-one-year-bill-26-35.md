@@ -69,9 +69,9 @@ followUps:
   - { date: "2027-01-05", what: "Egypt's one-year bill at the last December auction" }
   - { date: "2027-03-10", what: "Egypt's one-year bill in March 2027, against February 2026's low" }
 tiles:
-  - label: "Egypt's one-year bill, 24 February to 1 December 2026"
-    value: "22.777% → 26.351%"
-    note: "Up 3.574 points in 40 weekly sales"
+  - label: "Egypt's one-year bill, bills dated 1 December 2026"
+    value: "26.351%"
+    note: "Up 3.574 points from 22.777% on 24 February, in 40 weekly sales"
     source: "Afronomics Egypt T-bill file (Central Bank of Egypt, EGP T-bills historical data)"
   - label: "Headline inflation, October 2026"
     value: "12.7%"

@@ -1191,54 +1191,6 @@
    "published_how": null
   },
   {
-   "key": "bonds:waemu:2026-10-07:burkina-faso",
-   "kind": "bonds",
-   "market": "waemu",
-   "date": "2026-10-07",
-   "baseline": true,
-   "first_seen_at": null
-  },
-  {
-   "key": "bonds:uganda:2026-10-07",
-   "kind": "bonds",
-   "market": "uganda",
-   "date": "2026-10-07",
-   "baseline": true,
-   "first_seen_at": null
-  },
-  {
-   "key": "bonds:kenya:2026-10-07",
-   "kind": "bonds",
-   "market": "kenya",
-   "date": "2026-10-07",
-   "baseline": true,
-   "first_seen_at": null
-  },
-  {
-   "key": "bills:tanzania:2026-10-07",
-   "kind": "bills",
-   "market": "tanzania",
-   "date": "2026-10-07",
-   "baseline": true,
-   "first_seen_at": null
-  },
-  {
-   "key": "bills:nigeria:2026-10-07",
-   "kind": "bills",
-   "market": "nigeria",
-   "date": "2026-10-07",
-   "baseline": true,
-   "first_seen_at": null
-  },
-  {
-   "key": "bills:mozambique:2026-10-07",
-   "kind": "bills",
-   "market": "mozambique",
-   "date": "2026-10-07",
-   "baseline": true,
-   "first_seen_at": null
-  },
-  {
    "key": "bills:malawi:2026-10-06",
    "kind": "bills",
    "market": "malawi",
@@ -1248,5 +1200,5 @@
    "published_how": null
   }
  ],
- "updated_at": "2026-12-05T23:25:14+00:00"
+ "updated_at": "2026-12-06T23:33:43+00:00"
 }

@@ -729,6 +729,42 @@
    "unit": "%",
    "check_source": "Central Bank of Egypt, EGP T-bills historical data (cbe.org.eg)",
    "check_date": "2027-03-10"
+  },
+  {
+   "id": "RC-2026-12-07-zambia-cheap-bills-empty-long-bonds-1",
+   "receipt": "2026-12-07-zambia-cheap-bills-empty-long-bonds",
+   "written_at": "2026-12-07T00:53:08Z",
+   "statement": "Zambia's one-year Treasury bill clears at 10.00% or higher at the last Bank of Zambia Treasury bill auction held in December 2026",
+   "measure": "Cut-off yield rate, 364-day Treasury bill, last Bank of Zambia Treasury bill auction held in December 2026",
+   "comparator": ">=",
+   "threshold": 10.0,
+   "unit": "%",
+   "check_source": "Bank of Zambia, Treasury bill auction results (boz.zm)",
+   "check_date": "2027-01-05"
+  },
+  {
+   "id": "RC-2026-12-07-zambia-cheap-bills-empty-long-bonds-2",
+   "receipt": "2026-12-07-zambia-cheap-bills-empty-long-bonds",
+   "written_at": "2026-12-07T00:53:08Z",
+   "statement": "At the first GRZ bond auction after 20 November 2026, bids for the seven-, 10- and 15-year bonds together come to less than half the amount offered for them",
+   "measure": "Amount bid (face value) for the 7-, 10- and 15-year bonds divided by the amount offered for them, first GRZ bond auction held after 20 November 2026, Bank of Zambia results notice",
+   "comparator": "<",
+   "threshold": 50,
+   "unit": "%",
+   "check_source": "Bank of Zambia, GRZ bond auction results (boz.zm)",
+   "check_date": "2027-02-28"
+  },
+  {
+   "id": "RC-2026-12-07-zambia-cheap-bills-empty-long-bonds-3",
+   "receipt": "2026-12-07-zambia-cheap-bills-empty-long-bonds",
+   "written_at": "2026-12-07T00:53:08Z",
+   "statement": "The Bank of Zambia's policy rate is 10.75% or higher after its February 2027 meeting",
+   "measure": "Bank of Zambia Monetary Policy Rate announced after the Monetary Policy Committee meeting of 8 to 9 February 2027",
+   "comparator": ">=",
+   "threshold": 10.75,
+   "unit": "%",
+   "check_source": "Bank of Zambia, Monetary Policy Committee statement, February 2027 (boz.zm)",
+   "check_date": "2027-02-10"
   }
  ],
  "outcomes": [],

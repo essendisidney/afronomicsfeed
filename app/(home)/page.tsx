@@ -219,6 +219,9 @@ export default async function TodayPage() {
               <Link href="/for-institutions" className="inline-flex min-h-11 items-center px-1 text-[13px] font-semibold text-night-ink underline decoration-night-muted underline-offset-4 hover:decoration-night-ink">
                 What institutions get
               </Link>
+              <a href="/documents/committee-pack-sample.pdf" target="_blank" rel="noopener" data-track="sample_pack_click" className="inline-flex min-h-11 items-center px-1 text-[13px] font-semibold text-night-ink underline decoration-night-muted underline-offset-4 hover:decoration-night-ink">
+                Sample pack (PDF)
+              </a>
             </div>
           </section>
         </div>

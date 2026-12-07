@@ -1,0 +1,23 @@
+Afronomics African Sovereign Bill Index — week of 7 December 2026
+
+The Afronomics African Sovereign Bill Index (ASBI) stands at 12.89% for the week of 7 December 2026, up 10 basis points from the previous week, +20 bps on the month and −157 bps on the year.
+
+Week on week, Tanzania rose 41 bps to 6.66%, Nigeria rose 39 bps to 16.99%, Egypt rose 19 bps to 26.35%, Ghana rose 2 bps to 9.42%; the other 6 markets had no new one-year result.
+
+The index is the equal-weighted average of the latest 364-day Treasury bill rate in 10 markets. Egypt pays most (26.35%) and Tanzania least (6.66%). The series high is 19.82% (11 March 2024) and the low 9.27% (27 July 2020).
+
+By market (364-day, latest):
+• Egypt 26.35% (+19 bps) · 2026-12-01
+• Nigeria 16.99% (+39 bps) · 2026-12-02
+• Malawi 16.00% (+0 bps) · 2026-11-24
+• Uganda 14.99% (+0 bps) · 2026-12-03
+• Mozambique 12.10% (+0 bps) · 2026-11-18
+• Zambia 10.00% (+0 bps) · 2026-11-26
+• Ghana 9.42% (+2 bps) · 2026-12-07
+• Kenya 8.98% (+0 bps) · 2026-12-07
+• South Africa 7.36% (+0 bps) · 2026-11-30
+• Tanzania 6.66% (+41 bps) · 2026-12-02
+
+Chart, series and contributions: https://www.afronomicsfeed.com/markets/bill-index?utm_source=email&utm_medium=release&utm_campaign=asbi
+
+The Afronomics African Sovereign Bill Index is published every Monday by Afronomics from the auction results of 10 African central banks. Method, series and contributions: https://www.afronomicsfeed.com/markets/bill-index. Free to quote with attribution to Afronomics.

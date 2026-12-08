@@ -24,7 +24,7 @@
  },
  "overall": {
   "timed": 42,
-  "results": 100,
+  "results": 101,
   "p50_h": 6.1,
   "p90_h": 19.0
  },
@@ -88,7 +88,7 @@
    "kind": "bills",
    "market": "egypt",
    "name": "Egypt",
-   "results": 7,
+   "results": 8,
    "timed": 0,
    "p50_h": null,
    "p90_h": null,
@@ -224,6 +224,15 @@
    "market": "egypt",
    "date": "2026-12-08",
    "first_seen_at": "2026-12-07T15:14:32+00:00",
+   "published_at": null,
+   "published_how": null
+  },
+  {
+   "key": "bills:egypt:2026-12-08",
+   "kind": "bills",
+   "market": "egypt",
+   "date": "2026-12-08",
+   "first_seen_at": "2026-12-08T05:00:20+00:00",
    "published_at": null,
    "published_how": null
   },
@@ -1209,5 +1218,5 @@
    "published_how": null
   }
  ],
- "updated_at": "2026-12-07T15:18:45+00:00"
+ "updated_at": "2026-12-08T05:07:51+00:00"
 }

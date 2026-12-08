@@ -24,7 +24,7 @@
  },
  "overall": {
   "timed": 42,
-  "results": 101,
+  "results": 104,
   "p50_h": 6.1,
   "p90_h": 19.0
  },
@@ -99,7 +99,7 @@
    "kind": "bills",
    "market": "southafrica",
    "name": "South Africa",
-   "results": 8,
+   "results": 9,
    "timed": 0,
    "p50_h": null,
    "p90_h": null,
@@ -121,7 +121,7 @@
    "kind": "bills",
    "market": "malawi",
    "name": "Malawi",
-   "results": 11,
+   "results": 13,
    "timed": 0,
    "p50_h": null,
    "p90_h": null,
@@ -228,11 +228,38 @@
    "published_how": null
   },
   {
+   "key": "bills:malawi:2026-12-08",
+   "kind": "bills",
+   "market": "malawi",
+   "date": "2026-12-08",
+   "first_seen_at": "2026-12-08T18:18:13+00:00",
+   "published_at": null,
+   "published_how": null
+  },
+  {
    "key": "bills:egypt:2026-12-08",
    "kind": "bills",
    "market": "egypt",
    "date": "2026-12-08",
    "first_seen_at": "2026-12-08T05:00:20+00:00",
+   "published_at": null,
+   "published_how": null
+  },
+  {
+   "key": "bills:southafrica:2026-12-07",
+   "kind": "bills",
+   "market": "southafrica",
+   "date": "2026-12-07",
+   "first_seen_at": "2026-12-08T18:13:14+00:00",
+   "published_at": null,
+   "published_how": null
+  },
+  {
+   "key": "bills:malawi:2026-12-07",
+   "kind": "bills",
+   "market": "malawi",
+   "date": "2026-12-07",
+   "first_seen_at": "2026-12-08T18:18:13+00:00",
    "published_at": null,
    "published_how": null
   },
@@ -1218,5 +1245,5 @@
    "published_how": null
   }
  ],
- "updated_at": "2026-12-08T05:07:51+00:00"
+ "updated_at": "2026-12-08T18:23:12+00:00"
 }

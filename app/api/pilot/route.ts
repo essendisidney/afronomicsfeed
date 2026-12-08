@@ -36,6 +36,10 @@ export async function POST(request: Request) {
   const markets = (Array.isArray(body.markets) ? body.markets : []).filter((m): m is string => typeof m === "string" && marketLabels.has(m));
   const next = str("next", 20);
   const local = localInstitutionPrices.find((p) => p.id === str("country", 20));
+  // Optional: helps the desk judge a request (above all from a personal address). One line each, for notes and the desk email.
+  const oneLine = (s: string) => s.replace(/\s+/g, " ").trim();
+  const firmUrl = oneLine(str("firm_url", 200));
+  const use = oneLine(str("use", 300));
 
   const missing = [
     !name && "your name",
@@ -49,6 +53,7 @@ export async function POST(request: Request) {
   const marketText = markets.map((m) => marketLabels.get(m)).join(", ");
   const nextText = nextLabels.get(next)!;
   const localText = local ? ` Local-institution price asked for: ${local.country} (${local.currency}).` : "";
+  const aboutText = `${firmUrl ? ` Firm website: ${firmUrl}.` : ""}${use ? ` Use: ${use}` : ""}`;
   const webmail = isWebmail(email);
   const secret = process.env.AF_CRON_SECRET ?? "";
 
@@ -57,7 +62,7 @@ export async function POST(request: Request) {
     p_name: name,
     p_org: organisation,
     p_interest: "licensing",
-    p_message: `30-day pilot request (self-serve). Markets: ${marketText}. Would pay for next: ${nextText}.${localText}`,
+    p_message: `30-day pilot request (self-serve). Markets: ${marketText}. Would pay for next: ${nextText}.${localText}${aboutText}`,
     p_source: `pilot:${str("source", 150) || "/data/frontier-local-debt"}`,
   });
   // Not saved (database down, 11–28 Nov 2026): say so, as the sign-up and enquiry forms do, rather than "pending"
@@ -93,12 +98,12 @@ export async function POST(request: Request) {
       p_secret: secret, p_id: null, p_organisation: organisation, p_segment: "other", p_product: "frontier_debt", p_stage: "pilot",
       // No next step or date: no follow-ups (D-034). A key still to issue shows in the desk inbox as a waiting pilot request.
       p_value_usd_month: null, p_source: "Self-serve pilot form", p_next_step: null, p_next_date: null,
-      p_notes: `${name} <${email}>. Markets: ${marketText}. Would pay for next: ${nextText}.${localText}${webmail ? " Personal email address." : ""} ${keyNote}`, p_signed_at: null,
+      p_notes: `${name} <${email}>. Markets: ${marketText}. Would pay for next: ${nextText}.${localText}${aboutText}${webmail ? " Personal email address." : ""} ${keyNote}`, p_signed_at: null,
     });
     if (!deal.ok || deal.value == null) console.log(`[pilot] deal not stored: ${deal.ok ? "rejected" : redactEmails(deal.reason)}`);
   }
 
-  const mailed = await notify(result, issuedKey, { name, organisation, marketText, nextText }).catch((e) => {
+  const mailed = await notify(result, issuedKey, { name, organisation, marketText, nextText, aboutText }).catch((e) => {
     console.log(`[pilot] mail: ${redactEmails(String(e))}`);
     return false;
   });
@@ -108,7 +113,7 @@ export async function POST(request: Request) {
 }
 
 /** Confirmation to the requester (with the key when it was issued) and a note to the desk. Best effort. */
-async function notify(result: PilotResult, issuedKey: string | null, p: { name: string; organisation: string; marketText: string; nextText: string }) {
+async function notify(result: PilotResult, issuedKey: string | null, p: { name: string; organisation: string; marketText: string; nextText: string; aboutText: string }) {
   if (!result.ok) return false;
   let delivered = true;
   const docs = `${site.url}/data-api`;
@@ -146,6 +151,8 @@ async function notify(result: PilotResult, issuedKey: string | null, p: { name: 
   const owner = process.env.PAYMENTS_NOTIFY_EMAIL ?? site.contactEmail;
   const failed = result.status === "issued" && !delivered ? " · KEY EMAIL FAILED: revoke and reissue on /desk" : "";
   const summary = `Pilot ${result.status}: ${p.organisation} · ${p.name} <${result.email}> · ${p.marketText} · next: ${p.nextText}${failed}`;
-  await sendEmail(owner, summary.slice(0, 180), `<pre style="font-family:monospace;white-space:pre-wrap">${esc(summary)}</pre><p>Deals and keys: <a href="${site.url}/desk">/desk</a></p>`, `${summary}\n\n${site.url}/desk`);
+  // The subject keeps the short summary; the body adds the optional website and use.
+  const full = `${summary}${p.aboutText ? `\n${p.aboutText.trim()}` : ""}`;
+  await sendEmail(owner, summary.slice(0, 180), `<pre style="font-family:monospace;white-space:pre-wrap">${esc(full)}</pre><p>Deals and keys: <a href="${site.url}/desk">/desk</a></p>`, `${full}\n\n${site.url}/desk`);
   return delivered;
 }

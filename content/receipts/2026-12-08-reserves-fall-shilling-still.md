@@ -188,23 +188,21 @@ Import cover back at 5.5 months or more in the bulletins of January 2027, or res
 
 ### Weekly reserves in the bulletins we opened
 
-| Week | US$ million | Months of import cover | Bulletin |
-| --- | --- | --- | --- |
-| 20 August 2026 | 15,155 | 6.3 | 18 September |
-| 27 August 2026 | 14,934 | 6.2 | 18 September |
-| 3 September 2026 | 14,882 | 6.1 | 18 September |
-| 10 September 2026 | 15,253 | 6.3 | 18 September |
-| 17 September 2026 | 15,088 | 6.1 | 18 September |
-| 24 September 2026 | 15,042 | 6.1 | 23 October |
-| 1 October 2026 | 14,930 | 6.1 | 23 October |
-| 8 October 2026 | 14,736 | 5.9 | 9 October |
-| 15 October 2026 | 14,689 | 5.9 | 23 October |
-| 22 October 2026 | 14,693 | 5.9 | 23 October |
-| 29 October 2026 | 14,740 | 5.9 | 27 November |
-| 5 November 2026 | 14,699 | 5.9 | 27 November |
-| 12 November 2026 | 14,605 | 5.9 | 27 November |
-| 19 November 2026 | 13,949 | 5.6 | 27 November |
-| 26 November 2026 | 13,782 | 5.5 | 27 November |
+- 20 August 2026: US$15,155 million, 6.3 months (bulletin of 18 September)
+- 27 August 2026: US$14,934 million, 6.2 months (bulletin of 18 September)
+- 3 September 2026: US$14,882 million, 6.1 months (bulletin of 18 September)
+- 10 September 2026: US$15,253 million, 6.3 months (bulletin of 18 September)
+- 17 September 2026: US$15,088 million, 6.1 months (bulletin of 18 September)
+- 24 September 2026: US$15,042 million, 6.1 months (bulletin of 23 October)
+- 1 October 2026: US$14,930 million, 6.1 months (bulletin of 23 October)
+- 8 October 2026: US$14,736 million, 5.9 months (bulletin of 9 October)
+- 15 October 2026: US$14,689 million, 5.9 months (bulletin of 23 October)
+- 22 October 2026: US$14,693 million, 5.9 months (bulletin of 23 October)
+- 29 October 2026: US$14,740 million, 5.9 months (bulletin of 27 November)
+- 5 November 2026: US$14,699 million, 5.9 months (bulletin of 27 November)
+- 12 November 2026: US$14,605 million, 5.9 months (bulletin of 27 November)
+- 19 November 2026: US$13,949 million, 5.6 months (bulletin of 27 November)
+- 26 November 2026: US$13,782 million, 5.5 months (bulletin of 27 November)
 
 ### Trackers
 

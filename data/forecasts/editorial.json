@@ -765,6 +765,42 @@
    "unit": "%",
    "check_source": "Bank of Zambia, Monetary Policy Committee statement, February 2027 (boz.zm)",
    "check_date": "2027-02-10"
+  },
+  {
+   "id": "RC-2026-12-08-reserves-fall-shilling-still-1",
+   "receipt": "2026-12-08-reserves-fall-shilling-still",
+   "written_at": "2026-12-08T01:05:30Z",
+   "statement": "Kenya's foreign exchange reserves cover 5.0 months of imports or more in the latest week shown in the CBK Weekly Bulletin of 8 January 2027",
+   "measure": "CBK foreign exchange reserves, months of import cover, latest week in the reserves table of the CBK Weekly Bulletin dated 8 January 2027",
+   "comparator": ">=",
+   "threshold": 5.0,
+   "unit": "months",
+   "check_source": "CBK Weekly Bulletin, 8 January 2027 (centralbank.go.ke, weekly bulletins)",
+   "check_date": "2027-01-08"
+  },
+  {
+   "id": "RC-2026-12-08-reserves-fall-shilling-still-2",
+   "receipt": "2026-12-08-reserves-fall-shilling-still",
+   "written_at": "2026-12-08T01:05:30Z",
+   "statement": "Kenya's foreign exchange reserves are below US$14,000 million in the latest week shown in the CBK Weekly Bulletin of 29 January 2027",
+   "measure": "CBK foreign exchange reserves, USD million, latest week in the reserves table of the CBK Weekly Bulletin dated 29 January 2027",
+   "comparator": "<",
+   "threshold": 14000,
+   "unit": "USD million",
+   "check_source": "CBK Weekly Bulletin, 29 January 2027 (centralbank.go.ke, weekly bulletins)",
+   "check_date": "2027-01-29"
+  },
+  {
+   "id": "RC-2026-12-08-reserves-fall-shilling-still-3",
+   "receipt": "2026-12-08-reserves-fall-shilling-still",
+   "written_at": "2026-12-08T01:05:30Z",
+   "statement": "The shilling trades at KES 131.00 or fewer to the US dollar on the latest day shown in the CBK Weekly Bulletin of 8 January 2027",
+   "measure": "KSh per USD, CBK exchange rate, latest day in Table 1 of the CBK Weekly Bulletin dated 8 January 2027",
+   "comparator": "<=",
+   "threshold": 131.0,
+   "unit": "KES per USD",
+   "check_source": "CBK Weekly Bulletin, 8 January 2027 (centralbank.go.ke, weekly bulletins)",
+   "check_date": "2027-01-08"
   }
  ],
  "outcomes": [],

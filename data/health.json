@@ -175,9 +175,9 @@
    "area": "Eurobond yields",
    "name": "Nigeria",
    "status": "ok",
-   "detail": "latest prices 07 Dec",
-   "latest": "2026-12-07",
-   "due_by": "2026-12-11",
+   "detail": "latest prices 08 Dec",
+   "latest": "2026-12-08",
+   "due_by": "2026-12-12",
    "link": "/markets/eurobonds"
   },
   {
@@ -193,7 +193,7 @@
    "area": "Money market funds",
    "name": "Madison Money Market Fund",
    "status": "ok",
-   "detail": "10.51% read 09 Dec",
+   "detail": "10.39% read 09 Dec",
    "latest": "2026-12-09",
    "due_by": null,
    "link": "/rates/kenya/money-market-funds"
@@ -265,8 +265,8 @@
    "area": "Policy rates",
    "name": "Zambia",
    "status": "ok",
-   "detail": "10.75% read 08 Dec",
-   "latest": "2026-12-08",
+   "detail": "10.75% read 09 Dec",
+   "latest": "2026-12-09",
    "due_by": null,
    "link": "/rates/policy"
   },
@@ -337,9 +337,9 @@
    "area": "T-bill auctions",
    "name": "Nigeria",
    "status": "ok",
-   "detail": "latest auction 02 Dec (auctions every two weeks)",
-   "latest": "2026-12-02",
-   "due_by": "2026-12-17",
+   "detail": "latest auction 09 Dec (auctions weekly)",
+   "latest": "2026-12-09",
+   "due_by": "2026-12-20",
    "link": "/markets/tbills/nigeria"
   },
   {
@@ -383,7 +383,7 @@
   {
    "name": "African auctions",
    "result": "success",
-   "day": "2026-12-08",
+   "day": "2026-12-09",
    "failures_in_row": 0
   },
   {
@@ -419,7 +419,7 @@
   {
    "name": "Morning note",
    "result": "success",
-   "day": "2026-12-08",
+   "day": "2026-12-09",
    "failures_in_row": 0
   },
   {

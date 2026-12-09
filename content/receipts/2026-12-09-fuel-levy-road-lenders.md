@@ -193,7 +193,7 @@ Publication of the interest rate, term and yearly repayment for both deals, with
 
 ### What the KES 315 billion figure is and is not
 
-(Analysis) It is the face value of what has been borrowed and what is planned, as officials have described it. It is not what motorists will repay. That depends on the interest rate and term, which have not been published. Any total repayment figure printed elsewhere without those terms is a guess.
+It is the face value of what has been borrowed and what is planned, as officials have described it. It is not what motorists will repay. That depends on the interest rate and term, which have not been published. Any total repayment figure printed elsewhere without those terms is a guess.
 
 ### Trackers
 

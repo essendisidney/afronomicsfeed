@@ -1,6 +1,7 @@
 import { cookies } from "next/headers";
 import { sameOrigin } from "@/lib/security";
 import { rpc } from "@/lib/store";
+import { emailPilotKey, issuePilotKey, pilotDay } from "@/lib/billing/pilot-mail";
 import targets from "@/data/sales/treasury-desk-targets.json";
 
 export const runtime = "nodejs";
@@ -44,6 +45,18 @@ export async function POST(request: Request) {
       p_contact: "Founder (desk idea)",
       p_voter: `desk-${crypto.randomUUID()}`,
     });
+  } else if (b.action === "pilot_key_send") {
+    // A waiting pilot request (inbox): issue its 30-day key and email it to the requester, once. The founder's click is
+    // the send; nothing here runs on a schedule (D-034).
+    const email = (s("email", 200) ?? "").toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return Response.json({ ok: false, reason: "No valid email on this request." }, { status: 400 });
+    const issued = await issuePilotKey(key, email, s("organisation", 160) ?? email);
+    if (issued.status === "exists") return Response.json({ ok: false, reason: `Already has a live key${issued.expiresAt ? ` until ${pilotDay(issued.expiresAt)}` : ""}.` }, { status: 409 });
+    if (issued.status === "limited") return Response.json({ ok: false, reason: "Cap reached (one key per personal address ever, 5 a day, or 3 per work domain in 90 days)." }, { status: 429 });
+    if (issued.status !== "issued") return Response.json({ ok: false, reason: "Not issued: needs migration 0052, or the key was refused." }, { status: 501 });
+    const sent = await emailPilotKey({ email, name: s("name", 120) ?? "there", key: issued.key, expiresAt: issued.expiresAt, marketText: s("markets", 300) ?? "" });
+    if (!sent) return Response.json({ ok: false, reason: `Key ${issued.prefix}… issued but the email failed: revoke it under API keys and try again.` }, { status: 502 });
+    return Response.json({ ok: true, value: { prefix: issued.prefix, expiresAt: issued.expiresAt } });
   } else if (b.action === "api_key_create") result = await rpc("af_api_key_create", { p_secret: key, p_label: s("label", 120), p_plan: s("plan", 20) });
   else if (b.action === "deal_save") {
     const num = (k: string) => {

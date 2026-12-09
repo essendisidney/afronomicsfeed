@@ -118,7 +118,7 @@ export function PilotForm({ siteUrl, localPricing = false }: { siteUrl: string; 
           {pending ? "Sending…" : "Start my 30-day pilot"}
         </button>
         <p className="text-[12px] text-muted">
-          Free. No payment details. Trial keys go to work email addresses. How we use your details:{" "}
+          Free. No payment details. The key is emailed to the address you give, so use one you read. How we use your details:{" "}
           <Link href="/legal/privacy" className="underline underline-offset-2">
             privacy notice
           </Link>
@@ -164,7 +164,7 @@ function PilotDone({ result, siteUrl }: { result: Extract<PilotResult, { ok: tru
             .
           </li>
           <li>
-            Before day 30 the desk asks which plan fits. To keep going, buy{" "}
+            The key stops on day 30. To keep going, buy{" "}
             <Link href="/pricing#institutions" className="underline underline-offset-2">
               Analyst or Team and API
             </Link>{" "}
@@ -176,9 +176,9 @@ function PilotDone({ result, siteUrl }: { result: Extract<PilotResult, { ok: tru
   }
   const copy: Record<typeof result.status, string> = {
     pending: `Received. Your 30-day pilot key arrives at ${result.email} within one working day, with the endpoints and terms.`,
-    webmail: `Received, thank you. Instant trial keys go to work email addresses only, so the desk will check the request and reply to ${result.email} within one working day. If you have a work address, send the form again with it to get the key now.`,
+    webmail: `Received, thank you. The desk will check the request and reply to ${result.email} within one working day. If you have a work address, send the form again with it to get the key now.`,
     exists: `${result.email} already has a pilot key${result.expiresAt ? `, which works until ${day(result.expiresAt)}` : ""}. It was sent to that address when it was issued. Lost it? Reply to that email and the desk replaces it.`,
-    limited: `Received. Your organisation has already had pilot keys recently, so the desk will reply to ${result.email} within one working day to set up access.`,
+    limited: `Received. This address or organisation has already had a pilot key, so the desk will reply to ${result.email} within one working day about access.`,
     duplicate: `We already have your request from ${result.email} today. The desk replies within one working day.`,
   };
   return (

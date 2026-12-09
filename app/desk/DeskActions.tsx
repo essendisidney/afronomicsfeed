@@ -347,6 +347,26 @@ export function DealEdit({ id, stage }: { id: number; stage: string }) {
   );
 }
 
+/** A waiting pilot request: issue its 30-day key and email it to the requester (lib/billing/pilot-mail.ts). */
+export function SendPilotKey({ email, name, organisation, markets }: { email: string; name: string; organisation: string; markets: string }) {
+  const { msg, run } = useAction();
+  function submit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (confirm(`Email a 30-day pilot key to ${email}?`)) void run("pilot_key_send", e.currentTarget);
+  }
+  return (
+    <form onSubmit={submit} className="inline">
+      <input type="hidden" name="email" value={email} />
+      <input type="hidden" name="name" value={name} />
+      <input type="hidden" name="organisation" value={organisation} />
+      <input type="hidden" name="markets" value={markets} />
+      <button type="submit" className="min-h-9 rounded-full bg-ink px-3 text-[12px] font-semibold text-paper hover:bg-forest">
+        {msg === "Saved." ? "Key sent" : msg ?? "send pilot key"}
+      </button>
+    </form>
+  );
+}
+
 /** Mark an inbox item handled, or bring it back. */
 export function MarkHandled({ kind, id, undo = false }: { kind: string; id: number; undo?: boolean }) {
   const { msg, run } = useAction();

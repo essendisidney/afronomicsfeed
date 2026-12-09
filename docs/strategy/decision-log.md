@@ -410,3 +410,15 @@ what we changed. Newest at the bottom. Read this first every week.
   sends nothing. No routine contacts anyone; the sales operator stays off.
 - **Before the first conversation:** the CMA disclaimer on the pack pages, and a lawyer booked on the five questions
   in appendix B of the strategy pack.
+
+### D-037 · 9 Dec 2026 · Pilot keys for personal email addresses (money sprint)
+- **Found (VERIFIED, read-only SQL, 9 Dec):** 3 genuine pilot requests ever (30 Oct work address, key issued and
+  expired; 22 Oct and 8 Dec personal addresses). The two personal-address requests were told "within one working day"
+  and never got a key: the desk issues those by hand and has sent no email since D-030/D-034.
+- **Shipped:** migration 0052 `af_trial_key_personal` (applied; additive, checked against the live schema): personal
+  addresses get the same 30-day key, emailed only to the address on the form, capped at one key per address ever and
+  5 a day across everyone (plus the existing 40-a-day cap). `/api/pilot` uses it; the desk inbox gets "send pilot key"
+  on waiting pilot requests (the founder's click sends it, nothing scheduled). Form and `/pricing` copy no longer
+  promise a desk follow-up before day 30 (D-034).
+- **Why it is not a policy change on price or terms:** same pilot, same 30 days, same API limits; only who waits for it.
+- **How we will know:** next Wednesday, trial keys issued to personal addresses and whether any key has calls on 2+ days.

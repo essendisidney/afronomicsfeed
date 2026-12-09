@@ -9,6 +9,7 @@
   {"date": "2026-10-27", "lead": "bill_move:uganda:2026-10-22", "market": "uganda", "slug": "uganda-one-year-bill-rises-to-14-50"},
   {"date": "2026-12-02", "lead": "policy_move:ghana:2026-11-19", "market": "ghana", "slug": "ghana-policy-rate-cut-to-11"},
   {"date": "2026-12-02", "lead": "bill_move:nigeria:2026-11-25", "market": "nigeria", "slug": "nigeria-one-year-bill-rises-to-16-60"},
-  {"date": "2026-12-07", "lead": "bill_move:tanzania:2026-12-02", "market": "tanzania", "slug": "tanzania-one-year-bill-rises-to-6-66"}
+  {"date": "2026-12-07", "lead": "bill_move:tanzania:2026-12-02", "market": "tanzania", "slug": "tanzania-one-year-bill-rises-to-6-66"},
+  {"date": "2026-12-09", "lead": "policy_gap:malawi:2026-12-08", "market": "malawi", "slug": "malawi-one-year-bill-16-eight-points-under-policy-rate"}
  ]
 }

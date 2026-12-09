@@ -144,8 +144,8 @@ const institutionalFaq: Array<{ q: string; a: React.ReactNode }> = [
         <a href="#pilot" className="underline underline-offset-2">
           pilot form
         </a>
-        : five questions, no payment details. Work email addresses get an API key with the full history for {institutionalPilot.days} days, free; the
-        desk follows up before it ends.
+        : five questions, no payment details. You get an API key with the full history for {institutionalPilot.days} days, free, by email
+        at once; it stops on day {institutionalPilot.days} unless you buy a plan.
       </>
     ),
   },

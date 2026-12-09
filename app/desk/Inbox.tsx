@@ -1,6 +1,6 @@
 import { SectionTitle } from "@/components/data/parts";
 import { Badge, type BadgeTone } from "@/components/ui/Badge";
-import { MarkHandled } from "./DeskActions";
+import { MarkHandled, SendPilotKey } from "./DeskActions";
 import { CATEGORY_LABEL, type InboxCategory, type InboxItem } from "./today-core";
 
 /**
@@ -42,7 +42,10 @@ function Item({ i, now, canHandle }: { i: InboxItem; now: number; canHandle: boo
         {i.text ? <p className="mt-1 line-clamp-4 whitespace-pre-line text-[13px] text-ink-soft [overflow-wrap:anywhere]">{i.text}</p> : null}
       </div>
       {canHandle && i.id != null ? (
-        <div className="mt-2 shrink-0 sm:mt-0">
+        <div className="mt-2 flex shrink-0 flex-wrap gap-2 sm:mt-0">
+          {i.category === "pilot" && i.email && !i.handled ? (
+            <SendPilotKey email={i.email} name={i.name ?? ""} organisation={i.title} markets={/Markets: ([^.]+)\./.exec(i.text ?? "")?.[1] ?? ""} />
+          ) : null}
           <MarkHandled kind={i.kind} id={i.id} undo={i.handled} />
         </div>
       ) : null}

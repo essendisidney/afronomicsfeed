@@ -25,7 +25,7 @@ export const pilotNextOptions = [
   { id: "inflation", label: "Inflation" },
 ] as const;
 
-/** Free mailbox providers. Instant institutional trial keys go to work addresses only; requests from these are still recorded. */
+/** Free mailbox providers. Their pilot keys go through af_trial_key_personal (0052): one per address ever, 5 a day. */
 const webmail = new Set([
   "gmail.com", "googlemail.com", "yahoo.com", "yahoo.co.uk", "yahoo.fr", "ymail.com", "rocketmail.com",
   "hotmail.com", "hotmail.co.uk", "hotmail.fr", "outlook.com", "outlook.fr", "live.com", "live.co.uk", "msn.com",

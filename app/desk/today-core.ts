@@ -42,6 +42,8 @@ export type InboxItem = {
   meta: string;
   text: string | null;
   email: string | null;
+  /** The requester's name, for leads (the desk's "send pilot key" greeting). */
+  name?: string | null;
   handled: boolean;
 };
 
@@ -81,7 +83,7 @@ export function inboxFromRaw(raw: RawInbox): InboxItem[] {
     if (r.kind === "lead") {
       const category = leadCategory(r.source, r.text);
       return {
-        kind: r.kind, id: r.id, at: r.at, category, email: r.email, handled: Boolean(r.handled_at), text: r.text,
+        kind: r.kind, id: r.id, at: r.at, category, email: r.email, name: r.name, handled: Boolean(r.handled_at), text: r.text,
         title: r.organisation || r.name || "No organisation given",
         meta: [r.interest, r.name && r.organisation ? r.name : null, r.source?.replace(/^(pilot|invoice):/, "")].filter(Boolean).join(" · "),
       };

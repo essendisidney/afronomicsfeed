@@ -1,6 +1,7 @@
 import { sendEmail } from "@/lib/mail";
 import { isWebmail, pilotMarkets, pilotNextOptions, type PilotResult } from "@/lib/billing/pilot";
-import { institutionalPilot, localInstitutionPrices } from "@/lib/billing/ratecard";
+import { emailPilotKey, issuePilotKey, pilotDay as day } from "@/lib/billing/pilot-mail";
+import { localInstitutionPrices } from "@/lib/billing/ratecard";
 import { emailDomain, redactEmails } from "@/lib/security";
 import { rpc } from "@/lib/store";
 import { site } from "@/lib/site";
@@ -13,12 +14,13 @@ const marketLabels = new Map<string, string>(pilotMarkets.map((m) => [m.id, m.la
 const nextLabels = new Map<string, string>(pilotNextOptions.map((o) => [o.id, o.label]));
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-const day = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
 /**
  * Self-serve 30-day pilot of the frontier local-debt data. Records a lead (af_lead, throttled to 5 a day per address)
- * and a deal at stage 'pilot' (the deals check constraint has no 'pilot_requested'), then issues a trial key at once
- * when migration 0035 is applied and the address is a work address; otherwise the desk issues it within a working day.
+ * and a deal at stage 'pilot' (the deals check constraint has no 'pilot_requested'), then issues a trial key at once:
+ * a work address through af_trial_key_issue (0035), a personal address through af_trial_key_personal (0052, tighter
+ * caps). Personal addresses used to wait for the desk, which no longer sends email (D-034), so they never got a key
+ * (money sprint, 9 Dec 2026). Before 0052 is applied, a personal address still gets status 'webmail'.
  *
  * The key goes only to the address typed in the form, never into the HTTP response: anyone can type any work
  * address, so showing the key on screen would hand a pilot key to whoever typed someone else's email (security
@@ -72,20 +74,15 @@ export async function POST(request: Request) {
   // af_lead returns false when this address has already sent five enquiries today: no new deal, no new key.
   if (lead.ok && lead.value === false) return Response.json({ ok: true, status: "duplicate", email } satisfies PilotResult);
 
-  // A key, at once, only for a work address and only once migration 0035 provides af_trial_key_issue.
+  // A key, at once, for any address that passes the caps (lib/billing/pilot-mail.ts).
   let result: PilotResult = { ok: true, status: webmail ? "webmail" : "pending", email };
   let issuedKey: string | null = null;
-  if (!webmail && secret) {
-    const issued = await rpc("af_trial_key_issue", { p_secret: secret, p_email: email, p_label: `Pilot: ${organisation} (${email})`, p_days: institutionalPilot.days });
-    const v = issued.ok ? (issued.value as { status?: string; key?: string; expires_at?: string } | null) : null;
-    if (v?.status === "issued" && v.key && v.expires_at) {
-      issuedKey = v.key;
-      result = { ok: true, status: "issued", prefix: v.key.slice(0, 10), expiresAt: v.expires_at, email };
-    }
-    else if (v?.status === "exists") result = { ok: true, status: "exists", expiresAt: v.expires_at, email };
-    else if (v?.status === "limited") result = { ok: true, status: "limited", email };
-    else if (!issued.ok && !/PGRST202|404/.test(issued.reason)) console.log(`[pilot] key not issued: ${redactEmails(issued.reason)}`);
-  }
+  const issued = await issuePilotKey(secret, email, organisation);
+  if (issued.status === "issued") {
+    issuedKey = issued.key;
+    result = { ok: true, status: "issued", prefix: issued.prefix, expiresAt: issued.expiresAt, email };
+  } else if (issued.status === "exists") result = { ok: true, status: "exists", expiresAt: issued.expiresAt, email };
+  else if (issued.status === "limited") result = { ok: true, status: "limited", email };
 
   if (secret && result.ok && result.status !== "exists") {
     const keyNote = result.status === "issued" ? `Trial key ${result.prefix}… issued, ends ${day(result.expiresAt)}.` : "Key to issue from /desk (plan: trial).";
@@ -111,33 +108,28 @@ export async function POST(request: Request) {
 async function notify(result: PilotResult, issuedKey: string | null, p: { name: string; organisation: string; marketText: string; nextText: string }) {
   if (!result.ok) return false;
   let delivered = true;
-  const docs = `${site.url}/data-api`;
-  const lines =
-    result.status === "issued" && issuedKey
-      ? [
-          `Your 30-day pilot key for Afronomics Data (it works until ${day(result.expiresAt)}):`,
-          ``,
-          issuedKey,
-          ``,
-          `Send it as a header: Authorization: Bearer ${issuedKey.slice(0, 10)}…`,
-          `Example: curl -H "Authorization: Bearer YOUR_KEY" "${site.url}/api/v1/bonds/egypt?from=2026-01-01"`,
-          `Endpoints and terms: ${docs}`,
-          ``,
-          `Keep the key private; we only store a fingerprint of it. If it leaks, reply and we replace it.`,
-        ]
-      : result.status === "pending" || result.status === "webmail"
-        ? [`We have your pilot request for ${p.organisation}. Your 30-day key arrives at this address within one working day.`, ``, `While you wait, the open API needs no key: ${site.url}/developers`]
-        : [];
-  if (lines.length) {
-    const text = [`Hello ${p.name},`, ``, ...lines, ``, `Markets: ${p.marketText}`, ``, `Questions: reply to this email or write to ${site.contactEmail}.`, `Information, not advice.`, `Afronomics · ${site.url}`].join("\n");
-    const key = result.status === "issued" ? issuedKey : null;
-    const html = `<div style="font-family:Archivo,Helvetica,Arial,sans-serif;color:#1d1512;max-width:560px;line-height:1.55">${text
-      .split("\n")
+  if (result.status === "issued" && issuedKey) {
+    delivered = await emailPilotKey({ email: result.email, name: p.name, key: issuedKey, expiresAt: result.expiresAt, marketText: p.marketText });
+  } else if (result.status === "pending" || result.status === "webmail") {
+    const lines = [
+      `Hello ${p.name},`,
+      ``,
+      `We have your pilot request for ${p.organisation}. Your 30-day key arrives at this address within one working day.`,
+      ``,
+      `While you wait, the open API needs no key: ${site.url}/developers`,
+      ``,
+      `Markets: ${p.marketText}`,
+      ``,
+      `Questions: reply to this email or write to ${site.contactEmail}.`,
+      `Information, not advice.`,
+      `Afronomics · ${site.url}`,
+    ];
+    const text = lines.join("\n");
+    const html = `<div style="font-family:Archivo,Helvetica,Arial,sans-serif;color:#1d1512;max-width:560px;line-height:1.55">${lines
       .filter(Boolean)
-      .map((l) => (l === key ? `<p style="font-family:monospace;font-size:14px;background:#f3f1ea;padding:10px 12px;word-break:break-all">${esc(l)}</p>` : `<p style="margin:0 0 8px">${esc(l)}</p>`))
+      .map((l) => `<p style="margin:0 0 8px">${esc(l)}</p>`)
       .join("")}</div>`;
-    const subject = key ? "Your Afronomics Data pilot key (30 days)" : "Your Afronomics Data pilot request";
-    const r = await sendEmail(result.email, subject, html, text);
+    const r = await sendEmail(result.email, "Your Afronomics Data pilot request", html, text);
     if (!r.ok) {
       delivered = false;
       console.log(`[pilot] confirmation not sent: ${redactEmails(r.reason)}`);

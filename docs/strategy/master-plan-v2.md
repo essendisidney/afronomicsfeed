@@ -119,6 +119,13 @@ Rule: "build now" only where it supports the 21 pilots already offered. Everythi
 | 9 | **Workflow delivery**: Google Sheets `IMPORTDATA` template, Excel-ready CSV with all fields, a thin Python client | Raises usage among pilots who live in spreadsheets; Cbonds and Trading Economics have it | `lib/api.ts` (key as a query parameter, so Sheets can send it: a security trade-off to document), `app/data-api/page.tsx`, a new `clients/python/` folder | M | **≥1 pilot or buyer asks**, or usage shows CSV clicks but no API calls | A Sheets template refreshes Egypt bonds with a trial key; `pip install`-able client returns a DataFrame for any market |
 | 10 | **The next pool**: FX and reserves monitor if D-004 passes and FX leads the answers; otherwise the pension / IC Pack dataset (kill path) | Opens the second buyer pool the USD 1m path needs (§3) | new `scripts/fx_*.py` on the `bills_common.py` pattern, or `scripts/cma_mmf.py` plus new pension readers, `app/data/...` | M | **D-004 result** (25 contacts, ≥3 pilots), plus ≥3 survey or pilot answers | The dataset is on the product page with source links, health checks and an API endpoint, and at least one pilot user calls it within 14 days |
 
+**Status, 9 Dec 2026 (money sprint).** Shipped: 1 (latency, `lib/data/latency.ts`), 2 (bond alerts, migration 0037),
+3 (paid keys, 0036, `lib/billing/paidkey.ts`), 4 (free/paid line, D-021 and `lib/billing/ratecard.ts`), 7 (invoices,
+0049) and 8 (`app/markets/bonds/[market]/[slug]`). Item 5 is blocked by D-034 (no follow-ups or nudges). Items 6, 9
+and 10 wait for their gates. Leak fixed instead: **personal-address pilot requests now get their key on the spot**
+(migration 0052 `af_trial_key_personal`: one key per address ever, 5 a day), and the desk inbox has "send pilot key"
+for requests already waiting. Before this, 2 of the 3 genuine pilot requests (22 Oct, 8 Dec) got no key (D-037).
+
 Not on the list until a gate opens: new Edge markets (§3), MCP connector and Snowflake (after the first payer), the
 consumer tools (D-001, parked), tenders (D-002), and local payment accounts outside Kenya (D-014).
 

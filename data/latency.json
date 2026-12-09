@@ -23,10 +23,10 @@
   "bonds:zambia": "2026-10-13"
  },
  "overall": {
-  "timed": 42,
-  "results": 104,
-  "p50_h": 6.1,
-  "p90_h": 19.0
+  "timed": 43,
+  "results": 105,
+  "p50_h": 6.3,
+  "p90_h": 18.7
  },
  "summary": [
   {
@@ -198,10 +198,10 @@
    "kind": "bonds",
    "market": "morocco",
    "name": "Morocco",
-   "results": 8,
-   "timed": 8,
-   "p50_h": 2.8,
-   "p90_h": 17.4,
+   "results": 9,
+   "timed": 9,
+   "p50_h": 3.3,
+   "p90_h": 16.6,
    "publisher_time": "Last-Modified of the result's own document",
    "status": "measured"
   },
@@ -218,6 +218,16 @@
   }
  ],
  "results": [
+  {
+   "key": "bonds:morocco:2026-12-08",
+   "kind": "bonds",
+   "market": "morocco",
+   "date": "2026-12-08",
+   "first_seen_at": "2026-12-09T03:49:42+00:00",
+   "published_at": "2026-12-08T19:04:18+00:00",
+   "published_how": "Last-Modified of the result's own document",
+   "delay_h": 8.76
+  },
   {
    "key": "bonds:egypt:2026-12-08",
    "kind": "bonds",
@@ -1202,14 +1212,6 @@
    "first_seen_at": null
   },
   {
-   "key": "bonds:waemu:2026-10-09:senegal",
-   "kind": "bonds",
-   "market": "waemu",
-   "date": "2026-10-09",
-   "baseline": true,
-   "first_seen_at": null
-  },
-  {
    "key": "bills:malawi:2026-10-09",
    "kind": "bills",
    "market": "malawi",
@@ -1217,14 +1219,6 @@
    "first_seen_at": "2026-10-19T17:01:58+00:00",
    "published_at": null,
    "published_how": null
-  },
-  {
-   "key": "bills:ghana:2026-10-09",
-   "kind": "bills",
-   "market": "ghana",
-   "date": "2026-10-09",
-   "baseline": true,
-   "first_seen_at": null
   },
   {
    "key": "bills:malawi:2026-10-08",
@@ -1245,5 +1239,5 @@
    "published_how": null
   }
  ],
- "updated_at": "2026-12-08T18:23:12+00:00"
+ "updated_at": "2026-12-09T03:52:13+00:00"
 }

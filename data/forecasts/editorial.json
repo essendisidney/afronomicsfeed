@@ -801,6 +801,42 @@
    "unit": "KES per USD",
    "check_source": "CBK Weekly Bulletin, 8 January 2027 (centralbank.go.ke, weekly bulletins)",
    "check_date": "2027-01-08"
+  },
+  {
+   "id": "RC-2026-12-09-fuel-levy-road-lenders-1",
+   "receipt": "2026-12-09-fuel-levy-road-lenders",
+   "written_at": "2026-12-09T01:00:53Z",
+   "statement": "Kenya's Road Maintenance Levy is KES 25 or less per litre of petrol and diesel on 30 June 2027",
+   "measure": "Road Maintenance Levy in force on 30 June 2027, KES per litre of petrol and diesel, as set under the Road Maintenance Levy Fund Act and shown in EPRA's price notice for the period from 15 June 2027",
+   "comparator": "<=",
+   "threshold": 25,
+   "unit": "KES per litre",
+   "check_source": "EPRA, maximum retail petroleum prices notice of 14 June 2027 (epra.go.ke), and the Kenya Roads Board",
+   "check_date": "2027-06-30"
+  },
+  {
+   "id": "RC-2026-12-09-fuel-levy-road-lenders-2",
+   "receipt": "2026-12-09-fuel-levy-road-lenders",
+   "written_at": "2026-12-09T01:00:53Z",
+   "statement": "By 31 March 2027, no document published online by the State Department for Roads, the National Treasury or the Kenya Roads Board states the interest rate on the borrowing backed by the KES 7 a litre of road levy",
+   "measure": "Whether an official document from the State Department for Roads, the National Treasury or the Kenya Roads Board, published online by 31 March 2027, states the interest rate on the KES 7 a litre securitisation",
+   "comparator": "is",
+   "threshold": "not published",
+   "unit": null,
+   "check_source": "roads.go.ke, treasury.go.ke and krb.go.ke, searched on 31 March 2027",
+   "check_date": "2027-03-31"
+  },
+  {
+   "id": "RC-2026-12-09-fuel-levy-road-lenders-3",
+   "receipt": "2026-12-09-fuel-levy-road-lenders",
+   "written_at": "2026-12-09T01:00:53Z",
+   "statement": "The road levy pledged to securitised borrowing is KES 12 or more per litre in the latest official statement as of 30 June 2027",
+   "measure": "Road Maintenance Levy committed to securitisation, KES per litre, in the latest statement of the State Department for Roads or the National Treasury, or in parliamentary committee records, as of 30 June 2027",
+   "comparator": ">=",
+   "threshold": 12,
+   "unit": "KES per litre",
+   "check_source": "State Department for Roads (roads.go.ke), National Treasury (treasury.go.ke), Parliament of Kenya committee records (parliament.go.ke)",
+   "check_date": "2027-06-30"
   }
  ],
  "outcomes": [],

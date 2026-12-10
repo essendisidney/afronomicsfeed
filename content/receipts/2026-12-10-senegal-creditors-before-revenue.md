@@ -139,7 +139,7 @@ Those are the government's own numbers, in its draft 2027 finance law. They are 
 
 (Opinion) The case for the current path is fair. The debt was found and published, which is the hard part, and the IMF reported good progress on corrective actions in November 2025. Refinancing principal is how government debt normally works.
 
-(Opinion) But refinancing only works while lenders agree. With XOF 103.57 due per XOF 100 collected, a split parliament and a Board vote still pending, Senegal's budget now depends on people outside the country saying yes. The lesson for everyone else is cheap to learn and expensive to ignore: put every loan, guarantee and pledged tax in the budget, with its rate and term, before someone else finds it.
+(Opinion) But refinancing only works while lenders agree. With XOF 103.57 due per XOF 100 collected, a split parliament and a Board vote still pending, Senegal's budget now depends on people outside the country saying yes. The lesson for everyone else is cheap to learn and expensive to ignore: put every loan and every pledged tax in the budget, with its rate and term, before someone else finds it.
 
 ### What would change our mind
 

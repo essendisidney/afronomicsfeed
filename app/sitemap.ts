@@ -11,6 +11,7 @@ import { billMarkets } from "@/lib/data/sovereign-bills";
 import { site } from "@/lib/site";
 import { visibleCases } from "@/lib/cases";
 import { allPulses } from "@/lib/pulse";
+import { visibleReceipts } from "@/lib/receipts";
 import { institutions as registryInstitutions } from "@/lib/registry";
 import { learnLangs, loadLessons } from "@/lib/learn-i18n";
 import { institutions, topics } from "@/lib/taxonomy";
@@ -151,6 +152,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...countries.map((country) => page(`/countries/${country.slug}`, "daily", 0.8)),
     ...indicatorDefs.map((def) => page(`/data/${def.slug}`, "weekly", 0.7)),
     ...currencyCodes.map((code) => page(`/markets/currencies/${pairSlug(code)}`, "hourly", 0.6)),
+    // Receipts (the daily verdicts): published ones only, never drafts, each dated by its own date.
+    page("/receipts", "daily", 0.9),
+    ...visibleReceipts(false).map((r) => ({
+      url: `${site.url}/receipts/${r.slug}`,
+      lastModified: new Date(`${r.date.slice(0, 10)}T00:00:00+03:00`),
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
     page("/pulse", "daily", 0.8),
     ...allPulses().map((p) => ({
       url: `${site.url}/pulse/${p.slug}`,

@@ -13,6 +13,7 @@ import { site } from "@/lib/site";
 import { AuctionRateChart } from "./AuctionRateChart";
 import { bondAuctionPath } from "./auction";
 import { bondFacts, longDate, millions, shortName, tableOrder, tenorText, todayIso, type Issuer } from "./stats";
+import { chipClass } from "@/components/ui/Button";
 import { ActionTile } from "@/components/ui/Card";
 import { FullHistoryLink } from "@/components/data/FullHistoryLink";
 import { PilotOffer } from "@/components/data/PilotOffer";
@@ -313,9 +314,8 @@ function DownloadCard({ href, title, body, cta, download, strong }: { href: stri
 }
 
 function IssuerNav({ market, active, issuers }: { market: BondMarket; active: Issuer | null; issuers: Issuer[] }) {
-  const chip = "rounded-full border px-3 py-1 text-[13px] font-medium";
-  const on = `${chip} border-forest bg-forest text-paper`;
-  const off = `${chip} border-rule text-ink-soft hover:border-gold`;
+  const on = chipClass({ active: true });
+  const off = chipClass();
   return (
     <nav aria-label="Filter by issuing country" className="mb-6 flex flex-wrap items-center gap-2">
       <span className="mr-1 text-xs text-muted">Issuer:</span>
@@ -326,7 +326,7 @@ function IssuerNav({ market, active, issuers }: { market: BondMarket; active: Is
         const current = active?.slug === i.slug;
         return (
           <Link key={i.slug} href={`/markets/bonds/${market.slug}/${i.slug}`} className={current ? on : off} aria-current={current ? "page" : undefined}>
-            {i.name} <span className={`font-mono text-[11px] ${current ? "opacity-80" : "text-muted"}`}>{i.results}</span>
+            {i.name} <span className={`font-mono text-[11px] ${current ? "" : "text-muted"}`}>{i.results}</span>
           </Link>
         );
       })}

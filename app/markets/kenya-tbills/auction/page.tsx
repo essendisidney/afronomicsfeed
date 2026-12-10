@@ -10,6 +10,7 @@ import { loadTbills, tenorLabel } from "@/lib/data/kenya-tbills";
 import { publishedFor } from "@/lib/ledger";
 import { site } from "@/lib/site";
 import { fitDescription, fitTitle, withSocial } from "@/lib/seo";
+import { TableScroll } from "@/components/ui/DataTable";
 
 const dateFmt = new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 const short = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
@@ -82,7 +83,7 @@ export default function AuctionPage() {
 
       <section className="mt-10">
         <SectionTitle kicker="Before you bid" title="Likely range for the next average rate" note="From the last 26 weekly moves: the 10th to 90th percentile added to the latest rate. A range, not a prediction." />
-        <div className="mt-4 overflow-x-auto">
+        <TableScroll label="Likely range for the next average rate" className="mt-4">
           <table className="data-table">
             <thead>
               <tr>
@@ -113,7 +114,7 @@ export default function AuctionPage() {
               ))}
             </tbody>
           </table>
-        </div>
+        </TableScroll>
         {writtenAt ? (
           <p className="mt-3 text-[13px] text-ink-soft">
             These ranges were written to the public forecast ledger on {writtenAt.replace("T", " ").slice(0, 16)} UTC, before bids close, and will be graded

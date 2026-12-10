@@ -6,7 +6,8 @@
  * the first column pinned while the figures scroll (see .table-scroll in app/globals.css).
  *
  * DataTable renders rows from a column list. With mobile="cards", phones get one card per row (the first column
- * as the card title, every other column as a label and value pair) and wider screens get the table.
+ * as the card title, every other column as a label and value pair) and wider screens get the table. `card` replaces
+ * the label and value pairs with a compact body of your own, for wide tables whose pairs would make a long list.
  */
 export function TableScroll({
   label,
@@ -44,6 +45,7 @@ export function DataTable<T>({
   mobile = "scroll",
   className = "",
   caption,
+  card,
 }: {
   label: string;
   columns: Column<T>[];
@@ -52,6 +54,8 @@ export function DataTable<T>({
   mobile?: "scroll" | "cards";
   className?: string;
   caption?: React.ReactNode;
+  /** Phones, with mobile="cards": the card body under the title, in place of one line per column. */
+  card?: (row: T) => React.ReactNode;
 }) {
   const [first, ...rest] = columns;
   const table = (
@@ -100,14 +104,18 @@ export function DataTable<T>({
         {rows.map((row, i) => (
           <li key={rowKey(row, i)} className="py-3">
             <div className="text-[15px] font-semibold text-ink">{first.cell(row)}</div>
-            <dl className="mt-1.5 grid grid-cols-[minmax(0,7rem)_minmax(0,1fr)] gap-x-3 gap-y-1 text-[13px]">
-              {rest.map((c) => (
-                <div key={c.key} className="contents">
-                  <dt className="text-muted">{c.header}</dt>
-                  <dd className="min-w-0 text-ink-soft tabular-nums">{c.cell(row)}</dd>
-                </div>
-              ))}
-            </dl>
+            {card ? (
+              <div className="mt-1 text-[13px] leading-5 text-ink-soft tabular-nums">{card(row)}</div>
+            ) : (
+              <dl className="mt-1.5 grid grid-cols-[minmax(0,7rem)_minmax(0,1fr)] gap-x-3 gap-y-1 text-[13px]">
+                {rest.map((c) => (
+                  <div key={c.key} className="contents">
+                    <dt className="text-muted">{c.header}</dt>
+                    <dd className="min-w-0 text-ink-soft tabular-nums">{c.cell(row)}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
           </li>
         ))}
       </ul>

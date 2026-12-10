@@ -267,7 +267,7 @@ export const pricing = {
     name: "Pro",
     price: "KES 1,500",
     period: "/mo",
-    detail: "About $12. Every brief and weekly analysis in full, the Morning note, auction alerts the moment each market reports, and the full field set from the data API.",
+    detail: "About $12. Every brief and weekly analysis in full, the Morning note, auction alerts as each market reports, and the full field set from the data API.",
   },
   professional: {
     name: "Team",

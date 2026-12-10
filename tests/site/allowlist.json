@@ -24,6 +24,12 @@
       "page": "/advertise",
       "match": "best money market fund Kenya",
       "reason": "The rates-page sponsor line (lib/billing/ratecard.ts) quotes the search query that page competes for; it is not a claim that any fund is best."
+    },
+    {
+      "check": "copy",
+      "page": "/prices",
+      "match": "best money market fund Kenya",
+      "reason": "The same rate-card sponsor line as /advertise, shown in the price guide: a quoted search query, not a claim that any fund is best."
     }
   ]
 }

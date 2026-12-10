@@ -322,7 +322,13 @@ export default async function PricingPage({
               <div key={tier.name} className={`flex flex-col px-5 py-6 ${highlight ? "bg-night on-night" : "bg-surface"}`}>
                 <p className={`text-[12px] font-semibold ${highlight ? "text-accent" : "text-gold"}`}>{readerCopy[tier.name]?.label ?? tier.name}</p>
                 <p className={`mt-3 font-serif text-4xl ${highlight ? "text-night-ink" : "text-ink"}`}>
-                  {tier.name === pricing.pro.name ? chargeLabel("pro") : tier.name === pricing.professional.name ? chargeLabel("professional") : tier.price}
+                  {tier.name === pricing.pro.name
+                    ? chargeLabel("pro")
+                    : tier.name === pricing.professional.name
+                      ? chargeLabel("professional")
+                      : tier.name === pricing.free.name
+                        ? "Free" /* "$0" read oddly beside shilling prices */
+                        : tier.price}
                   <span className={`text-base ${highlight ? "text-night-soft" : "text-muted"}`}>{tier.period}</span>
                 </p>
                 <p className={`mt-3 flex-1 text-sm leading-6 ${highlight ? "text-night-soft" : "text-ink-soft"}`}>{readerCopy[tier.name]?.detail ?? tier.detail}</p>

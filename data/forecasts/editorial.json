@@ -837,6 +837,30 @@
    "unit": "KES per litre",
    "check_source": "State Department for Roads (roads.go.ke), National Treasury (treasury.go.ke), Parliament of Kenya committee records (parliament.go.ke)",
    "check_date": "2027-06-30"
+  },
+  {
+   "id": "RC-2026-12-10-senegal-creditors-before-revenue-1",
+   "receipt": "2026-12-10-senegal-creditors-before-revenue",
+   "written_at": "2026-12-10T00:55:49Z",
+   "statement": "By 30 June 2027, the IMF Executive Board has approved Senegal's Extended Credit Facility arrangement agreed by staff on 1 September 2026",
+   "measure": "Whether an IMF press release dated on or before 30 June 2027 reports Executive Board approval of an Extended Credit Facility arrangement for Senegal",
+   "comparator": "is",
+   "threshold": "approved",
+   "unit": null,
+   "check_source": "IMF press releases on Senegal (imf.org/en/Countries/SEN)",
+   "check_date": "2027-06-30"
+  },
+  {
+   "id": "RC-2026-12-10-senegal-creditors-before-revenue-2",
+   "receipt": "2026-12-10-senegal-creditors-before-revenue",
+   "written_at": "2026-12-10T00:55:49Z",
+   "statement": "Senegal's 2028 draft finance law plans interest and commissions on public debt of XOF 20 or more for every XOF 100 of budget revenue",
+   "measure": "Interest and commissions on public debt divided by budget general revenue (recettes du budget général), times 100, in Senegal's draft finance law for 2028",
+   "comparator": ">=",
+   "threshold": 20,
+   "unit": "XOF of interest per XOF 100 of budget revenue",
+   "check_source": "Government of Senegal, Projet de loi de finances pour l'année 2028 (finances.gouv.sn or vie-publique.sn)",
+   "check_date": "2027-11-30"
   }
  ],
  "outcomes": [],

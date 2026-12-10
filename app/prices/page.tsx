@@ -5,6 +5,7 @@ import { InstitutionalBuy } from "@/components/billing/InstitutionalBuy";
 import { PaystackCheckout } from "@/components/billing/PaystackCheckout";
 import { PageShell } from "@/components/data/PageShell";
 import { SectionTitle } from "@/components/data/parts";
+import { buttonClass, chipClass } from "@/components/ui/Button";
 import { EnquiryForm } from "@/components/ui/EnquiryForm";
 import { paystackConfigured } from "@/lib/billing/paystack";
 import { aboutText, comparables, KES_PER_USD, priceText, rateCard, type RateItem } from "@/lib/billing/ratecard";
@@ -35,7 +36,7 @@ function Action({ item, live }: { item: RateItem; live: boolean }) {
   }
   if (item.amount === 0) {
     return (
-      <Link href={item.href ?? "/"} className="inline-block rounded-full border border-ink/20 px-4 py-2 text-[13px] font-semibold text-ink hover:border-accent">
+      <Link href={item.href ?? "/"} className={buttonClass({ variant: "secondary", size: "sm" })}>
         Open it
       </Link>
     );
@@ -43,7 +44,7 @@ function Action({ item, live }: { item: RateItem; live: boolean }) {
   return (
     <Link
       href={`/contact?interest=${item.enquiry ?? "other"}&about=${encodeURIComponent(item.name)}#enquiry`}
-      className="inline-block rounded-full border border-ink/20 px-4 py-2 text-[13px] font-semibold text-ink hover:border-accent"
+      className={buttonClass({ variant: "secondary", size: "sm" })}
     >
       {item.status === "soon" ? "Join the list" : item.amount == null ? "Ask for a quote" : "Request an invoice"}
     </Link>
@@ -60,8 +61,9 @@ export default async function PricesPage({ searchParams }: { searchParams: Promi
       title="Everything Afronomics sells, on one page"
       lede={
         <p>
-          Prices are set in Kenyan shillings for the people who use the site most, and a desk in London or Lagos pays the same. The dollar
-          figures are for reference at about KES {KES_PER_USD} to the dollar. Pay by M-Pesa, card or bank transfer at checkout, or ask for an
+          Most prices are set in Kenyan shillings for the people who use the site most, and a desk in London or Lagos pays the same; the
+          institutional data plans (Analyst, Data API, Enterprise) are priced in US dollars. Dollar figures beside shilling prices are for
+          reference at about KES {KES_PER_USD} to the dollar. Pay by M-Pesa, card or bank transfer at checkout, or ask for an
           invoice in KES or USD. Annual billing takes two months off everything monthly.
         </p>
       }
@@ -70,8 +72,7 @@ export default async function PricesPage({ searchParams }: { searchParams: Promi
           <p className="text-[14px] font-semibold text-ink">Why these prices</p>
           <p className="mt-2">
             A terminal costs more a month than most African analysts earn. Afronomics is assembled by software from the results central banks
-            publish, so the price can be set for the analyst, the SACCO treasurer and the newsroom, and still be the best value on any desk in
-            the world.
+            publish, so the price can be set for the analyst, the SACCO treasurer and the newsroom.
           </p>
           <p className="mt-2">Launch rates hold for twelve months for anyone who signs during 2026.</p>
         </div>
@@ -81,11 +82,11 @@ export default async function PricesPage({ searchParams }: { searchParams: Promi
 
       <nav className="flex flex-wrap gap-2 text-[13px]" aria-label="Groups">
         {rateCard.map((g) => (
-          <a key={g.id} href={`#${g.id}`} className="rounded-full border border-rule bg-surface px-3 py-1 text-ink-soft hover:border-accent">
+          <a key={g.id} href={`#${g.id}`} className={chipClass()}>
             {g.title}
           </a>
         ))}
-        <a href="#compare" className="rounded-full border border-rule bg-surface px-3 py-1 text-ink-soft hover:border-accent">
+        <a href="#compare" className={chipClass()}>
           Against the world
         </a>
       </nav>

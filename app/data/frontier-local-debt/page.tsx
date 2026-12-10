@@ -1,7 +1,9 @@
-import { institutionalLadder, institutionalPriceText } from "@/lib/billing/ratecard";
+import { institutionalLadder, institutionalPilot, institutionalPriceText, institutionalTier } from "@/lib/billing/ratecard";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageShell } from "@/components/data/PageShell";
+import { ActionTile } from "@/components/ui/Card";
+import { DataTable } from "@/components/ui/DataTable";
 import { SectionTitle } from "@/components/data/parts";
 import { InstitutionalBuy } from "@/components/billing/InstitutionalBuy";
 import { PilotForm } from "@/components/billing/PilotForm";
@@ -73,6 +75,35 @@ export default function FrontierLocalDebtPage() {
       return { m, results: r.length, first: dates[0] ?? null, last: dates[dates.length - 1] ?? null, edge: EDGE[m.slug] ?? null };
     })
     .sort((a, b) => Number(Boolean(b.edge)) - Number(Boolean(a.edge)) || b.results - a.results);
+  // One row shape for covered and uncovered markets, so phones get one card per market (DataTable mobile="cards").
+  const coverage = [
+    ...rows.map((r) => ({
+      country: r.m.country,
+      href: r.m.href as string | null,
+      publisher: r.m.publisher,
+      edge: r.edge,
+      bills: r.results as number | null,
+      billNote: "",
+      first: r.first,
+      last: r.last,
+      bondResults: bonds[r.m.slug]?.results ?? 0,
+      bondFirst: bonds[r.m.slug]?.first ?? null,
+      bondNote: r.edge ? "in build" : null,
+    })),
+    ...EDGE_UNCOVERED.map((u) => ({
+      country: u.country,
+      href: null as string | null,
+      publisher: u.publisher,
+      edge: u.weight as string | null,
+      bills: null as number | null,
+      billNote: covered[u.country]?.n ? "Bill results not shown yet" : "Not covered yet",
+      first: null as string | null,
+      last: null as string | null,
+      bondResults: covered[u.country]?.n ?? 0,
+      bondFirst: covered[u.country]?.first ?? null,
+      bondNote: u.country === "Côte d’Ivoire" ? "next (with Senegal)" : "planned",
+    })),
+  ];
   const EDGE_ORDER: BondMarket["slug"][] = ["egypt", "morocco", "nigeria", "kenya", "uganda", "zambia", "waemu"];
   const snaps = EDGE_ORDER.map((slug) => bondSnapshot(slug)).filter((x): x is NonNullable<typeof x> => Boolean(x));
   const total = rows.reduce((n, r) => n + r.results, 0) + bondTotal;
@@ -89,6 +120,11 @@ export default function FrontierLocalDebtPage() {
           short end of each curve and where liquidity is. Afronomics reads primary auction results from African central banks, checks them and publishes
           them within hours of the release: {total.toLocaleString("en-US")} results so far.
         </p>
+      }
+      aside={
+        <ActionTile href="#pilot" data-track="pricing_cta_click" kicker="For desks, banks and funds" title={`Start a free ${institutionalPilot.days}-day pilot`}>
+          An API key with the full history; no payment details. Paid plans from USD {institutionalTier("analyst").monthlyUsd} a month.
+        </ActionTile>
       }
     >
       <JsonLd data={frontierDebtDatasetJsonLd()} />
@@ -113,68 +149,82 @@ export default function FrontierLocalDebtPage() {
           title="What we hold, market by market"
           note={`Counted from our datasets on this page’s last build. Bond auctions today: ${bondCountries.join(", ")}. Tunisia, Ghana and South Africa are next.`}
         />
-        <div className="mt-4 overflow-x-auto">
-          <table className="data-table">
-            <thead>
-              <tr>
-                <th>Market</th>
-                <th>GBI-EM Edge weight (reported)</th>
-                <th className="text-right">Bill auction results</th>
-                <th className="text-right">Since</th>
-                <th className="text-right">Latest</th>
-                <th>Bond auctions</th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((r) => (
-                <tr key={r.m.slug}>
-                  <td>
-                    <Link href={r.m.href} className="font-medium text-ink hover:text-forest">
-                      {r.m.country}
+        <DataTable
+          label="Coverage by market"
+          mobile="cards"
+          className="mt-4"
+          rows={coverage}
+          rowKey={(r) => r.country}
+          card={(r) => (
+            <>
+              <p>{r.edge ? <>GBI-EM Edge weight {r.edge}</> : <span className="text-muted">Not in the index</span>}</p>
+              <p>
+                <span className="text-muted">Bills: </span>
+                {r.bills == null ? (
+                  <span className="text-muted">{r.billNote}</span>
+                ) : (
+                  <>
+                    {r.bills.toLocaleString("en-US")} results{r.first ? ` since ${monthYear(r.first)}` : ""}
+                    {r.last ? `, latest ${longDate(r.last)}` : ""}
+                  </>
+                )}
+              </p>
+              <p>
+                <span className="text-muted">Bonds: </span>
+                {r.bondResults && r.bondFirst ? (
+                  `${r.bondResults.toLocaleString("en-US")} results since ${monthYear(r.bondFirst)}`
+                ) : r.bondNote ? (
+                  <span className="text-accent">{r.bondNote}</span>
+                ) : (
+                  <span className="text-muted">—</span>
+                )}
+              </p>
+            </>
+          )}
+          columns={[
+            {
+              key: "market",
+              header: "Market",
+              cell: (r) => (
+                <>
+                  {r.href ? (
+                    <Link href={r.href} className="font-medium text-ink hover:text-forest">
+                      {r.country}
                     </Link>
-                    <span className="block text-[11px] text-muted">{r.m.publisher}</span>
-                  </td>
-                  <td>{r.edge ?? <span className="text-muted">not in the index</span>}</td>
-                  <td data-num className="text-right">{r.results.toLocaleString("en-US")}</td>
-                  <td data-num className="text-right">{r.first ? monthYear(r.first) : "—"}</td>
-                  <td data-num className="text-right">{r.last ? longDate(r.last) : "—"}</td>
-                  <td className="whitespace-nowrap text-[13px]">
-                    {bonds[r.m.slug]?.results && bonds[r.m.slug].first ? (
-                      <span>
-                        {bonds[r.m.slug].results.toLocaleString("en-US")} results since {monthYear(bonds[r.m.slug].first!)}
-                      </span>
-                    ) : r.edge ? (
-                      <span className="text-accent">in build</span>
-                    ) : (
-                      <span className="text-muted">—</span>
-                    )}
-                  </td>
-                </tr>
-              ))}
-              {EDGE_UNCOVERED.map((u) => (
-                <tr key={u.country}>
-                  <td>
-                    <span className="font-medium text-ink">{u.country}</span>
-                    <span className="block text-[11px] text-muted">{u.publisher}</span>
-                  </td>
-                  <td>{u.weight}</td>
-                  <td className="text-right text-muted" colSpan={3}>
-                    {covered[u.country]?.n ? "Bill results not shown yet" : "Not covered yet"}
-                  </td>
-                  <td className="whitespace-nowrap text-[13px]">
-                    {covered[u.country]?.n && covered[u.country].first ? (
-                      <span>
-                        {covered[u.country].n.toLocaleString("en-US")} results since {monthYear(covered[u.country].first!)}
-                      </span>
-                    ) : (
-                      <span className="text-accent">{u.country === "Côte d’Ivoire" ? "next (with Senegal)" : "planned"}</span>
-                    )}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+                  ) : (
+                    <span className="font-medium text-ink">{r.country}</span>
+                  )}
+                  <span className="block text-[11px] font-normal text-muted">{r.publisher}</span>
+                </>
+              ),
+            },
+            { key: "edge", header: "GBI-EM Edge weight", cell: (r) => r.edge ?? <span className="text-muted">not in the index</span> },
+            {
+              key: "bills",
+              className: "whitespace-nowrap",
+              header: "Bill auction results",
+              numeric: true,
+              cell: (r) => (r.bills == null ? <span className="text-muted">{r.billNote}</span> : <span data-num>{r.bills.toLocaleString("en-US")}</span>),
+            },
+            { key: "since", className: "whitespace-nowrap", header: "Since", numeric: true, cell: (r) => <span data-num>{r.first ? monthYear(r.first) : "—"}</span> },
+            { key: "latest", className: "whitespace-nowrap", header: "Latest", numeric: true, cell: (r) => <span data-num>{r.last ? longDate(r.last) : "—"}</span> },
+            {
+              key: "bonds",
+              header: "Bond auctions",
+              className: "whitespace-nowrap text-[13px]",
+              cell: (r) =>
+                r.bondResults && r.bondFirst ? (
+                  <span>
+                    {r.bondResults.toLocaleString("en-US")} results since {monthYear(r.bondFirst)}
+                  </span>
+                ) : r.bondNote ? (
+                  <span className="text-accent">{r.bondNote}</span>
+                ) : (
+                  <span className="text-muted">—</span>
+                ),
+            },
+          ]}
+        />
         <p className="mt-2 text-[12px] text-muted">
           Index weights as reported before launch:{" "}
           {EDGE_SOURCES.map((s, i) => (
@@ -244,7 +294,7 @@ export default function FrontierLocalDebtPage() {
           </p>
         </div>
         <div id="pilot" className="rounded-2xl border-2 border-forest/30 bg-surface px-5 py-5">
-          <p className="text-[17px] font-semibold text-ink">Start a free 30-day pilot</p>
+          <p className="text-[17px] font-semibold text-ink">Start a free {institutionalPilot.days}-day pilot</p>
           <p className="mt-1 mb-4 text-[14px] text-ink-soft">
             For investment managers, banks, development finance institutions and research teams: an API key with the full history of every market above,
             free for 30 days. Five questions, no payment details.

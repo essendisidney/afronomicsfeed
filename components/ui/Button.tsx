@@ -36,6 +36,20 @@ export function buttonClass({
   return [base, sizes[size], variants[variant], block ? "flex w-full" : "", className].filter(Boolean).join(" ");
 }
 
+/**
+ * A filter or jump chip (issuer, country, section): 44px tall on a phone, 32px from sm, so a row of chips meets the
+ * tap-target rule without a page-by-page override. `active` marks the current filter (pair it with aria-current).
+ */
+export function chipClass({ active = false, className = "" }: { active?: boolean; className?: string } = {}) {
+  return [
+    "inline-flex min-h-11 items-center gap-1.5 rounded-full border px-3 text-[13px] font-medium leading-5 sm:min-h-8",
+    active ? "border-forest bg-forest text-paper" : "border-rule bg-surface text-ink-soft hover:border-gold hover:text-ink",
+    className,
+  ]
+    .filter(Boolean)
+    .join(" ");
+}
+
 type Common = { variant?: ButtonVariant; size?: ButtonSize; block?: boolean; className?: string; children: React.ReactNode };
 
 /** An internal or external link styled as a button. Internal hrefs go through next/link. */

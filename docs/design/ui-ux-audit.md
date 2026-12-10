@@ -463,3 +463,128 @@ are the timing overclaims above, the newsletter cadence lines and one "best" wit
 Checks: `npx tsc --noEmit -p .`, `npx eslint` on changed files, `python -m pytest -q tests/site` (292 passed, 13
 skipped), `npm run build`, `scripts/site-qa.mjs --serve` PASS on the usual list (84 pages × 4 variants) and on the
 slice and this week's pages (163 × 4), both with `--skip-links '^/api/data/'` because this sandbox has no internet.
+
+---
+
+# Weekly pass 5: 10 December 2026 (ISO week 50, slice m–r)
+
+**Scope.** (a) Header, phone menu and tab bar, footer, Today, `/pricing` (with the pilot form), the pilot path
+(`/data/frontier-local-debt#pilot`, `/thank-you`), `/data/frontier-local-debt`, `/markets/bonds`, `/for-institutions`.
+(b) Pages changed in the last 7 days. `main`'s history was squashed on 5 Dec (the root commit touches every file), so
+the week's real changes were read from the later commits: the pilot copy for personal email addresses
+(`components/billing/PilotForm.tsx`, `/pricing` FAQ, #308), the sample-pack link in Today's institutions band (#276),
+the five new Receipts (`/receipts/2026-12-06…` to `2026-12-10…`), the Malawi and Tanzania briefs, `/pulse` and its six
+items, `/stories`, `/weekly`, `/casebook`. (c) Slice m–r (week 50 mod 4 = 2): every fixed sitemap page under `/markets`,
+`/method`, `/morning`, `/news`, `/numbers`, `/pack`, `/press`, `/prices`, `/pricing`, `/pulse`, `/rates`, `/record`,
+`/reference`, `/registry`, with the dynamic families sampled (14 bond markets and WAEMU issuers, 2 dated bond auctions,
+12 bill markets and 1 dated bill auction, every `/markets/kenya-tbills/*` tool, 2 currency pairs, all 18 `/rates/kenya/*`
+tools plus one page per sub-family, 3 of 412 registry pages): 91 pages. 106 pages in all, at 390px and 1280px, light and
+dark, on a production build (`SUPABASE_URL` pointed at a dead port; `NODE_USE_ENV_PROXY=1` so upstream fetches fail
+fast instead of hanging the build). (d) The latest Site QA run on `main` (run 48444018344, 10 Dec 00:55 UTC) passed; its
+`site-qa-report` artifact could not be downloaded here (the artifact store answers 403 from this sandbox), so
+`scripts/site-qa.mjs` was run locally on the 106 pages.
+
+Screenshots: session scratchpad, `…/scratchpad/uiux-w50/` (`before-<page>-<width>[-dark].png`, `after-…`,
+`before-menu-*.png`, `before-pilot-form-*.png`, `before-frontier-first-screen-*.png` and their `after-` pairs, and
+`compare-*.png` side by sides).
+
+## Baseline
+
+| Check | Before | After |
+| --- | --- | --- |
+| Site QA, 106 pages × 4 variants (1,694 links) | **FAIL, 102**: 82 tap targets, 13 axe, 4 meta, 3 copy | PASS (speed pass in budget) |
+| Pilot action on `/data/frontier-local-debt`, phone | first seen after about 8,000px (the form at the foot of the page) | on the first screen, under the lede |
+| Coverage table on `/data/frontier-local-debt`, phone | 2 of 6 columns visible (market and index weight); results, dates and bond coverage off-screen | one short card per market with every figure |
+| Tap targets under 44px (390px, own scan) | `/prices` 57, `/markets/auction-week` 48, WAEMU pages 12–13 | 25, 15, 4–5 (the rest inline text links) |
+| `/receipts` and Receipt pages in `sitemap.xml` | absent (0 of 23) | `/receipts` and every published Receipt, dated |
+
+## Findings, ranked (trust and conversion first)
+
+1. **The institutional product page hid its pilot.** `/data/frontier-local-debt` is where every "Start a pilot" in the
+   header, menu, Today and footer lands, yet a buyer who arrives from search or a shared link saw the lede, share icons
+   and seven market cards before any action; on a phone the pilot form began about 8,000px down. `/markets/bonds` already
+   had a pilot tile at the top. *Fixed:* the same kit `ActionTile` in the page head ("Start a free 30-day pilot · An API
+   key with the full history; no payment details. Paid plans from USD 250 a month", rate-card figure), jumping to the
+   form. The `/markets/bonds` tile said "Request a 30-day pilot", which reads as a wait for approval; it now uses the
+   wording of the header, menu and form.
+2. **The coverage table showed a phone two of six columns.** On "What we hold, market by market" the pinned market column
+   and the long "GBI-EM Edge weight (reported)" header filled the screen; results held, first and latest dates and bond
+   coverage were off to the right (flagged in passes 2 and 4). *Fixed:* the table is now the kit's `DataTable` with
+   `mobile="cards"` and a new `card` slot (`components/ui/DataTable.tsx`): one card per market on phones — weight, then
+   "Bills: 3,244 results since Jun 2002, latest 8 Dec 2026", then "Bonds: …" — and the table, keyboard-scrollable, from
+   640px. Covered and not-yet-covered markets share one row shape.
+3. **The pilot form's own question was asked twice.** On `/data/frontier-local-debt` and `/pricing` the anonymous survey
+   "What would you pay for next?" (FX rates, Eurobonds, Inflation) sat straight under the pilot form, which already asks
+   "Which would you pay for next?" with the same options. *Fixed* in `components/ui/MicroSurvey.tsx`: no page question on
+   the two pages that carry the form (the after-download question still shows).
+4. **Price-guide copy contradicted the price ladder.** `/prices` opened "Prices are set in Kenyan shillings … a desk in
+   London or Lagos pays the same" above Analyst, Data API and Enterprise "Priced in dollars", and its aside ended "still
+   be the best value on any desk in the world". Pro promised "auction alerts the moment each market reports" (here and on
+   `/pricing` via `lib/site.ts`), the branded widget was "updated the moment each result lands", and the SMS line said
+   "the best money-market yield". *Fixed:* "Most prices are set in Kenyan shillings…; the institutional data plans
+   (Analyst, Data API, Enterprise) are priced in US dollars"; the superlative removed; "as each market reports", "as each
+   result is read", "the highest money-market yield". No price changed.
+5. **Fund superlatives without the measure** (QA copy rule): `/rates/kenya/savings-goal` and every page using
+   `lib/savings-places.ts` said "Best money market fund we track"; now "Highest-yielding money market fund we track",
+   which is what it is sorted by. The rate-card sponsor line on `/prices` quotes the search query "best money market fund
+   Kenya": allowlisted with the same reason as `/advertise`.
+6. **Tap targets on the slice's own pages** (QA failures): WAEMU issuer chips (31px, on all eight WAEMU pages), the
+   `/markets/eurobonds` country chips (31px), `/prices` group chips (31px) and its "Request an invoice / Ask for a quote /
+   Open it" buttons (39px), the `/rates/what-readers-paid` mode buttons (35px) and Send (43px), the `/markets/auction-week`
+   card links (20px; axe `target-size`). *Fixed* with a new kit `chipClass` (`components/ui/Button.tsx`: 44px on phones,
+   32px from 640px, `active` state) and `buttonClass`; the auction-week link row is 44px on phones. The mode buttons now
+   expose `aria-pressed`.
+7. **Contrast on the selected WAEMU issuer chip** (axe, 4.4:1): the result count was white at 80% opacity on laterite.
+   *Fixed* (full white).
+8. **Five wide tables a keyboard could not reach** (axe `scrollable-region-focusable`): `/markets/eurobonds` (each
+   country), the dated Kenya bill page, the dated bill page of every other market, `/markets/kenya-tbills/auction`, and
+   both tables on `/rates/nigeria/savings-bond`. *Fixed* with the kit's `TableScroll` (labelled, focusable, pinned first
+   column on phones).
+9. **The flagship was missing from the sitemap.** `app/sitemap.ts` listed stories, briefs and pulses but not `/receipts`
+   or any Receipt, the daily verdict Today leads with. *Fixed:* `/receipts` and every published Receipt (never drafts),
+   each dated by its own date.
+10. **Smaller fixes.** Lender pages and the monthly fund ranking had titles of 68–79 characters and descriptions of
+    229–249 (QA meta): now through `fitTitle` / `fitDescription`. Today's institutions band on a phone left "Sample pack
+    (PDF)" alone on a third line; the two reading links now wrap as a pair, and the button reads "Start a free pilot".
+    `/pricing` showed the free reader tier as "$0" beside shilling prices; it reads "Free". The three "Request an
+    invoice" buttons on `/data/frontier-local-debt` and `/pricing` now name their plan for screen readers.
+
+## Left, and why
+
+- **"Within minutes" promises for alerts** (`/alerts` "usually within minutes", the WhatsApp tier "within minutes of the
+  CBK posting it"): `/data/frontier-local-debt` itself reports a median delay of 6.3 hours after the issuer publishes,
+  over the 43 results measured since 13 Oct (`lib/data/latency.ts`). Kenya bill alerts may well be faster, but nothing on
+  the site shows it. For the founder to confirm or reword.
+- **Today's topic rows read as stale.** In this week's render most row items were dated 15 Oct (eight weeks old) beside
+  a Receipt from today, because rows rotate every 3 hours across all Receipts (`lib/rotation.ts`). It is a deliberate
+  editorial rule, so not changed; a "newest first, then rotate" rule would make the front page look as live as it is.
+- **Personal-email pilots and the form's label.** Since #308 personal addresses get a key (once migration 0052 is
+  applied), but the field is still labelled "Work email" with the placeholder `you@yourfirm.com`, and the `webmail` reply
+  still says "If you have a work address, send the form again". Correct until 0052 is applied in production; after that,
+  the label and that reply should change together.
+- **`/data/frontier-local-debt` lede: "JPMorgan's new frontier … index"**, launched end of September 2026 per the page's
+  own sources; "new" will date. Editorial.
+- **`/prices` aside: "Launch rates hold for twelve months for anyone who signs during 2026"**: three weeks of 2026 left.
+  An offer term, for the founder.
+- **`/markets/bonds` "Results are being compiled and will appear here shortly"** for a market with no rows: not shown
+  today (every listed market has rows), but "shortly" has no date if it does show.
+- Carried over: Egypt's two "1.5y" rows and Kenya's two same-tenor rows without issue codes; USD approximations from two
+  sources (`lib/site.ts` "About $49" against `KES_PER_USD`); breadcrumb height; `/pricing` Institutions/Readers switch on
+  phones; lead-story source truncation; footer "the day it is published"; D-028 fund ordering; country files when the
+  World Bank does not answer.
+
+## Changed in code
+
+`app/data/frontier-local-debt/page.tsx`, `app/markets/bonds/page.tsx`, `app/(home)/page.tsx`, `app/pricing/page.tsx`,
+`app/prices/page.tsx`, `app/markets/eurobonds/page.tsx`, `app/markets/kenya-tbills/[date]/page.tsx`,
+`app/markets/kenya-tbills/auction/page.tsx`, `app/markets/tbills/[country]/[date]/page.tsx`,
+`app/rates/nigeria/savings-bond/page.tsx`, `app/rates/kenya/loan-apps/[lender]/page.tsx`,
+`app/rates/kenya/best-money-market-fund/[month]/page.tsx`, `app/sitemap.ts`, `components/ui/{Button,DataTable,MicroSurvey,ReaderReportForm}.tsx`,
+`components/bonds/BondMarketView.tsx`, `components/auctionweek/MarketWeekCard.tsx`,
+`components/billing/InstitutionalBuy.tsx`, `lib/billing/ratecard.ts`, `lib/site.ts`, `lib/savings-places.ts`,
+`tests/site/allowlist.json`. No prices or figures changed; the claims changed are the overclaims and the shilling/dollar
+contradiction above.
+
+Checks: `npx tsc --noEmit -p .`, `npx eslint` on changed files, `python3 -m pytest -q tests/site`, `next build`,
+`scripts/site-qa.mjs` PASS on the 106 pages × 4 variants of this pass and on the usual list (`tests/site/pages.json`),
+both with `--skip-links '^/api/data/'` because this sandbox has no internet.

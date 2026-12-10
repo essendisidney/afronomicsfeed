@@ -212,16 +212,19 @@ export default async function TodayPage() {
               {institutionalTier("analyst").name} from USD {institutionalTier("analyst").monthlyUsd} a month
               {kenya ? `; Kenyan institutions from ${localPriceText(kenya, "analyst")}` : ""}. Free {institutionalPilot.days}-day pilot.
             </p>
-            <div className="mt-2 flex flex-wrap items-center gap-x-3">
+            {/* The button, then the two reading links as one group: on a phone they wrap together, never one alone. */}
+            <div className="mt-2 flex flex-wrap items-center gap-x-4">
               <ButtonLink href={institutionalPilot.href} size="sm" variant="accent" data-track="pricing_cta_click">
-                Start a pilot
+                Start a free pilot
               </ButtonLink>
-              <Link href="/for-institutions" className="inline-flex min-h-11 items-center px-1 text-[13px] font-semibold text-night-ink underline decoration-night-muted underline-offset-4 hover:decoration-night-ink">
-                What institutions get
-              </Link>
-              <a href="/documents/committee-pack-sample.pdf" target="_blank" rel="noopener" data-track="sample_pack_click" className="inline-flex min-h-11 items-center px-1 text-[13px] font-semibold text-night-ink underline decoration-night-muted underline-offset-4 hover:decoration-night-ink">
-                Sample pack (PDF)
-              </a>
+              <span className="flex items-center gap-x-4">
+                <Link href="/for-institutions" className="inline-flex min-h-11 items-center text-[13px] font-semibold text-night-ink underline decoration-night-muted underline-offset-4 hover:decoration-night-ink">
+                  What institutions get
+                </Link>
+                <a href="/documents/committee-pack-sample.pdf" target="_blank" rel="noopener" data-track="sample_pack_click" className="inline-flex min-h-11 items-center text-[13px] font-semibold text-night-ink underline decoration-night-muted underline-offset-4 hover:decoration-night-ink">
+                  Sample pack (PDF)
+                </a>
+              </span>
             </div>
           </section>
         </div>

@@ -4,6 +4,8 @@ import { NewsletterBand } from "@/components/data/NewsletterBand";
 import { PageShell } from "@/components/data/PageShell";
 import { SectionTitle } from "@/components/data/parts";
 import { Questions } from "@/components/seo/Questions";
+import { chipClass } from "@/components/ui/Button";
+import { TableScroll } from "@/components/ui/DataTable";
 import { bondLabel, eurobondTable, loadEurobonds, type EurobondCountry, type EurobondRow } from "@/lib/data/eurobonds";
 import { eurobondAnswers } from "@/lib/seo/answers";
 import { site } from "@/lib/site";
@@ -68,7 +70,7 @@ function CountryBlock({ id, c }: { id: string; c: EurobondCountry }) {
         note={`${rows.length} bonds, as the ${c.publisher} publishes them. Change in percentage points.`}
       />
       <Curve rows={rows} />
-      <div className="mt-4 overflow-x-auto">
+      <TableScroll label={`${c.country}’s Eurobond yields`} className="mt-4">
         <table className="data-table">
           <thead>
             <tr>
@@ -96,7 +98,7 @@ function CountryBlock({ id, c }: { id: string; c: EurobondCountry }) {
             ))}
           </tbody>
         </table>
-      </div>
+      </TableScroll>
       <p className="mt-3 text-xs leading-5 text-muted">
         Source:{" "}
         <a href={c.latest.source} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
@@ -135,9 +137,9 @@ export default function EurobondsPage() {
       ) : (
         <>
           {countries.length > 1 ? (
-            <nav className="flex flex-wrap gap-1.5">
+            <nav aria-label="Countries on this page" className="flex flex-wrap gap-1.5">
               {countries.map(([id, c]) => (
-                <a key={id} href={`#${id}`} className="rounded-full border border-rule bg-surface px-3 py-1 text-[13px] hover:border-accent">
+                <a key={id} href={`#${id}`} className={chipClass()}>
                   {c.country}
                 </a>
               ))}

@@ -7,6 +7,8 @@ import { isOwnerDevice, track } from "@/lib/track";
 
 /** Pages for institutions: they get "What would you pay for next?" in place of the found-it question. */
 export const INSTITUTIONAL_PATHS = /^\/(data\/frontier-local-debt|markets\/bonds|pricing|licensing|data-api)(\/|$)/;
+/** Pages that carry the pilot form, which already asks "Which would you pay for next?": no second copy below it. */
+const PILOT_FORM_PATHS = /^\/(data\/frontier-local-debt|pricing)\/?$/;
 /**
  * Kenyan reader tools: "Which would you pay for?" with prices in shillings, to learn what Kenyan readers would pay
  * for and at what price (docs/strategy/africa-demand-check.md). Asked in place of "What do you use this for?".
@@ -92,7 +94,9 @@ export function MicroSurvey() {
 
   if (stored == null) return null;
   const isDone = (q: Q) => stored.includes(q) || done.includes(q);
-  const pageQ: Q | null = INSTITUTIONAL_PATHS.test(path)
+  const pageQ: Q | null = PILOT_FORM_PATHS.test(path)
+    ? null
+    : INSTITUTIONAL_PATHS.test(path)
     ? "pay_next"
     : KENYA_READER_PATHS.test(path)
       ? "pay_ke"

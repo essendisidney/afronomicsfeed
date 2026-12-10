@@ -3,6 +3,7 @@ import { notFound, redirect } from "next/navigation";
 import { BASE, MmfMonthView, mmfMonthDescription, mmfMonthTitle } from "@/components/data/MmfMonthView";
 import { mmfMonths } from "@/lib/data/mmf-months";
 import { site } from "@/lib/site";
+import { fitDescription, fitTitle } from "@/lib/seo";
 
 export const revalidate = 1800;
 
@@ -18,7 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { month } = await params;
   const m = mmfMonths().find((x) => x.month === month && x.complete);
   if (!m) return {};
-  return { title: mmfMonthTitle(m), description: mmfMonthDescription(m), alternates: { canonical: `${site.url}${BASE}/${m.month}` } };
+  return { title: fitTitle(mmfMonthTitle(m)), description: fitDescription(mmfMonthDescription(m)), alternates: { canonical: `${site.url}${BASE}/${m.month}` } };
 }
 
 /** A finished month's final ranking. The month in progress lives at the base address. */

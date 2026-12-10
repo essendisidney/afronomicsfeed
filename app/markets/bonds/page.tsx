@@ -49,7 +49,7 @@ export default function BondAuctionsIndex() {
         </p>
       }
       aside={
-        <ActionTile href="/data/frontier-local-debt#pilot" data-track="pricing_cta_click" kicker="For desks and funds" title="Request a 30-day pilot">
+        <ActionTile href="/data/frontier-local-debt#pilot" data-track="pricing_cta_click" kicker="For desks and funds" title="Start a free 30-day pilot">
           Every market’s full history, by API
         </ActionTile>
       }

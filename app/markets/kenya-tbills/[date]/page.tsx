@@ -9,6 +9,7 @@ import { allTbillWeeks, fmtDate, tbillStory } from "@/lib/data/auction-stories";
 import { tenorLabel } from "@/lib/data/kenya-tbills";
 import { fitDescription, fitTitle } from "@/lib/seo";
 import { site } from "@/lib/site";
+import { TableScroll } from "@/components/ui/DataTable";
 
 export const revalidate = 86400;
 
@@ -69,7 +70,7 @@ export default async function TbillAuctionPage({ params }: Props) {
 
       <section className="mt-12">
         <SectionTitle kicker="Results" title="By tenor" />
-        <div className="overflow-x-auto">
+        <TableScroll label="Results by tenor">
           <table className="data-table mt-2">
             <thead>
               <tr>
@@ -101,7 +102,7 @@ export default async function TbillAuctionPage({ params }: Props) {
               })}
             </tbody>
           </table>
-        </div>
+        </TableScroll>
         {week.source ? <SourceLine name="Central Bank of Kenya result notice" href={week.source} detail="the PDF these figures were read from" /> : null}
       </section>
 

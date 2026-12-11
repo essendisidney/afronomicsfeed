@@ -1,7 +1,7 @@
 {
  "dataset": "Afronomics data health",
  "note": "Whether each figure on the site is as fresh as its publisher's own release rhythm says it should be. Written by scripts/data_health.py at the end of each data run.",
- "checked_on": "2026-12-10",
+ "checked_on": "2026-12-11",
  "summary": {
   "failed": 0,
   "late": 8,
@@ -175,9 +175,9 @@
    "area": "Eurobond yields",
    "name": "Nigeria",
    "status": "ok",
-   "detail": "latest prices 08 Dec",
-   "latest": "2026-12-08",
-   "due_by": "2026-12-12",
+   "detail": "latest prices 09 Dec",
+   "latest": "2026-12-09",
+   "due_by": "2026-12-13",
    "link": "/markets/eurobonds"
   },
   {
@@ -193,8 +193,8 @@
    "area": "Money market funds",
    "name": "Madison Money Market Fund",
    "status": "ok",
-   "detail": "10.39% read 10 Dec",
-   "latest": "2026-12-10",
+   "detail": "10.39% read 11 Dec",
+   "latest": "2026-12-11",
    "due_by": null,
    "link": "/rates/kenya/money-market-funds"
   },
@@ -202,8 +202,8 @@
    "area": "Policy rates",
    "name": "Egypt",
    "status": "ok",
-   "detail": "20.0% read 10 Dec",
-   "latest": "2026-12-10",
+   "detail": "20.0% read 11 Dec",
+   "latest": "2026-12-11",
    "due_by": null,
    "link": "/rates/policy"
   },
@@ -211,8 +211,8 @@
    "area": "Policy rates",
    "name": "Ghana",
    "status": "ok",
-   "detail": "11.0% read 10 Dec",
-   "latest": "2026-12-10",
+   "detail": "11.0% read 11 Dec",
+   "latest": "2026-12-11",
    "due_by": null,
    "link": "/rates/policy"
   },
@@ -220,8 +220,8 @@
    "area": "Policy rates",
    "name": "Malawi",
    "status": "ok",
-   "detail": "24.0% read 10 Dec",
-   "latest": "2026-12-10",
+   "detail": "24.0% read 11 Dec",
+   "latest": "2026-12-11",
    "due_by": null,
    "link": "/rates/policy"
   },
@@ -238,8 +238,8 @@
    "area": "Policy rates",
    "name": "Nigeria",
    "status": "ok",
-   "detail": "23.0% read 10 Dec",
-   "latest": "2026-12-10",
+   "detail": "23.0% read 11 Dec",
+   "latest": "2026-12-11",
    "due_by": null,
    "link": "/rates/policy"
   },
@@ -247,8 +247,8 @@
    "area": "Policy rates",
    "name": "South Africa",
    "status": "ok",
-   "detail": "7.25% read 10 Dec",
-   "latest": "2026-12-10",
+   "detail": "7.25% read 11 Dec",
+   "latest": "2026-12-11",
    "due_by": null,
    "link": "/rates/policy"
   },
@@ -256,8 +256,8 @@
    "area": "Policy rates",
    "name": "Tanzania",
    "status": "ok",
-   "detail": "6.25% read 10 Dec",
-   "latest": "2026-12-10",
+   "detail": "6.25% read 11 Dec",
+   "latest": "2026-12-11",
    "due_by": null,
    "link": "/rates/policy"
   },
@@ -265,8 +265,8 @@
    "area": "Policy rates",
    "name": "Zambia",
    "status": "ok",
-   "detail": "10.75% read 10 Dec",
-   "latest": "2026-12-10",
+   "detail": "10.75% read 11 Dec",
+   "latest": "2026-12-11",
    "due_by": null,
    "link": "/rates/policy"
   },
@@ -373,9 +373,9 @@
    "area": "T-bill auctions",
    "name": "Zambia",
    "status": "ok",
-   "detail": "latest auction 26 Nov (auctions every two weeks)",
-   "latest": "2026-11-26",
-   "due_by": "2026-12-17",
+   "detail": "latest auction 10 Dec (auctions every two weeks)",
+   "latest": "2026-12-10",
+   "due_by": "2026-12-31",
    "link": "/markets/tbills/zambia"
   }
  ],
@@ -383,13 +383,13 @@
   {
    "name": "African auctions",
    "result": "success",
-   "day": "2026-12-09",
+   "day": "2026-12-10",
    "failures_in_row": 0
   },
   {
    "name": "Calls ledger",
    "result": "success",
-   "day": "2026-12-10",
+   "day": "2026-12-11",
    "failures_in_row": 0
   },
   {
@@ -413,37 +413,31 @@
   {
    "name": "IndexNow",
    "result": "success",
-   "day": "2026-12-09",
+   "day": "2026-12-10",
    "failures_in_row": 0
   },
   {
    "name": "Morning note",
    "result": "success",
-   "day": "2026-12-09",
+   "day": "2026-12-10",
    "failures_in_row": 0
   },
   {
    "name": "Probe",
    "result": "success",
-   "day": "2026-12-10",
+   "day": "2026-12-11",
    "failures_in_row": 0
   },
   {
    "name": "Reader tests",
    "result": "success",
-   "day": "2026-12-10",
+   "day": "2026-12-11",
    "failures_in_row": 0
   },
   {
    "name": "Site QA",
    "result": "success",
-   "day": "2026-12-10",
-   "failures_in_row": 0
-  },
-  {
-   "name": "Weekly edition snapshot",
-   "result": "success",
-   "day": "2026-12-07",
+   "day": "2026-12-11",
    "failures_in_row": 0
   }
  ]

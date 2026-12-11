@@ -42,6 +42,26 @@ export function isWebmail(email: string) {
   return webmail.has(emailDomain(email));
 }
 
+/**
+ * The mailbox a personal address delivers to, for the "one pilot key per address, ever" cap of af_trial_key_personal
+ * (0052). Without it, `name+1@gmail.com`, `name+2@…` and `n.ame@gmail.com` each counted as a new address and got a new
+ * 30-day key, all landing in the same inbox (security review, 11 Dec 2026). A `+tag` is dropped for every free-mail
+ * provider; Gmail also ignores dots and treats googlemail.com as gmail.com. The key is still mailed to the address as
+ * typed, which reaches the same mailbox.
+ */
+export function canonicalPersonalEmail(email: string) {
+  const at = email.lastIndexOf("@");
+  if (at < 1) return email.toLowerCase();
+  let local = email.slice(0, at).toLowerCase();
+  let domain = email.slice(at + 1).toLowerCase();
+  local = local.split("+")[0];
+  if (domain === "gmail.com" || domain === "googlemail.com") {
+    domain = "gmail.com";
+    local = local.replace(/\./g, "");
+  }
+  return `${local}@${domain}`;
+}
+
 /** What /api/pilot answers. */
 export type PilotResult =
   /** The key itself is only ever emailed; `emailed: false` when that email failed. */

@@ -82,13 +82,13 @@ followUps:
   - { date: "2027-01-10", what: "Ethiopian Statistics Service CPI for November and December 2026: has food inflation moved?" }
   - { date: "2027-09-15", what: "Any civil-service pay revision for the 2027/28 budget year, and what the top and bottom grades are worth in dollars then" }
 tiles:
-  - label: "Highest civil-service salary, in dollars"
-    value: "US$356.09 → US$242.64"
-    note: "20,468 birr at 57.48 in July 2024; 39,000 birr at 160.73 now"
+  - label: "Ethiopia's highest civil-service salary, in dollars today"
+    value: "US$242.64"
+    note: "Was US$356.09 in July 2024: 20,468 birr at 57.48; now 39,000 birr at 160.73"
     source: "ENA, Ethiopia's Federal Civil Service Commission announces salary increment for civil servants"
-  - label: "Lowest civil-service salary, in dollars"
-    value: "US$19.14 → US$37.33"
-    note: "1,100 birr then; 6,000 birr now"
+  - label: "Lowest civil-service salary, in dollars today"
+    value: "US$37.33"
+    note: "Was US$19.14 in July 2024: 1,100 birr then, 6,000 birr now"
     source: "Addis Fortune, The civil service gets a pay boost, but inflation laughs last"
 charts:
   - type: bar

@@ -23,10 +23,10 @@
   "bonds:zambia": "2026-10-13"
  },
  "overall": {
-  "timed": 44,
-  "results": 107,
+  "timed": 45,
+  "results": 112,
   "p50_h": 6.3,
-  "p90_h": 18.4
+  "p90_h": 18.1
  },
  "summary": [
   {
@@ -55,10 +55,10 @@
    "kind": "bills",
    "market": "ghana",
    "name": "Ghana",
-   "results": 7,
-   "timed": 7,
-   "p50_h": 6.8,
-   "p90_h": 13.1,
+   "results": 8,
+   "timed": 8,
+   "p50_h": 4.9,
+   "p90_h": 12.7,
    "publisher_time": "upload time in the Bank of Ghana's media index",
    "status": "measured"
   },
@@ -132,7 +132,7 @@
    "kind": "bills",
    "market": "mozambique",
    "name": "Mozambique",
-   "results": 7,
+   "results": 11,
    "timed": 4,
    "p50_h": null,
    "p90_h": null,
@@ -219,6 +219,16 @@
  ],
  "results": [
   {
+   "key": "bills:ghana:2026-12-11",
+   "kind": "bills",
+   "market": "ghana",
+   "date": "2026-12-11",
+   "first_seen_at": "2026-12-11T20:48:11+00:00",
+   "published_at": "2026-12-11T20:09:36+00:00",
+   "published_how": "upload time in the Bank of Ghana's media index",
+   "delay_h": 0.64
+  },
+  {
    "key": "bills:zambia:2026-12-10",
    "kind": "bills",
    "market": "zambia",
@@ -234,6 +244,15 @@
    "market": "nigeria",
    "date": "2026-12-09",
    "first_seen_at": "2026-12-09T17:52:57+00:00",
+   "published_at": null,
+   "published_how": null
+  },
+  {
+   "key": "bills:mozambique:2026-12-09",
+   "kind": "bills",
+   "market": "mozambique",
+   "date": "2026-12-09",
+   "first_seen_at": "2026-12-11T20:48:50+00:00",
    "published_at": null,
    "published_how": null
   },
@@ -341,6 +360,15 @@
    "published_how": null
   },
   {
+   "key": "bills:mozambique:2026-12-02",
+   "kind": "bills",
+   "market": "mozambique",
+   "date": "2026-12-02",
+   "first_seen_at": "2026-12-11T20:48:50+00:00",
+   "published_at": null,
+   "published_how": null
+  },
+  {
    "key": "bonds:morocco:2026-12-01",
    "kind": "bonds",
    "market": "morocco",
@@ -397,6 +425,15 @@
    "delay_h": 7.26
   },
   {
+   "key": "bills:mozambique:2026-11-27",
+   "kind": "bills",
+   "market": "mozambique",
+   "date": "2026-11-27",
+   "first_seen_at": "2026-12-11T20:48:50+00:00",
+   "published_at": null,
+   "published_how": null
+  },
+  {
    "key": "bills:ghana:2026-11-27",
    "kind": "bills",
    "market": "ghana",
@@ -432,6 +469,15 @@
    "market": "nigeria",
    "date": "2026-11-25",
    "first_seen_at": "2026-11-25T23:06:06+00:00",
+   "published_at": null,
+   "published_how": null
+  },
+  {
+   "key": "bills:mozambique:2026-11-25",
+   "kind": "bills",
+   "market": "mozambique",
+   "date": "2026-11-25",
+   "first_seen_at": "2026-12-11T20:48:50+00:00",
    "published_at": null,
    "published_how": null
   },
@@ -1258,5 +1304,5 @@
    "published_how": null
   }
  ],
- "updated_at": "2026-12-11T01:43:18+00:00"
+ "updated_at": "2026-12-11T20:59:43+00:00"
 }

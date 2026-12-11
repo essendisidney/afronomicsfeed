@@ -9,7 +9,7 @@
 "currency": "EGP",
 "rate_note": "weighted average yield of accepted bids, percent per annum; amounts in EGP millions; one row per auction (new issue or reopening) of each bond",
 "updated": "2026-12-08",
-"read_at": "2026-12-11T01:37:05+00:00",
+"read_at": "2026-12-11T20:54:51+00:00",
 "compiled_by": "Afronomics (afronomicsfeed.com)",
 "rows": [
 {

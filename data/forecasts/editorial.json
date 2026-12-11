@@ -861,6 +861,30 @@
    "unit": "XOF of interest per XOF 100 of budget revenue",
    "check_source": "Government of Senegal, Projet de loi de finances pour l'année 2028 (finances.gouv.sn or vie-publique.sn)",
    "check_date": "2027-11-30"
+  },
+  {
+   "id": "RC-2026-12-11-ethiopia-top-salary-in-dollars-1",
+   "receipt": "2026-12-11-ethiopia-top-salary-in-dollars",
+   "written_at": "2026-12-11T00:56:35Z",
+   "statement": "The National Bank of Ethiopia's foreign exchange auction clears at a weighted average of 163 birr or more per US dollar at its last auction held on or before 30 June 2027",
+   "measure": "Weighted average rate, birr per US dollar, at the National Bank of Ethiopia's last FX sale auction held on or before 30 June 2027",
+   "comparator": ">=",
+   "threshold": 163,
+   "unit": "birr per US dollar",
+   "check_source": "National Bank of Ethiopia, FX sale auction results (nbe.gov.et), with Capital Ethiopia's auction report as a cross-check",
+   "check_date": "2027-06-30"
+  },
+  {
+   "id": "RC-2026-12-11-ethiopia-top-salary-in-dollars-2",
+   "receipt": "2026-12-11-ethiopia-top-salary-in-dollars",
+   "written_at": "2026-12-11T00:56:35Z",
+   "statement": "Ethiopia's annual headline inflation for June 2027 is 10% or higher",
+   "measure": "Year-on-year change in the national consumer price index for June 2027, as published by the Ethiopian Statistics Service",
+   "comparator": ">=",
+   "threshold": 10,
+   "unit": "% a year",
+   "check_source": "Ethiopian Statistics Service, monthly CPI release for June 2027 (ess.gov.et)",
+   "check_date": "2027-07-31"
   }
  ],
  "outcomes": [],

@@ -43,7 +43,7 @@ function throttled(ip: string) {
 export async function POST(request: Request) {
   const ip = (request.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || "unknown";
   if (throttled(ip)) return Response.json({ ok: false, reason: "Too many requests from here. Please try again in a few minutes." } satisfies PilotResult, { status: 429 });
-  const body =(await request.json().catch(() => null)) as Record<string, unknown> | null;
+  const body = (await request.json().catch(() => null)) as Record<string, unknown> | null;
   if (!body) return Response.json({ ok: false, reason: "Please fill in the form." } satisfies PilotResult, { status: 400 });
   const str = (k: string, max: number) => (typeof body[k] === "string" ? (body[k] as string).trim().slice(0, max) : "");
   if (str("website", 200)) return Response.json({ ok: true, status: "pending", email: "" } satisfies PilotResult); // honeypot

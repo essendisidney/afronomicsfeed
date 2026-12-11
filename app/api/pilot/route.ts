@@ -15,6 +15,20 @@ const nextLabels = new Map<string, string>(pilotNextOptions.map((o) => [o.id, o.
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
+// Best-effort, per-instance limit on requests from one IP (in memory only), as on /api/subscribe. Since personal
+// addresses get keys on the spot (0052), one sender could otherwise use up the 5-a-day personal pool, or the 40-a-day
+// pool for everyone, in a few seconds (security review, 11 Dec 2026). The database caps stay the real limit.
+const WINDOW_MS = 10 * 60 * 1000;
+const recent = new Map<string, number[]>();
+function throttled(ip: string) {
+  const now = Date.now();
+  const hits = (recent.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
+  hits.push(now);
+  recent.set(ip, hits);
+  if (recent.size > 5000) for (const [k, v] of recent) if (now - (v.at(-1) ?? 0) > WINDOW_MS) recent.delete(k);
+  return hits.length > 5;
+}
+
 /**
  * Self-serve 30-day pilot of the frontier local-debt data. Records a lead (af_lead, throttled to 5 a day per address)
  * and a deal at stage 'pilot' (the deals check constraint has no 'pilot_requested'), then issues a trial key at once:
@@ -27,6 +41,8 @@ const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
  * review, 13 Oct 2026). The response carries the key's prefix and end date so the form can say where it went.
  */
 export async function POST(request: Request) {
+  const ip = (request.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || "unknown";
+  if (throttled(ip)) return Response.json({ ok: false, reason: "Too many requests from here. Please try again in a few minutes." } satisfies PilotResult, { status: 429 });
   const body = (await request.json().catch(() => null)) as Record<string, unknown> | null;
   if (!body) return Response.json({ ok: false, reason: "Please fill in the form." } satisfies PilotResult, { status: 400 });
   const str = (k: string, max: number) => (typeof body[k] === "string" ? (body[k] as string).trim().slice(0, max) : "");

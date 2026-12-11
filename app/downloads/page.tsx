@@ -21,6 +21,7 @@ export const metadata: Metadata = {
 const messages: Record<string, { tone: "ok" | "warn"; text: string }> = {
   signed_in: { tone: "ok", text: `Signed in. Full-history CSV links now work in this browser for ${SESSION_HOURS} hours.` },
   signed_out: { tone: "ok", text: "Signed out. CSV links in this browser are back to the free latest 12 months." },
+  developer: { tone: "warn", text: "That is a free developer key: it widens the API's free window, but full-history downloads need a pilot or paid key." },
   invalid: { tone: "warn", text: "That key was not accepted: it is unknown, revoked or expired. Check it and try again, or ask the desk for a new one." },
   limited: { tone: "warn", text: "Too many attempts from here. Wait 15 minutes and try again." },
   unavailable: { tone: "warn", text: "Sign-in is not available right now. Try again shortly; developers can send the key as a header meanwhile." },

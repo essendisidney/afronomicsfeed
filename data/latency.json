@@ -1236,14 +1236,6 @@
    "delay_h": 14.94
   },
   {
-   "key": "bonds:egypt:2026-10-13",
-   "kind": "bonds",
-   "market": "egypt",
-   "date": "2026-10-13",
-   "baseline": true,
-   "first_seen_at": null
-  },
-  {
    "key": "bills:malawi:2026-10-13",
    "kind": "bills",
    "market": "malawi",
@@ -1251,30 +1243,6 @@
    "first_seen_at": "2026-10-19T17:01:58+00:00",
    "published_at": null,
    "published_how": null
-  },
-  {
-   "key": "bills:egypt:2026-10-13",
-   "kind": "bills",
-   "market": "egypt",
-   "date": "2026-10-13",
-   "baseline": true,
-   "first_seen_at": null
-  },
-  {
-   "key": "bills:southafrica:2026-10-12",
-   "kind": "bills",
-   "market": "southafrica",
-   "date": "2026-10-12",
-   "baseline": true,
-   "first_seen_at": null
-  },
-  {
-   "key": "bills:kenya:2026-10-12",
-   "kind": "bills",
-   "market": "kenya",
-   "date": "2026-10-12",
-   "baseline": true,
-   "first_seen_at": null
   },
   {
    "key": "bills:malawi:2026-10-09",
@@ -1304,5 +1272,5 @@
    "published_how": null
   }
  ],
- "updated_at": "2026-12-11T20:59:43+00:00"
+ "updated_at": "2026-12-12T21:01:17+00:00"
 }

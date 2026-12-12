@@ -885,6 +885,30 @@
    "unit": "% a year",
    "check_source": "Ethiopian Statistics Service, monthly CPI release for June 2027 (ess.gov.et)",
    "check_date": "2027-07-31"
+  },
+  {
+   "id": "RC-2026-12-12-your-real-inflation-1",
+   "receipt": "2026-12-12-your-real-inflation",
+   "written_at": "2026-12-12T00:42:44Z",
+   "statement": "In KNBS's CPI report for December 2026, food and non-alcoholic beverages inflation is higher than headline inflation",
+   "measure": "Annual inflation of the Food and Non-Alcoholic Beverages division minus headline annual inflation, December 2026, in percentage points, both as printed in KNBS's Table 1",
+   "comparator": ">",
+   "threshold": 0,
+   "unit": "percentage points",
+   "check_source": "KNBS, The Kenya Consumer Price Index and Inflation Report, December 2026 (knbs.or.ke), Table 1",
+   "check_date": "2027-01-08"
+  },
+  {
+   "id": "RC-2026-12-12-your-real-inflation-2",
+   "receipt": "2026-12-12-your-real-inflation",
+   "written_at": "2026-12-12T00:42:44Z",
+   "statement": "In KNBS's CPI report for March 2027, the Transport division's annual inflation is above 10%",
+   "measure": "Annual (twelve-month) inflation of the Transport division, March 2027, as printed in KNBS's Table 1",
+   "comparator": ">",
+   "threshold": 10,
+   "unit": "% a year",
+   "check_source": "KNBS, The Kenya Consumer Price Index and Inflation Report, March 2027 (knbs.or.ke), Table 1",
+   "check_date": "2027-04-08"
   }
  ],
  "outcomes": [],

@@ -64,7 +64,7 @@ def yoy(index, month):
 
 def test_data_file_has_sources_and_checked_date():
     data = json.loads((ROOT / "data" / "kenya" / "cpi.json").read_text())
-    assert data["checked"] == "2026-10-15"
+    assert data["checked"] == "2026-12-13"
     assert all(s["url"].startswith("https://") for s in data["sources"])
     for series in (data["rebased"], data["previous"]):
         assert all(level["source"] for level in series["levels"])
@@ -74,8 +74,8 @@ def test_index_covers_2010_to_latest_without_gaps():
     index = run()["index"]
     months = sorted(index)
     assert months[0] == "2010-01"
-    assert months[-1] == "2026-09"
-    assert len(months) == (2026 - 2010) * 12 + 9
+    assert months[-1] == "2026-11"
+    assert len(months) == (2026 - 2010) * 12 + 11
     assert index["2019-02"] == 100  # the rebased CPI's base month
     assert index["2026-09"] == 156.47  # KNBS, September 2026 release
 

@@ -1,6 +1,6 @@
 {
  "dataset": "Kenya consumer price index (CPI), monthly, KNBS",
- "checked": "2026-10-15",
+ "checked": "2026-12-13",
  "note": "Copied by hand from KNBS's monthly CPI releases and the CBK's inflation table on the checked date. KNBS rebased the CPI in March 2020 (new basket, February 2019 = 100); the CBK press release of 30 March 2020 announced it. 'rebased' holds the new index as KNBS prints it (later releases revised the first rebased figures: the March 2020 release said 106.53 for March 2020, the September 2020 release 107.475; we use the revised table). February 2019 is 100 by definition; March 2019 to January 2020 are filled from the 12-month rates KNBS printed for March 2020 to January 2021. 'previous' holds the old index (February 2009 = 100) for February 2018 to February 2019 from KNBS's February 2019 release; earlier months are filled from the CBK's table of KNBS's official 12-month inflation (January 2011 to January 2019). The two are spliced at February 2019 (link_month). Note: the CBK table prints June 2024's two columns the wrong way round (12-month 6.22, annual average 4.64); KNBS's release says 4.6 per cent. That month is not used here.",
  "sources": [
   {
@@ -432,6 +432,16 @@
     "month": "2026-09",
     "index": 156.47,
     "source": "https://www.knbs.or.ke/wp-content/uploads/2026/09/Kenya-Consumer-Price-Indices-and-Inflation-Rates-September-2026.pdf"
+   },
+   {
+    "month": "2026-10",
+    "index": 157.6,
+    "source": "https://www.knbs.or.ke/wp-content/uploads/2026/11/Kenya-Consumer-Price-Indices-and-Inflation-Rates-November-2026.pdf"
+   },
+   {
+    "month": "2026-11",
+    "index": 158.3,
+    "source": "https://www.knbs.or.ke/wp-content/uploads/2026/11/Kenya-Consumer-Price-Indices-and-Inflation-Rates-November-2026.pdf"
    }
   ],
   "twelve_month_rates": [

@@ -909,6 +909,30 @@
    "unit": "% a year",
    "check_source": "KNBS, The Kenya Consumer Price Index and Inflation Report, March 2027 (knbs.or.ke), Table 1",
    "check_date": "2027-04-08"
+  },
+  {
+   "id": "RC-2026-12-13-rate-cap-ten-years-on-1",
+   "receipt": "2026-12-13-rate-cap-ten-years-on",
+   "written_at": "2026-12-13T00:58:08Z",
+   "statement": "In CBK's weighted average rates for June 2027, banks' average lending rate is still more than 4.00 points above the Central Bank Rate in force at the end of June 2027: the old cap would still bind",
+   "measure": "Commercial banks' weighted average lending rate for June 2027 minus the Central Bank Rate in force on 30 June 2027, in percentage points",
+   "comparator": ">",
+   "threshold": 4,
+   "unit": "percentage points",
+   "check_source": "CBK, Commercial banks' weighted average rates (centralbank.go.ke), June 2027 row; CBR from the latest MPC press release on or before 30 June 2027",
+   "check_date": "2027-07-31"
+  },
+  {
+   "id": "RC-2026-12-13-rate-cap-ten-years-on-2",
+   "receipt": "2026-12-13-rate-cap-ten-years-on",
+   "written_at": "2026-12-13T00:58:08Z",
+   "statement": "In CBK's weighted average rates for June 2027, banks' average savings rate is below 4.00%",
+   "measure": "Commercial banks' weighted average savings deposit rate for June 2027",
+   "comparator": "<",
+   "threshold": 4,
+   "unit": "% a year",
+   "check_source": "CBK, Commercial banks' weighted average rates (centralbank.go.ke), June 2027 row",
+   "check_date": "2027-07-31"
   }
  ],
  "outcomes": [],

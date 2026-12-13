@@ -1,5 +1,5 @@
 ---
-title: "Kenya's rate cap, ten years on: today's average loan is 1.62 points over the old ceiling"
+title: "Kenya's rate cap, ten years on: the average loan is 1.62 points over the old ceiling"
 date: "2026-12-13"
 type: verdict
 status: published
@@ -14,7 +14,7 @@ labels:
   - Analysis
   - Opinion
 asOf: "2026-12-13"
-summary: "In September 2016 Kenya capped bank loans at four points over the Central Bank Rate and set savings at no less than 70% of it. At today's 8.75% that would be a 12.75% ceiling and a 6.125% floor. Banks' average loan was 14.37% in October and their average savings rate 3.25%. The casebook says what happened last time: the average loan fell 3.93 points in two months, loan accounts fell 26.1%, and the savings rate more than tripled, until the floor went in October 2018."
+summary: "In September 2016 Kenya capped bank loans at four points over the Central Bank Rate and set savings at no less than 70% of it. At the 8.75% set on 9 December 2026 that would be a 12.75% ceiling and a 6.125% floor. Banks' average loan was 14.37% in October and their average savings rate 3.25%. The casebook says what happened last time: the average loan fell 3.93 points in two months, loan accounts fell 26.1%, and the savings rate more than tripled, until the floor went in October 2018."
 desk: "Afronomics Banking Desk"
 disclosure: "Afronomics and its founder have no financial interest in this matter."
 sources:
@@ -67,11 +67,11 @@ followUps:
   - { date: "2026-12-16", what: "The Hidden Bill: Ghana cut, Kenya held. Did lending and deposit rates follow in each country?" }
   - { date: "2027-01-15", what: "CBK weighted average rates for November and December 2026: the gap over the old ceiling, re-run" }
 tiles:
-  - label: "The old cap at today's 8.75% Central Bank Rate"
+  - label: "The old cap at the 8.75% Central Bank Rate of December 2026"
     value: "12.75%"
     note: "Banks' average loan in October 2026: 14.37%, 1.62 points over"
     source: "Afronomics Kenya savings and lending rates file (CBK commercial banks' weighted average rates)"
-  - label: "The old savings floor at today's rate"
+  - label: "The old savings floor at the same rate"
     value: "6.125%"
     note: "Banks' average savings rate in October 2026: 3.25%"
     source: "Afronomics Kenya savings and lending rates file (CBK commercial banks' weighted average rates)"
@@ -100,7 +100,7 @@ charts:
     highlight: ["Oct 2026"]
 keyNumbers:
   - value: "1.62 points"
-    label: "How far banks' average loan in October 2026 sat above the 12.75% the old cap would allow at today's 8.75% rate"
+    label: "How far banks' average loan in October 2026 sat above the 12.75% the old cap would allow at an 8.75% rate"
     source: "Afronomics Kenya savings and lending rates file (CBK commercial banks' weighted average rates)"
   - value: "26.1%"
     label: "The fall in bank loan accounts between October 2016 and June 2017, in CBK's own study of the cap"

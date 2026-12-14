@@ -1,7 +1,7 @@
 {
  "dataset": "Kenya savings and lending rates",
  "compiled_by": "Afronomics (afronomicsfeed.com)",
- "updated_at": "2026-12-13T20:08:06+00:00",
+ "updated_at": "2026-12-14T20:53:11+00:00",
  "bank_rates": {
   "publisher": "Central Bank of Kenya",
   "source": "https://www.centralbank.go.ke/commercial-banks-weighted-average-rates/",
@@ -2258,7 +2258,7 @@
  },
  "money_market_funds": {
   "note": "Each yield is read from the fund manager's own website at the time shown; funds publishing yields only as images or PDFs are not yet included.",
-  "as_of": "2026-12-13T20:08:06+00:00",
+  "as_of": "2026-12-14T20:53:11+00:00",
   "rows": [
    {
     "name": "Zimele Fixed Income Fund (Savings Plan)",
@@ -2267,14 +2267,6 @@
     "status": "ok",
     "daily_yield": 12.65,
     "effective_annual_yield": 13.41
-   },
-   {
-    "name": "Madison Money Market Fund",
-    "manager": "Madison Investment Managers",
-    "source": "https://www.madison.co.ke/investmentmanagers/madison-money-market-fund/",
-    "status": "ok",
-    "daily_yield": 9.89,
-    "effective_annual_yield": 10.39
    },
    {
     "name": "Etica Money Market Fund (KES)",
@@ -2304,6 +2296,10 @@
    }
   ],
   "unread": [
+   {
+    "name": "Madison Money Market Fund",
+    "status": "error: ConnectTimeout: ConnectTimeoutError(<HTTPSConnection(host='www.madison.co.ke', port=443) at 0x7f38309ff890>, 'Connection to www.madison.co.ke timed out. (connect timeout=20)'))"
+   },
    {
     "name": "NCBA Money Market Fund (KES)",
     "status": "stale: the manager's page was last updated 18 Aug 2026"

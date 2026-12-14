@@ -1,14 +1,23 @@
 {
  "dataset": "Afronomics data health",
  "note": "Whether each figure on the site is as fresh as its publisher's own release rhythm says it should be. Written by scripts/data_health.py at the end of each data run.",
- "checked_on": "2026-12-13",
+ "checked_on": "2026-12-14",
  "summary": {
-  "failed": 0,
-  "late": 8,
+  "failed": 1,
+  "late": 9,
   "gap": 1,
-  "ok": 32
+  "ok": 30
  },
  "items": [
+  {
+   "area": "Money market funds",
+   "name": "Madison Money Market Fund",
+   "status": "failed",
+   "detail": "not read on the last run: error: ConnectTimeout: ConnectTimeoutError(<HTTPSConnection(host='www.madison.co.ke', port=443) at 0x7f38309ff890>, 'Connection to www.madison.co.ke timed out. (connect timeout=20)'))",
+   "latest": null,
+   "due_by": null,
+   "link": "/rates/kenya/money-market-funds"
+  },
   {
    "area": "Bond auctions",
    "name": "Kenya",
@@ -83,6 +92,15 @@
   },
   {
    "area": "Policy rates",
+   "name": "Mozambique",
+   "status": "late",
+   "detail": "9.25% read 09 Dec",
+   "latest": "2026-12-09",
+   "due_by": null,
+   "link": "/rates/policy"
+  },
+  {
+   "area": "Policy rates",
    "name": "Uganda",
    "status": "gap",
    "detail": "the central bank does not publish the rate anywhere it can be read automatically",
@@ -121,9 +139,9 @@
    "area": "Bond auctions",
    "name": "Egypt",
    "status": "ok",
-   "detail": "latest result 08 Dec (auctions weekly)",
-   "latest": "2026-12-08",
-   "due_by": "2026-12-20",
+   "detail": "latest result 15 Dec (auctions weekly)",
+   "latest": "2026-12-15",
+   "due_by": "2026-12-27",
    "link": "/markets/bonds/egypt"
   },
   {
@@ -139,9 +157,9 @@
    "area": "Bond auctions",
    "name": "Nigeria",
    "status": "ok",
-   "detail": "latest result 16 Nov (auctions monthly)",
-   "latest": "2026-11-16",
-   "due_by": "2026-12-28",
+   "detail": "latest result 14 Dec (auctions monthly)",
+   "latest": "2026-12-14",
+   "due_by": "2027-01-25",
    "link": "/markets/bonds/nigeria"
   },
   {
@@ -166,9 +184,9 @@
    "area": "Eurobond yields",
    "name": "Nigeria",
    "status": "ok",
-   "detail": "latest prices 10 Dec",
-   "latest": "2026-12-10",
-   "due_by": "2026-12-14",
+   "detail": "latest prices 11 Dec",
+   "latest": "2026-12-11",
+   "due_by": "2026-12-15",
    "link": "/markets/eurobonds"
   },
   {
@@ -181,20 +199,11 @@
    "link": "/rates/kenya/money-market-funds"
   },
   {
-   "area": "Money market funds",
-   "name": "Madison Money Market Fund",
-   "status": "ok",
-   "detail": "10.39% read 13 Dec",
-   "latest": "2026-12-13",
-   "due_by": null,
-   "link": "/rates/kenya/money-market-funds"
-  },
-  {
    "area": "Policy rates",
    "name": "Egypt",
    "status": "ok",
-   "detail": "20.0% read 13 Dec",
-   "latest": "2026-12-13",
+   "detail": "20.0% read 14 Dec",
+   "latest": "2026-12-14",
    "due_by": null,
    "link": "/rates/policy"
   },
@@ -202,8 +211,8 @@
    "area": "Policy rates",
    "name": "Ghana",
    "status": "ok",
-   "detail": "11.0% read 13 Dec",
-   "latest": "2026-12-13",
+   "detail": "11.0% read 14 Dec",
+   "latest": "2026-12-14",
    "due_by": null,
    "link": "/rates/policy"
   },
@@ -211,17 +220,8 @@
    "area": "Policy rates",
    "name": "Malawi",
    "status": "ok",
-   "detail": "24.0% read 13 Dec",
-   "latest": "2026-12-13",
-   "due_by": null,
-   "link": "/rates/policy"
-  },
-  {
-   "area": "Policy rates",
-   "name": "Mozambique",
-   "status": "ok",
-   "detail": "9.25% read 09 Dec",
-   "latest": "2026-12-09",
+   "detail": "24.0% read 14 Dec",
+   "latest": "2026-12-14",
    "due_by": null,
    "link": "/rates/policy"
   },
@@ -229,8 +229,8 @@
    "area": "Policy rates",
    "name": "Nigeria",
    "status": "ok",
-   "detail": "23.0% read 13 Dec",
-   "latest": "2026-12-13",
+   "detail": "23.0% read 14 Dec",
+   "latest": "2026-12-14",
    "due_by": null,
    "link": "/rates/policy"
   },
@@ -238,8 +238,8 @@
    "area": "Policy rates",
    "name": "South Africa",
    "status": "ok",
-   "detail": "7.25% read 13 Dec",
-   "latest": "2026-12-13",
+   "detail": "7.25% read 14 Dec",
+   "latest": "2026-12-14",
    "due_by": null,
    "link": "/rates/policy"
   },
@@ -247,8 +247,8 @@
    "area": "Policy rates",
    "name": "Tanzania",
    "status": "ok",
-   "detail": "6.25% read 13 Dec",
-   "latest": "2026-12-13",
+   "detail": "6.25% read 14 Dec",
+   "latest": "2026-12-14",
    "due_by": null,
    "link": "/rates/policy"
   },
@@ -256,8 +256,8 @@
    "area": "Policy rates",
    "name": "Zambia",
    "status": "ok",
-   "detail": "10.75% read 13 Dec",
-   "latest": "2026-12-13",
+   "detail": "10.75% read 14 Dec",
+   "latest": "2026-12-14",
    "due_by": null,
    "link": "/rates/policy"
   },
@@ -383,25 +383,25 @@
   {
    "name": "African auctions",
    "result": "success",
-   "day": "2026-12-12",
+   "day": "2026-12-13",
    "failures_in_row": 0
   },
   {
    "name": "Calls ledger",
    "result": "success",
-   "day": "2026-12-13",
+   "day": "2026-12-14",
    "failures_in_row": 0
   },
   {
    "name": "Forecast ledger",
    "result": "success",
-   "day": "2026-12-13",
+   "day": "2026-12-14",
    "failures_in_row": 0
   },
   {
    "name": "IndexNow",
    "result": "success",
-   "day": "2026-12-12",
+   "day": "2026-12-13",
    "failures_in_row": 0
   },
   {
@@ -413,25 +413,31 @@
   {
    "name": "Morning note",
    "result": "success",
-   "day": "2026-12-11",
+   "day": "2026-12-14",
    "failures_in_row": 0
   },
   {
    "name": "Probe",
    "result": "success",
-   "day": "2026-12-13",
+   "day": "2026-12-14",
    "failures_in_row": 0
   },
   {
    "name": "Reader tests",
    "result": "success",
-   "day": "2026-12-13",
+   "day": "2026-12-14",
    "failures_in_row": 0
   },
   {
    "name": "Site QA",
    "result": "success",
-   "day": "2026-12-13",
+   "day": "2026-12-14",
+   "failures_in_row": 0
+  },
+  {
+   "name": "Weekly edition snapshot",
+   "result": "success",
+   "day": "2026-12-14",
    "failures_in_row": 0
   }
  ]

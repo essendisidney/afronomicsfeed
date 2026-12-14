@@ -24,7 +24,7 @@
  },
  "overall": {
   "timed": 45,
-  "results": 112,
+  "results": 114,
   "p50_h": 6.3,
   "p90_h": 18.1
  },
@@ -154,7 +154,7 @@
    "kind": "bonds",
    "market": "nigeria",
    "name": "Nigeria",
-   "results": 2,
+   "results": 3,
    "timed": 0,
    "p50_h": null,
    "p90_h": null,
@@ -165,7 +165,7 @@
    "kind": "bonds",
    "market": "egypt",
    "name": "Egypt",
-   "results": 8,
+   "results": 9,
    "timed": 0,
    "p50_h": null,
    "p90_h": null,
@@ -218,6 +218,24 @@
   }
  ],
  "results": [
+  {
+   "key": "bonds:egypt:2026-12-15",
+   "kind": "bonds",
+   "market": "egypt",
+   "date": "2026-12-15",
+   "first_seen_at": "2026-12-14T20:50:38+00:00",
+   "published_at": null,
+   "published_how": null
+  },
+  {
+   "key": "bonds:nigeria:2026-12-14",
+   "kind": "bonds",
+   "market": "nigeria",
+   "date": "2026-12-14",
+   "first_seen_at": "2026-12-14T20:52:18+00:00",
+   "published_at": null,
+   "published_how": null
+  },
   {
    "key": "bills:ghana:2026-12-11",
    "kind": "bills",
@@ -1272,5 +1290,5 @@
    "published_how": null
   }
  ],
- "updated_at": "2026-12-12T21:01:17+00:00"
+ "updated_at": "2026-12-14T20:56:06+00:00"
 }

@@ -933,6 +933,30 @@
    "unit": "% a year",
    "check_source": "CBK, Commercial banks' weighted average rates (centralbank.go.ke), June 2027 row",
    "check_date": "2027-07-31"
+  },
+  {
+   "id": "RC-2026-12-14-spend-now-vote-later-1",
+   "receipt": "2026-12-14-spend-now-vote-later",
+   "written_at": "2026-12-14T00:39:39Z",
+   "statement": "Article 223 approvals for July to December 2026 are more than KES 77.8bn, twice the first quarter's KES 38.90bn",
+   "measure": "Spending approved under Article 223 by the national government, July to December 2026, in the Controller of Budget's National Government Budget Implementation Review Report for the first half of 2026/27",
+   "comparator": ">",
+   "threshold": 77.8,
+   "unit": "KES bn",
+   "check_source": "Controller of Budget, National Government Budget Implementation Review Report, first six months of FY 2026/27 (cob.go.ke)",
+   "check_date": "2027-04-30"
+  },
+  {
+   "id": "RC-2026-12-14-spend-now-vote-later-2",
+   "receipt": "2026-12-14-spend-now-vote-later",
+   "written_at": "2026-12-14T00:39:39Z",
+   "statement": "Article 223 approvals for the full year 2026/27 are more than KES 100bn",
+   "measure": "Spending approved under Article 223 by the national government, July 2026 to June 2027, in the Controller of Budget's annual National Government Budget Implementation Review Report for 2026/27",
+   "comparator": ">",
+   "threshold": 100,
+   "unit": "KES bn",
+   "check_source": "Controller of Budget, annual National Government Budget Implementation Review Report, FY 2026/27 (cob.go.ke)",
+   "check_date": "2027-10-31"
   }
  ],
  "outcomes": [],

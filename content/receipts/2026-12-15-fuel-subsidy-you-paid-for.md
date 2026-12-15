@@ -14,7 +14,7 @@ labels:
   - Analysis
   - Opinion
 asOf: "2026-12-15"
-summary: "Every litre of petrol and diesel pays KES 5.40 into the Petroleum Development Levy: KES 24.11 of every KES 1,000 spent on petrol in Nairobi. Last month KES 4.6bn of that fund held petrol KES 8.58 a litre below the price formula. From today, petrol's import cost is down KES 8.38 a litre with VAT, but the pump price is down KES 3. Kerosene got its whole fall. The price statement, as reported, does not say what happened to the rest, or whether levy money is still being used."
+summary: "Every litre of petrol and diesel pays KES 5.40 into the Petroleum Development Levy: KES 24.11 of every KES 1,000 spent on petrol in Nairobi. From 15 November to 14 December, KES 4.6bn of that fund held petrol KES 8.58 a litre below the price formula. In the prices from 15 December, petrol's import cost is down KES 8.38 a litre with VAT, but the pump price is down KES 3. Kerosene got its whole fall. The price statement, as reported, does not say what happened to the rest, or whether levy money is still being used."
 desk: "Afronomics Cost of Living Desk"
 disclosure: "Afronomics and its founder have no financial interest in this matter."
 sources:
@@ -91,7 +91,7 @@ charts:
       - { label: "Petrol", value: 35.81 }
     highlight: ["Petrol", "Diesel"]
   - type: bar
-    title: "Last month the levy fund held diesel KES 10.54 a litre below the formula"
+    title: "In November the levy fund held diesel KES 10.54 a litre below the formula"
     unit: "Price rise avoided by KES 4.6bn from the Petroleum Development Levy Fund, 15 November to 14 December 2026, KES per litre"
     source: "Citizen Digital, Fuel prices remain unchanged in latest EPRA review"
     data:
@@ -118,7 +118,7 @@ verify: []
 
 Every litre of petrol or diesel you buy pays **KES 5.40** into the Petroleum Development Levy. At Nairobi's new price, that is **KES 24.11** in every KES 1,000 of petrol.
 
-That levy is the money used to hold pump prices down. Last month **KES 4.6bn** of it kept petrol KES 8.58 a litre below the price formula. This month the cost of importing petrol fell **KES 8.38** a litre, VAT included. The pump price fell **KES 3**.
+That levy is the money used to hold pump prices down. From 15 November to 14 December, **KES 4.6bn** of it kept petrol KES 8.58 a litre below the price formula. In the prices set for 15 December, the cost of importing petrol is down **KES 8.38** a litre, VAT included. The pump price fell **KES 3**.
 
 **The Afronomics verdict: in our view, a fuel subsidy paid from a levy on fuel is fuel buyers lending to themselves, and the loan has no statement: the levy money spent is announced in a rising month, but in a falling month like this one the price notice does not say whether the fund is still paying, and the gap between the fall in import costs and the fall at the pump goes unexplained.**
 
@@ -148,14 +148,14 @@ That levy is the money used to hold pump prices down. Last month **KES 4.6bn** o
 
 (Analysis) Kerosene's pump price fell almost exactly as far as its import cost: KES 24.63 against KES 24.69. Petrol and diesel got just over a third of theirs. Same formula, same month, same statement. The statement explains one and not the other.
 
-(Analysis) Here is one way to read it. Take last month's price before the subsidy (the held price plus the rise avoided), and take off this month's fall in import cost. If nothing else in the formula moved, that is where this month's price would land without help:
+(Analysis) Here is one way to read it. Take the November price before the subsidy (the held price plus the rise avoided), and take off the December fall in import cost. If nothing else in the formula moved, that is where the December price would land without help:
 
 | Per litre, Nairobi | Petrol | Diesel | Kerosene |
 | --- | --- | --- | --- |
 | Held price, 15 November | KES 226.96 | KES 227.76 | KES 219.87 |
 | Plus the rise avoided with levy money | KES 8.58 | KES 10.54 | KES 1.16 |
 | Price before the subsidy, 15 November | KES 235.54 | KES 238.30 | KES 221.03 |
-| Less this month's fall in landed cost, with VAT | KES 8.38 | KES 8.14 | KES 24.69 |
+| Less the December fall in landed cost, with VAT | KES 8.38 | KES 8.14 | KES 24.69 |
 | **Formula level, if nothing else moved** | **KES 227.16** | **KES 230.16** | **KES 196.34** |
 | Price set for 15 December | KES 223.96 | KES 224.76 | KES 195.24 |
 | Below that level by | KES 3.20 | KES 5.40 | KES 1.10 |
@@ -164,7 +164,7 @@ That levy is the money used to hold pump prices down. Last month **KES 4.6bn** o
 
 (Analysis) On that reading, the new prices still sit below the formula: KES 3.20 a litre for petrol, KES 5.40 for diesel. That would mean levy money is still holding prices, at a smaller rate, and the subsidy is being wound down a step at a time rather than in one go. The other reading is that something else in the formula rose: margins, freight inside Kenya, or the exchange rate on costs other than the cargo. The statement, as reported, gives neither the subsidy figure nor the other costs, so we cannot tell which. We have flagged both.
 
-(Analysis) The KES 4.6bn spent last month is the levy on about 852 million litres of petrol or diesel (4.6bn ÷ KES 5.40). Fuel buyers paid it in before they got it back.
+(Analysis) The KES 4.6bn spent from 15 November to 14 December is the levy on about 852 million litres of petrol or diesel (4.6bn ÷ KES 5.40). Fuel buyers paid it in before they got it back.
 
 ## History
 
@@ -180,9 +180,9 @@ That levy is the money used to hold pump prices down. Last month **KES 4.6bn** o
 
 (Opinion) Holding prices in a bad month is a policy choice, and a defensible one. Diesel moves food and matatus; KES 10.54 a litre is not small. But the money is not the Treasury's gift. It is KES 5.40 a litre, collected from the same tanks it is later used to cushion.
 
-(Opinion) So the bookkeeping should run both ways. When the fund pays, the notice says how much. When import costs fall and only a third of the fall reaches the pump, the notice should say where the rest went: still paying, refilling the fund, or other costs. Kerosene buyers got a clean answer this month. Petrol and diesel buyers got KES 3 and a formula.
+(Opinion) So the bookkeeping should run both ways. When the fund pays, the notice says how much. When import costs fall and only a third of the fall reaches the pump, the notice should say where the rest went: still paying, refilling the fund, or other costs. Kerosene buyers got a clean answer on 14 December. Petrol and diesel buyers got KES 3 and a formula.
 
-(Opinion) And 14 January is a double date: the next review and, unless extended, the end of the 8% VAT. Whatever the fund is doing now, it is the cheaper of the two cushions to explain.
+(Opinion) And 14 January is a double date: the next review and, unless extended, the end of the 8% VAT. Whatever the fund is doing in the December prices, it is the cheaper of the two cushions to explain.
 
 ### What would change our mind
 

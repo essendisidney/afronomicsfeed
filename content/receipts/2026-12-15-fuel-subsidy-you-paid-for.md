@@ -225,12 +225,10 @@ A published price build-up for this cycle showing that the KES 5.38 a litre on p
 
 ### Pump prices, Nairobi, KES a litre
 
-| Period | Petrol | Diesel | Kerosene | Levy money used |
-| --- | --- | --- | --- | --- |
-| 15 Sep – 14 Oct 2026 | 214.03 | 217.86 | 191.38 | Not reported here |
-| 15 Oct – 14 Nov 2026 | 226.96 | 227.76 | 219.87 | None ("We will not introduce the stabilisation for this pricing cycle") |
-| 15 Nov – 14 Dec 2026 | 226.96 | 227.76 | 219.87 | KES 4.6bn |
-| 15 Dec 2026 – 14 Jan 2027 | 223.96 | 224.76 | 195.24 | Not stated in the statement as reported |
+- **15 September – 14 October 2026:** petrol 214.03, diesel 217.86, kerosene 191.38. Levy money: not reported in our sources.
+- **15 October – 14 November 2026:** petrol 226.96, diesel 227.76, kerosene 219.87. Levy money: none ("We will not introduce the stabilisation for this pricing cycle").
+- **15 November – 14 December 2026:** petrol 226.96, diesel 227.76, kerosene 219.87. Levy money: KES 4.6bn.
+- **15 December 2026 – 14 January 2027:** petrol 223.96, diesel 224.76, kerosene 195.24. Levy money: not stated in the statement as reported.
 
 *Sources: Citizen Digital (14 October, 14 November), Kenyans.co.ke (14 October, 14 December), Capital FM (14 November, 14 December).*
 

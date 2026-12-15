@@ -16,7 +16,7 @@ const moves = [-30, -20, -10, 0, 10, 20, 30];
  * An open offer and an amount in: how many shares that buys, what comes back if the offer is scaled back, and what
  * the holding is worth if the price opens higher or lower, next to a one-year Treasury bill.
  */
-export function IpoCalculator({ offers, bill }: { offers: Offer[]; bill: { rate: number; date: string } | null }) {
+export function IpoCalculator({ offers, bill, today }: { offers: Offer[]; bill: { rate: number; date: string } | null; today: string }) {
   const [id, setId] = useState(offers[0]?.id ?? "");
   const [amount, setAmount] = useState(String(toolDefaults.ipo.amount));
   const [pct, setPct] = useState(100);
@@ -50,7 +50,7 @@ export function IpoCalculator({ offers, bill }: { offers: Offer[]; bill: { rate:
           </select>
         </label>
         <p className="mt-1 text-[12px] text-muted">
-          {kes2(offer.price)} a {offer.unit}, minimum {offer.min_units.toLocaleString("en-US")} {offer.units} ({kes(a.minimumCost)}). Closes {day(offer.closes)}.
+          {kes2(offer.price)} a {offer.unit}, minimum {offer.min_units.toLocaleString("en-US")} {offer.units} ({kes(a.minimumCost)}). {offer.closes < today ? `Closed ${day(offer.closes)}: shown so you can see how it worked.` : `Closes ${day(offer.closes)}.`}
         </p>
         <label className="mt-3 block text-[13px] text-ink-soft">
           Money you want to put in (KES)
@@ -61,8 +61,8 @@ export function IpoCalculator({ offers, bill }: { offers: Offer[]; bill: { rate:
           <input className="mt-2 w-full accent-[var(--accent)]" type="range" min={10} max={100} step={5} value={pct} onChange={(e) => setPct(Number(e.target.value))} />
         </label>
         <p className="mt-1 text-[12px] text-muted">
-          When more money is offered than there are {offer.units}, applications can be scaled back and the rest refunded. The results on {day(offer.results)} say
-          what you got.
+          When more money is offered than there are {offer.units}, applications can be scaled back and the rest refunded. {offer.results < today ? "The results announcement says" : `The results on ${day(offer.results)} say`} what
+          you got.
         </p>
       </section>
 

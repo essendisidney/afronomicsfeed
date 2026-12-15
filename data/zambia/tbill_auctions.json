@@ -3,7 +3,7 @@
  "publisher": "Bank of Zambia",
  "source_page": "https://www.boz.zm/markets-securities/treasury-bills",
  "compiled_by": "Afronomics (afronomicsfeed.com)",
- "updated_at": "2026-12-11T01:33:28+00:00",
+ "updated_at": "2026-12-11T20:50:58+00:00",
  "units": {
   "amounts": "ZMW millions",
   "rates": "cut-off yield rate at the auction, percent per annum"
@@ -20,8 +20,8 @@
    "weighted_avg_rate": 10.0,
    "offered_zmw_m": 730.0,
    "received_zmw_m": 2719.05,
-   "accepted_zmw_m": 2568.34,
-   "source": "https://www.boz.zm/sites/default/files/2026-12/Treasury-Bills-Results-Tender-No-25-2026-10-12-2026%20.pdf"
+   "accepted_zmw_m": 2568.35,
+   "source": "https://www.boz.zm/sites/default/files/2026-12/Treasury-Bills-Results-Tender-No-25-2026-10-12-2026%20_0.pdf"
   },
   {
    "tenor": 273,
@@ -34,8 +34,8 @@
    "weighted_avg_rate": 9.5,
    "offered_zmw_m": 530.0,
    "received_zmw_m": 1699.2,
-   "accepted_zmw_m": 1699.21,
-   "source": "https://www.boz.zm/sites/default/files/2026-12/Treasury-Bills-Results-Tender-No-25-2026-10-12-2026%20.pdf"
+   "accepted_zmw_m": 1699.2,
+   "source": "https://www.boz.zm/sites/default/files/2026-12/Treasury-Bills-Results-Tender-No-25-2026-10-12-2026%20_0.pdf"
   },
   {
    "tenor": 182,
@@ -49,7 +49,7 @@
    "offered_zmw_m": 500.0,
    "received_zmw_m": 845.32,
    "accepted_zmw_m": 844.67,
-   "source": "https://www.boz.zm/sites/default/files/2026-12/Treasury-Bills-Results-Tender-No-25-2026-10-12-2026%20.pdf"
+   "source": "https://www.boz.zm/sites/default/files/2026-12/Treasury-Bills-Results-Tender-No-25-2026-10-12-2026%20_0.pdf"
   },
   {
    "tenor": 91,
@@ -63,7 +63,7 @@
    "offered_zmw_m": 440.0,
    "received_zmw_m": 672.95,
    "accepted_zmw_m": 671.4,
-   "source": "https://www.boz.zm/sites/default/files/2026-12/Treasury-Bills-Results-Tender-No-25-2026-10-12-2026%20.pdf"
+   "source": "https://www.boz.zm/sites/default/files/2026-12/Treasury-Bills-Results-Tender-No-25-2026-10-12-2026%20_0.pdf"
   },
   {
    "tenor": 364,
@@ -16736,6 +16736,39 @@
      "offered": 730.0,
      "received": 2719.05,
      "accepted": 2568.34,
+     "price": 90.9317,
+     "rate": 10.0
+    }
+   }
+  },
+  "https://www.boz.zm/sites/default/files/2026-12/Treasury-Bills-Results-Tender-No-25-2026-10-12-2026%20_0.pdf": {
+   "status": "parsed",
+   "tenors": {
+    "91": {
+     "offered": 440.0,
+     "received": 672.95,
+     "accepted": 671.4,
+     "price": 97.9248,
+     "rate": 8.5
+    },
+    "182": {
+     "offered": 500.0,
+     "received": 845.32,
+     "accepted": 844.67,
+     "price": 95.6594,
+     "rate": 9.1
+    },
+    "273": {
+     "offered": 530.0,
+     "received": 1699.2,
+     "accepted": 1699.2,
+     "price": 93.3659,
+     "rate": 9.5
+    },
+    "364": {
+     "offered": 730.0,
+     "received": 2719.05,
+     "accepted": 2568.35,
      "price": 90.9317,
      "rate": 10.0
     }

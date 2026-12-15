@@ -56,7 +56,7 @@ function bills(slug: "nigeria" | "ghana", what: string): Bench[] {
   const latest = latestBills(loadBillMarket(slug).rows);
   return ([364, 182, 91] as const).flatMap((t) => {
     const b = latest.get(t)?.latest;
-    return b ? [{ label: `${t}-day Treasury bill`, rate: b.rate, note: `${what}, auction of ${dayName(b.date)}` }] : [];
+    return b ? [{ label: `${t}-day Treasury bill`, rate: b.rate, note: `${what}, bills issued ${dayName(b.date)}` }] : [];
   });
 }
 

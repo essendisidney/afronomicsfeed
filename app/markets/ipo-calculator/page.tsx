@@ -27,8 +27,14 @@ export const metadata: Metadata = withSocial(
   "/markets/ipo-calculator",
 );
 
+// Nairobi date, so an offer reads as closed from the day after it closes.
+const nairobiToday = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Nairobi" }).format(new Date());
+
 export default function IpoCalculatorPage() {
   const offers = loadIpoOffers();
+  const today = nairobiToday();
+  const anyOpen = offers.some((o) => o.closes >= today);
+  const closesWord = (iso: string) => (iso < today ? `closed on ${longDate(iso)}` : `closes on ${longDate(iso)}`);
   const latest = latestByTenor(loadTbills().rows).get(364)?.latest;
   const bill = latest ? { rate: latest.weighted_avg_rate, date: latest.value_date } : null;
   const q = offers.find((o) => o.id === "quickmart");
@@ -40,7 +46,7 @@ export default function IpoCalculatorPage() {
       ? [
           {
             q: "How many Quickmart shares does KES 20,000 buy?",
-            a: `${q20.units.toLocaleString("en-US")} shares at KES ${q.price.toFixed(2)}, for ${kes(q20.cost)}. The minimum is ${q.min_units} shares, ${kes(q.min_units * q.price)}. If the price opens 10% lower they are worth ${kes(scenario(q, q20.units, -10).value)}; 10% higher, ${kes(scenario(q, q20.units, 10).value)}. The offer closes on ${longDate(q.closes)}.`,
+            a: `${q20.units.toLocaleString("en-US")} shares at KES ${q.price.toFixed(2)}, for ${kes(q20.cost)}. The minimum is ${q.min_units} shares, ${kes(q.min_units * q.price)}. If the price opens 10% lower they are worth ${kes(scenario(q, q20.units, -10).value)}; 10% higher, ${kes(scenario(q, q20.units, 10).value)}. The offer ${closesWord(q.closes)}.`,
           },
         ]
       : []),
@@ -48,7 +54,7 @@ export default function IpoCalculatorPage() {
       ? [
           {
             q: "What is the minimum for the Dangote receipts in Kenya?",
-            a: `${d.min_units} receipts at KES ${d.price.toFixed(2)}, ${kes(d.min_units * d.price)}, as reported by Business Today after the minimum was cut from 2,000. The Kenyan offer closes on ${longDate(d.closes)}.`,
+            a: `${d.min_units} receipts at KES ${d.price.toFixed(2)}, ${kes(d.min_units * d.price)}, as reported by Business Today after the minimum was cut from 2,000. The Kenyan offer ${closesWord(d.closes)}.`,
           },
         ]
       : []),
@@ -65,17 +71,24 @@ export default function IpoCalculatorPage() {
       kicker="Share offers · Kenya"
       title="What does your money buy in the IPO?"
       lede={
-        <p>
-          Pick an open offer and put in what you plan to spend. See how many shares you get, what comes back if the offer is scaled back, and what they are
-          worth if the price opens higher or lower.
-        </p>
+        anyOpen ? (
+          <p>
+            Pick an open offer and put in what you plan to spend. See how many shares you get, what comes back if the offer is scaled back, and what they are
+            worth if the price opens higher or lower.
+          </p>
+        ) : (
+          <p>
+            No share offer is open right now. The calculator keeps the terms of the last offers, so you can see how an application works: how many shares
+            your money buys, what comes back if the offer is scaled back, and what they are worth if the price opens higher or lower.
+          </p>
+        )
       }
     >
-      <IpoCalculator offers={offers} bill={bill} />
+      <IpoCalculator offers={offers} bill={bill} today={today} />
 
       <section aria-labelledby="offers" className="mt-12">
-        <SectionTitle kicker="From our Receipts" title="The open offers" />
-        <div className="table-box mt-4 overflow-x-auto" tabIndex={0} role="region" aria-label="Open offers (scrolls sideways)">
+        <SectionTitle kicker="From our Receipts" title={anyOpen ? "The open offers" : "The latest offers"} />
+        <div className="table-box mt-4 overflow-x-auto" tabIndex={0} role="region" aria-label="Offers (scrolls sideways)">
           <table className="data-table">
             <thead>
               <tr>
@@ -98,7 +111,7 @@ export default function IpoCalculatorPage() {
                   <td data-num className="text-right">
                     {o.min_units.toLocaleString("en-US")} {o.units} ({Math.round(o.min_units * o.price).toLocaleString("en-US")})
                   </td>
-                  <td>{longDate(o.closes)}</td>
+                  <td>{o.closes < today ? `Closed ${longDate(o.closes)}` : longDate(o.closes)}</td>
                   <td>{o.trading ? `${longDate(o.trading)}, ${o.trading_note}` : o.trading_note}</td>
                 </tr>
               ))}

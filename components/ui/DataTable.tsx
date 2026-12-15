@@ -111,7 +111,7 @@ export function DataTable<T>({
                 {rest.map((c) => (
                   <div key={c.key} className="contents">
                     <dt className="text-muted">{c.header}</dt>
-                    <dd className="min-w-0 text-ink-soft tabular-nums">{c.cell(row)}</dd>
+                    <dd className="min-w-0 text-ink-soft tabular-nums [overflow-wrap:anywhere]">{c.cell(row)}</dd>
                   </div>
                 ))}
               </dl>

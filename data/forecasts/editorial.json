@@ -957,6 +957,30 @@
    "unit": "KES bn",
    "check_source": "Controller of Budget, annual National Government Budget Implementation Review Report, FY 2026/27 (cob.go.ke)",
    "check_date": "2027-10-31"
+  },
+  {
+   "id": "RC-2026-12-15-fuel-subsidy-you-paid-for-1",
+   "receipt": "2026-12-15-fuel-subsidy-you-paid-for",
+   "written_at": "2026-12-15T01:18:41Z",
+   "statement": "Kenya's maximum retail pump prices for 15 January to 14 February 2027 include VAT on petrol, diesel and kerosene at 8%",
+   "measure": "The VAT rate on petroleum products included in the maximum retail pump prices announced on or about 14 January 2027 for 15 January to 14 February 2027, as stated in the price notice or reported from it",
+   "comparator": "is",
+   "threshold": "8%",
+   "unit": null,
+   "check_source": "EPRA, maximum retail petroleum prices for 15 January to 14 February 2027 (epra.go.ke), or two publications reporting it",
+   "check_date": "2027-01-15"
+  },
+  {
+   "id": "RC-2026-12-15-fuel-subsidy-you-paid-for-2",
+   "receipt": "2026-12-15-fuel-subsidy-you-paid-for",
+   "written_at": "2026-12-15T01:18:41Z",
+   "statement": "In KNBS's CPI report for January 2027, the national average price of a litre of kerosene is below KES 210",
+   "measure": "National average retail price of kerosene, 1 litre, January 2027, as printed in KNBS's average prices table (Table 3)",
+   "comparator": "<",
+   "threshold": 210,
+   "unit": "KES per litre",
+   "check_source": "KNBS, The Kenya Consumer Price Index and Inflation Report, January 2027 (knbs.or.ke), Table 3",
+   "check_date": "2027-02-08"
   }
  ],
  "outcomes": [],

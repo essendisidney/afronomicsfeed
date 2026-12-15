@@ -177,7 +177,7 @@ month of one engineer (ESTIMATED).
 | 19 Nov 2026 | SARB MPC | `data/mpc_calendar.json` | Rates |
 | 26–27 Nov 2026 | PAPSS COWRY, Addis Ababa | [TechEconomy](https://techeconomy.ng/papss-targets-accelerated-adoption-transaction-growth-as-network-expands-across-africa) | Cross-border payments explainer |
 | Dec 2026 (expected) | IMF Board on Zambia's new ECF | [Devdiscourse](https://www.devdiscourse.com/article/international/3989942-zambia-secures-imf-staff-level-backing-for-new-15-billion-programme) | Debt Clock and Zambia bond yields |
-| Dec 2026 (expected; the 2026 budget came on 19 Dec 2025) | Nigeria 2027 budget | [AllAfrica](https://allafrica.com/stories/202512190506.html) | Borrowing plan vs FGN auctions |
+| 29 Dec 2026 (fixed by the Senate; updated 15 Dec 2026) | Nigeria 2027 budget, to a joint session of the National Assembly | [Arise TV, 4 Dec 2026](https://www.arise.tv/senate-fixes-december-29-for-tinubus-2027-budget-presentation/); 2026's came on 19 Dec 2025 ([AllAfrica](https://allafrica.com/stories/202512190506.html)) | Borrowing plan vs FGN auctions (`notes/2026-12-15.md` §2) |
 | 31 Dec 2026 | AU deadline to ratify the AfCFTA protocols, including Digital Trade | [tralac](https://www.tralac.org/documents/resources/cfta/7495-au-assembly-decision-on-report-of-1st-meeting-of-assembly-committee-of-heads-of-state-and-government-implementation-afcfta-february-2026.html) | Ratification count |
 | 1 Jan 2027 | Zimbabwe lithium-concentrate export ban (stated policy) | [Mining Focus Africa](https://miningfocusafrica.com/2026/04/09/zimbabwe-to-introduce-lithium-export-quotas-as-it-pushes-for-local-processing) | Minerals and Money |
 | 7 Jan, 1 Apr 2027 | Bank of Tanzania MPC | `data/mpc_calendar.json` | Tanzania bills |

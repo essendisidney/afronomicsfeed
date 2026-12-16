@@ -1,7 +1,7 @@
 {
  "dataset": "African government Eurobond yields",
  "compiled_by": "Afronomics (afronomicsfeed.com)",
- "read_at": "2026-12-14T20:53:53+00:00",
+ "read_at": "2026-12-16T15:31:51+00:00",
  "countries": {
   "nigeria": {
    "country": "Nigeria",
@@ -9,132 +9,152 @@
    "source_page": "https://www.dmo.gov.ng/fgn-bonds/eurobonds-trading",
    "note": "Closing prices and yields as the DMO publishes them each business day (its stated source: Bloomberg).",
    "latest": {
-    "date": "2026-12-11",
-    "source": "https://www.dmo.gov.ng/6197-nigeria-s-eurobonds-closing-prices-and-yields-as-at-friday-december-11-2026/file",
+    "date": "2026-12-14",
+    "source": "https://www.dmo.gov.ng/6200-nigeria-s-eurobonds-closing-prices-and-yields-as-at-monday-december-14-2026/file",
     "bonds": [
      {
       "id": "6.500-2027-11",
       "coupon": 6.5,
       "maturity": "2027-11",
       "size": "US$1.5B",
-      "price": 100.659,
-      "yield": 5.775
+      "price": 100.671,
+      "yield": 5.76
      },
      {
       "id": "6.125-2028-09",
       "coupon": 6.125,
       "maturity": "2028-09",
       "size": "US$1.25B",
-      "price": 99.601,
-      "yield": 6.358
+      "price": 99.501,
+      "yield": 6.418
      },
      {
       "id": "8.375-2029-03",
       "coupon": 8.375,
       "maturity": "2029-03",
       "size": "US$1.25B",
-      "price": 102.774,
-      "yield": 7.026
+      "price": 102.747,
+      "yield": 7.037
      },
      {
       "id": "7.143-2030-02",
       "coupon": 7.143,
       "maturity": "2030-02",
       "size": "US$1.2B",
-      "price": 99.497,
-      "yield": 7.317
+      "price": 99.424,
+      "yield": 7.344
      },
      {
       "id": "8.747-2031-01",
       "coupon": 8.747,
       "maturity": "2031-01",
       "size": "US$1.0B",
-      "price": 103.446,
-      "yield": 7.746
+      "price": 103.32,
+      "yield": 7.781
      },
      {
       "id": "9.625-2031-06",
       "coupon": 9.625,
       "maturity": "2031-06",
       "size": "US$700M",
-      "price": 107.136,
-      "yield": 7.711
+      "price": 107.044,
+      "yield": 7.734
      },
      {
       "id": "7.875-2032-02",
       "coupon": 7.875,
       "maturity": "2032-02",
       "size": "US$1.5B",
-      "price": 99.579,
-      "yield": 7.972
+      "price": 99.497,
+      "yield": 7.992
      },
      {
       "id": "7.375-2033-09",
       "coupon": 7.375,
       "maturity": "2033-09",
       "size": "US$1.5B",
-      "price": 96.059,
-      "yield": 8.139
+      "price": 96.037,
+      "yield": 8.143
      },
      {
       "id": "10.375-2034-12",
       "coupon": 10.375,
       "maturity": "2034-12",
       "size": "US$1.5B",
-      "price": 111.338,
-      "yield": 8.397
+      "price": 111.355,
+      "yield": 8.394
      },
      {
       "id": "8.631-2036-01",
       "coupon": 8.631,
       "maturity": "2036-01",
       "size": "US$1.25B",
-      "price": 100.066,
-      "yield": 8.618
+      "price": 100.063,
+      "yield": 8.619
      },
      {
       "id": "7.696-2038-02",
       "coupon": 7.696,
       "maturity": "2038-02",
       "size": "US$1.25B",
-      "price": 94.015,
-      "yield": 8.534
+      "price": 93.828,
+      "yield": 8.562
      },
      {
       "id": "9.129-2046-01",
       "coupon": 9.129,
       "maturity": "2046-01",
       "size": "US$1.10B",
-      "price": 100.822,
-      "yield": 9.037
+      "price": 100.733,
+      "yield": 9.047
      },
      {
       "id": "7.625-2047-11",
       "coupon": 7.625,
       "maturity": "2047-11",
       "size": "US$1.5B",
-      "price": 88.755,
-      "yield": 8.81
+      "price": 88.512,
+      "yield": 8.838
      },
      {
       "id": "9.248-2049-01",
       "coupon": 9.248,
       "maturity": "2049-01",
       "size": "US$750M",
-      "price": 102.386,
-      "yield": 8.996
+      "price": 102.178,
+      "yield": 9.017
      },
      {
       "id": "8.250-2051-09",
       "coupon": 8.25,
       "maturity": "2051-09",
       "size": "US$1.25B",
-      "price": 92.286,
-      "yield": 9.032
+      "price": 92.152,
+      "yield": 9.047
      }
     ]
    },
    "history": [
+    {
+     "date": "2026-12-14",
+     "yields": {
+      "6.500-2027-11": 5.76,
+      "6.125-2028-09": 6.418,
+      "8.375-2029-03": 7.037,
+      "7.143-2030-02": 7.344,
+      "8.747-2031-01": 7.781,
+      "9.625-2031-06": 7.734,
+      "7.875-2032-02": 7.992,
+      "7.375-2033-09": 8.143,
+      "10.375-2034-12": 8.394,
+      "8.631-2036-01": 8.619,
+      "7.696-2038-02": 8.562,
+      "9.129-2046-01": 9.047,
+      "7.625-2047-11": 8.838,
+      "9.248-2049-01": 9.017,
+      "8.250-2051-09": 9.047
+     }
+    },
     {
      "date": "2026-12-11",
      "yields": {

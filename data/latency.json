@@ -23,10 +23,10 @@
   "bonds:zambia": "2026-10-13"
  },
  "overall": {
-  "timed": 45,
-  "results": 118,
+  "timed": 47,
+  "results": 121,
   "p50_h": 6.3,
-  "p90_h": 18.1
+  "p90_h": 17.5
  },
  "summary": [
   {
@@ -44,7 +44,7 @@
    "kind": "bills",
    "market": "nigeria",
    "name": "Nigeria",
-   "results": 7,
+   "results": 8,
    "timed": 0,
    "p50_h": null,
    "p90_h": null,
@@ -66,12 +66,12 @@
    "kind": "bills",
    "market": "uganda",
    "name": "Uganda",
-   "results": 4,
-   "timed": 4,
-   "p50_h": null,
-   "p90_h": null,
+   "results": 5,
+   "timed": 5,
+   "p50_h": 2.8,
+   "p90_h": 16.8,
    "publisher_time": "Last-Modified of the result's own document",
-   "status": "4 timed results so far; figures from 5"
+   "status": "measured"
   },
   {
    "kind": "bills",
@@ -198,10 +198,10 @@
    "kind": "bonds",
    "market": "morocco",
    "name": "Morocco",
-   "results": 9,
-   "timed": 9,
-   "p50_h": 3.3,
-   "p90_h": 16.6,
+   "results": 10,
+   "timed": 10,
+   "p50_h": 4.2,
+   "p90_h": 15.8,
    "publisher_time": "Last-Modified of the result's own document",
    "status": "measured"
   },
@@ -219,11 +219,40 @@
  ],
  "results": [
   {
+   "key": "bonds:morocco:2026-12-16",
+   "kind": "bonds",
+   "market": "morocco",
+   "date": "2026-12-16",
+   "first_seen_at": "2026-12-16T23:07:20+00:00",
+   "published_at": "2026-12-16T18:04:34+00:00",
+   "published_how": "Last-Modified of the result's own document",
+   "delay_h": 5.05
+  },
+  {
+   "key": "bills:uganda:2026-12-16",
+   "kind": "bills",
+   "market": "uganda",
+   "date": "2026-12-16",
+   "first_seen_at": "2026-12-16T23:10:18+00:00",
+   "published_at": "2026-12-16T12:02:25+00:00",
+   "published_how": "Last-Modified of the result's own document",
+   "delay_h": 11.13
+  },
+  {
    "key": "bills:tanzania:2026-12-16",
    "kind": "bills",
    "market": "tanzania",
    "date": "2026-12-16",
    "first_seen_at": "2026-12-16T15:20:56+00:00",
+   "published_at": null,
+   "published_how": null
+  },
+  {
+   "key": "bills:nigeria:2026-12-16",
+   "kind": "bills",
+   "market": "nigeria",
+   "date": "2026-12-16",
+   "first_seen_at": "2026-12-16T23:01:19+00:00",
    "published_at": null,
    "published_how": null
   },
@@ -1326,5 +1355,5 @@
    "published_how": null
   }
  ],
- "updated_at": "2026-12-16T15:32:37+00:00"
+ "updated_at": "2026-12-16T23:11:07+00:00"
 }

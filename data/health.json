@@ -1,19 +1,46 @@
 {
  "dataset": "Afronomics data health",
  "note": "Whether each figure on the site is as fresh as its publisher's own release rhythm says it should be. Written by scripts/data_health.py at the end of each data run.",
- "checked_on": "2026-12-16",
+ "checked_on": "2026-12-17",
  "summary": {
-  "failed": 1,
-  "late": 9,
+  "failed": 4,
+  "late": 7,
   "gap": 1,
-  "ok": 30
+  "ok": 29
  },
  "items": [
   {
    "area": "Money market funds",
+   "name": "CIC Money Market Fund",
+   "status": "failed",
+   "detail": "not read on the last run: pattern not found",
+   "latest": null,
+   "due_by": null,
+   "link": "/rates/kenya/money-market-funds"
+  },
+  {
+   "area": "Money market funds",
    "name": "Madison Money Market Fund",
    "status": "failed",
-   "detail": "not read on the last run: error: ConnectTimeout: ConnectTimeoutError(<HTTPSConnection(host='www.madison.co.ke', port=443) at 0x73eaf4d38530>, 'Connection to www.madison.co.ke timed out. (connect timeout=20)'))",
+   "detail": "not read on the last run: error: ConnectTimeout: ConnectTimeoutError(<HTTPSConnection(host='www.madison.co.ke', port=443) at 0x78a98e73c2f0>, 'Connection to www.madison.co.ke timed out. (connect timeout=20)'))",
+   "latest": null,
+   "due_by": null,
+   "link": "/rates/kenya/money-market-funds"
+  },
+  {
+   "area": "Money market funds",
+   "name": "NCBA Money Market Fund (KES)",
+   "status": "failed",
+   "detail": "not read on the last run: pattern not found",
+   "latest": null,
+   "due_by": null,
+   "link": "/rates/kenya/money-market-funds"
+  },
+  {
+   "area": "Money market funds",
+   "name": "Zimele Fixed Income Fund (Savings Plan)",
+   "status": "failed",
+   "detail": "not read on the last run: error: ConnectTimeout: y ConnectTimeoutError(<HTTPSConnection(host='www.zimele.co.ke', port=443) at 0x78a98e73da90>, 'Connection to www.zimele.co.ke timed out. (connect timeout=20)'))",
    "latest": null,
    "due_by": null,
    "link": "/rates/kenya/money-market-funds"
@@ -26,6 +53,15 @@
    "latest": "2026-11-23",
    "due_by": "2026-12-11",
    "link": "/markets/bonds/kenya"
+  },
+  {
+   "area": "Bond auctions",
+   "name": "Uganda",
+   "status": "late",
+   "detail": "latest result 25 Nov; it usually auctions every two weeks",
+   "latest": "2026-11-25",
+   "due_by": "2026-12-16",
+   "link": "/markets/bonds/uganda"
   },
   {
    "area": "Bond auctions",
@@ -47,37 +83,10 @@
   },
   {
    "area": "Money market funds",
-   "name": "CIC Money Market Fund",
-   "status": "late",
-   "detail": "published yield unchanged at 8.43% since 06 Oct: the page may not be current",
-   "latest": "2026-10-06",
-   "due_by": null,
-   "link": "/rates/kenya/money-market-funds"
-  },
-  {
-   "area": "Money market funds",
    "name": "Kasha Money Market Fund",
    "status": "late",
    "detail": "published yield unchanged at 10.35% since 30 Nov: the page may not be current",
    "latest": "2026-11-30",
-   "due_by": null,
-   "link": "/rates/kenya/money-market-funds"
-  },
-  {
-   "area": "Money market funds",
-   "name": "NCBA Money Market Fund (KES)",
-   "status": "late",
-   "detail": "the manager's page was last updated 18 Aug 2026; left out until it is updated",
-   "latest": null,
-   "due_by": null,
-   "link": "/rates/kenya/money-market-funds"
-  },
-  {
-   "area": "Money market funds",
-   "name": "Zimele Fixed Income Fund (Savings Plan)",
-   "status": "late",
-   "detail": "published yield unchanged at 13.41% since 01 Oct: the page may not be current",
-   "latest": "2026-10-01",
    "due_by": null,
    "link": "/rates/kenya/money-market-funds"
   },
@@ -148,9 +157,9 @@
    "area": "Bond auctions",
    "name": "Morocco",
    "status": "ok",
-   "detail": "latest result 08 Dec (auctions weekly)",
-   "latest": "2026-12-08",
-   "due_by": "2026-12-20",
+   "detail": "latest result 16 Dec (auctions weekly)",
+   "latest": "2026-12-16",
+   "due_by": "2026-12-28",
    "link": "/markets/bonds/morocco"
   },
   {
@@ -161,15 +170,6 @@
    "latest": "2026-12-14",
    "due_by": "2027-01-25",
    "link": "/markets/bonds/nigeria"
-  },
-  {
-   "area": "Bond auctions",
-   "name": "Uganda",
-   "status": "ok",
-   "detail": "latest result 25 Nov (auctions every two weeks)",
-   "latest": "2026-11-25",
-   "due_by": "2026-12-16",
-   "link": "/markets/bonds/uganda"
   },
   {
    "area": "Bond auctions",
@@ -337,9 +337,9 @@
    "area": "T-bill auctions",
    "name": "Nigeria",
    "status": "ok",
-   "detail": "latest auction 09 Dec (auctions weekly)",
-   "latest": "2026-12-09",
-   "due_by": "2026-12-20",
+   "detail": "latest auction 16 Dec (auctions weekly)",
+   "latest": "2026-12-16",
+   "due_by": "2026-12-27",
    "link": "/markets/tbills/nigeria"
   },
   {
@@ -364,9 +364,9 @@
    "area": "T-bill auctions",
    "name": "Uganda",
    "status": "ok",
-   "detail": "latest auction 02 Dec (auctions monthly)",
-   "latest": "2026-12-02",
-   "due_by": "2026-12-29",
+   "detail": "latest auction 16 Dec (auctions monthly)",
+   "latest": "2026-12-16",
+   "due_by": "2027-01-12",
    "link": "/markets/tbills/uganda"
   },
   {

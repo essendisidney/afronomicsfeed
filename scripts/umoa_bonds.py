@@ -8,6 +8,12 @@ OAT (bond), operation and value dates, maturity, months and a link to the issue'
 the same order: amount sought, bids, accepted, weighted average rate or price, marginal rate or price, weighted
 average yield). Blocks are paired in order and kept only when the instrument types match.
 
+Since UMOA-Titres' Dec 2026 redesign the page loads its table in the browser from a public JSON feed
+(FEED below), which holds every line with its results; the reader uses the feed and keeps the page reader as a
+fallback. Feed fields: ref/dat = operation/value date, ech = maturity, mat = months, ins = BAT/OAT, tx = coupon,
+mt = amount sought, ms = bids, mr = accepted, tmp/tm = weighted/marginal rate, ppm/pm = weighted/marginal price,
+rmp = weighted average yield (checked line by line against the issue pages already on file).
+
 Issue pages already on file are not fetched again; each run reads at most --budget new pages, newest first, so the
 history fills over a few runs. Writes data/waemu/auctions.json; writes nothing if no results are read.
 
@@ -35,6 +41,7 @@ from bills_common import ROOT, UA  # noqa: E402
 warnings.filterwarnings("ignore")
 OUT = ROOT / "data" / "waemu" / "auctions.json"
 PAGE = "https://www.umoatitres.org/fr/emissions/"
+FEED = "https://umoatitres.org/wp-json/uemoa/v1/emissions?status=passe&post_id=374"
 COUNTRIES = {
     "benin": "benin",
     "burkina": "burkina-faso",
@@ -164,6 +171,111 @@ def parse_issue(page: str) -> list[dict]:
     return out
 
 
+def ymd(n) -> str | None:
+    s = str(n or "")
+    return f"{s[:4]}-{s[4:6]}-{s[6:8]}" if re.fullmatch(r"20\d{6}", s) else None
+
+
+def num(v) -> float | None:
+    return float(v) if isinstance(v, (int, float)) and not isinstance(v, bool) else None
+
+
+def from_feed(data: dict) -> list[dict]:
+    """Rows in this file's shape from the JSON feed: completed issues only, no buy-backs, sane yields."""
+    countries = set(COUNTRIES.values())
+    rows = []
+    for r in data.get("rows", []):
+        country = "guinea-bissau" if r.get("pays") == "guinee-bissau" else r.get("pays")
+        ins = str(r.get("ins") or "").upper()
+        url = str(r.get("url") or "")
+        if country not in countries or ins not in ("BAT", "OAT") or "rachat" in url or plain(str(r.get("eta") or "")) != "realisee":
+            continue
+        sought, bids, accepted, y = num(r.get("mt")), num(r.get("ms")), num(r.get("mr")), num(r.get("rmp"))
+        if y is None or not (0 < y < 30) or (sought is not None and sought < 0):
+            continue
+        prices = {k: num(r.get(f)) for k, f in (("weighted_price", "ppm"), ("marginal_price", "pm"))}
+        prices = {k: v if v is not None and 5000 <= v <= 12000 else None for k, v in prices.items()}
+        months = num(r.get("mat"))
+        rows.append({
+            "country": country,
+            "instrument": ins,
+            "operation_date": ymd(r.get("ref")),
+            "value_date": ymd(r.get("dat")),
+            "maturity": ymd(r.get("ech")),
+            "months": int(months) if months else None,
+            "coupon": num(r.get("tx")),
+            "sought_xof_m": sought,
+            "bids_xof_m": bids,
+            "accepted_xof_m": accepted,
+            "bid_cover": round(bids / accepted, 2) if bids and accepted else None,
+            "n_bids": None,  # not in the feed
+            "weighted_rate": num(r.get("tmp")),
+            "marginal_rate": num(r.get("tm")),
+            "weighted_price": prices["weighted_price"],
+            "marginal_price": prices["marginal_price"],
+            "weighted_yield": y,
+            "source": url,
+        })
+    return [r for r in rows if r["operation_date"]]
+
+
+def line_key(r: dict) -> tuple:
+    return (r["country"], r["instrument"], r["operation_date"], r["months"], r["maturity"])
+
+
+def main_feed() -> int | None:
+    """Read the JSON feed and add lines not yet on file. None if the feed cannot be read (fall back to the page)."""
+    try:
+        data = json.loads(get(FEED))
+    except Exception as error:
+        print(f"feed not read ({str(error)[:100]}); falling back to the issues page")
+        return None
+    got = from_feed(data)
+    if not got:
+        print("feed read but no completed results in it; falling back to the issues page")
+        return None
+    rows, done = previous()
+    have = {line_key(r) for r in rows}
+    new = [r for r in got if line_key(r) not in have]
+    if "--inspect" in sys.argv:
+        print(f"feed: {len(got)} results, {len(new)} not on file")
+        for r in new[:8]:
+            print("   ", json.dumps(r, ensure_ascii=False))
+        print("inspect only: nothing written")
+        return 0
+    if not rows and not new:
+        print("no WAEMU results read; nothing written")
+        return 1
+    done |= {r["source"] for r in new}
+    write(rows + new, done, len(new))
+    return 0
+
+
+def write(rows: list[dict], done: set[str], n_new: int) -> None:
+    seen = set()
+    uniq = []
+    for r in sorted(rows, key=lambda r: (r["operation_date"], r["country"], r["instrument"], r["months"] or 0), reverse=True):
+        key = line_key(r) + (r["weighted_yield"],)
+        if key not in seen:
+            seen.add(key)
+            uniq.append(r)
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    OUT.write_text(json.dumps({
+        "dataset": "WAEMU government securities auctions",
+        "publisher": "UMOA-Titres (for the eight WAEMU treasuries)",
+        "source_page": PAGE,
+        "currency": "XOF",
+        "rate_note": "weighted average yield of accepted bids, percent per annum; amounts in XOF millions; "
+        "BAT = Treasury bill, OAT = Treasury bond; the amount sought is for the whole issue",
+        "updated": uniq[0]["operation_date"],
+        "read_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "compiled_by": "Afronomics (afronomicsfeed.com)",
+        "issues_read": sorted(done),
+        "rows": uniq,
+    }, ensure_ascii=False, indent=0), encoding="utf-8")
+    print(f"wrote {len(uniq)} WAEMU results ({n_new} new); latest {uniq[0]['operation_date']}")
+
+
 def previous() -> tuple[list[dict], set[str]]:
     try:
         raw = json.loads(OUT.read_text())
@@ -208,6 +320,9 @@ def merge(lines: list[dict], results: list[dict], url: str) -> list[dict]:
 
 
 def main() -> int:
+    fed = main_feed()
+    if fed is not None:
+        return fed
     inspect = "--inspect" in sys.argv
     budget = int(sys.argv[sys.argv.index("--budget") + 1]) if "--budget" in sys.argv else 250
     html = get(PAGE)

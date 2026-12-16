@@ -207,21 +207,19 @@ A Kenyan markup for December 2026 at or below 5.00 points, which would say the g
 
 ### Ghana, month by month (Table 3a, % a year)
 
-| Month | Policy rate | Average lending | Markup | Savings | 3-month deposit |
-| --- | --- | --- | --- | --- | --- |
-| Oct 2025 | 21.50 | 22.22 | 0.72 | 5.00 | 10.50 |
-| Nov 2025 | 18.00 | 21.71 | 3.71 | 5.00 | 10.50 |
-| Dec 2025 | 18.00 | 20.45 | 2.45 | 5.00 | 10.50 |
-| Jan 2026 | 15.50 | 20.58 | 5.08 | 5.00 | 10.50 |
-| Feb 2026 | 15.50 | 19.17 | 3.67 | 5.00 | 10.50 |
-| Mar 2026 | 14.00 | 17.74 | 3.74 | 4.01 | 10.50 |
-| Apr 2026 | 14.00 | 16.33 | 2.33 | 4.01 | 10.50 |
-| May 2026 | 14.00 | 15.83 | 1.83 | 5.00 | 10.50 |
-| Jun 2026 | 14.00 | 15.64 | 1.64 | 5.00 | 10.50 |
-| Jul 2026 | 14.00 | 15.80 | 1.80 | 4.10 | 9.72 |
-| Aug 2026 | 14.00 | 15.94 | 1.94 | 4.10 | 8.68 |
-| Sep 2026 | 14.00 | 15.78 | 1.78 | 4.01 | 9.72 |
-| Oct 2026 | 14.00 | 15.79 | 1.79 | 4.00 | 9.72 |
+- **Oct 2025:** policy rate 21.50, average lending 22.22, markup 0.72, savings 5.00, three-month deposit 10.50.
+- **Nov 2025:** policy rate 18.00, average lending 21.71, markup 3.71, savings 5.00, three-month deposit 10.50.
+- **Dec 2025:** policy rate 18.00, average lending 20.45, markup 2.45, savings 5.00, three-month deposit 10.50.
+- **Jan 2026:** policy rate 15.50, average lending 20.58, markup 5.08, savings 5.00, three-month deposit 10.50.
+- **Feb 2026:** policy rate 15.50, average lending 19.17, markup 3.67, savings 5.00, three-month deposit 10.50.
+- **Mar 2026:** policy rate 14.00, average lending 17.74, markup 3.74, savings 4.01, three-month deposit 10.50.
+- **Apr 2026:** policy rate 14.00, average lending 16.33, markup 2.33, savings 4.01, three-month deposit 10.50.
+- **May 2026:** policy rate 14.00, average lending 15.83, markup 1.83, savings 5.00, three-month deposit 10.50.
+- **Jun 2026:** policy rate 14.00, average lending 15.64, markup 1.64, savings 5.00, three-month deposit 10.50.
+- **Jul 2026:** policy rate 14.00, average lending 15.80, markup 1.80, savings 4.10, three-month deposit 9.72.
+- **Aug 2026:** policy rate 14.00, average lending 15.94, markup 1.94, savings 4.10, three-month deposit 8.68.
+- **Sep 2026:** policy rate 14.00, average lending 15.78, markup 1.78, savings 4.01, three-month deposit 9.72.
+- **Oct 2026:** policy rate 14.00, average lending 15.79, markup 1.79, savings 4.00, three-month deposit 9.72.
 
 *Source: Bank of Ghana, Summary of Economic and Financial Data, Table 3a, from the Afronomics Ghana bank rates file. Markup is our arithmetic.*
 

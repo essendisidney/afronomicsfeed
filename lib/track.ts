@@ -103,6 +103,9 @@ export function signalSuffix(event: string, suffix: string | null | undefined): 
       return /^\d{4}-w\d{2}$/.test(s) ? s : null;
     case "return_reader":
       return /^\d{4}-w\d{2}\.(w1|w2-4|w5-12)$/.test(s) ? s : null;
+    case "pricing_cta_click":
+      // Which offer was clicked (components/data/PackOffer.tsx, PilotOffer.tsx); untagged clicks keep the bare path.
+      return /^(pack|pack_sample|pilot)$/.test(s) ? s : null;
     case "search_miss":
       return /^[a-z0-9](?:[a-z0-9-]{1,58}[a-z0-9])$/.test(s) ? s : null;
     default:

@@ -5,6 +5,7 @@ import { STATIC_MONTHS, bondAuction, recentAuctions, type AuctionLine } from "@/
 import { StoryBody } from "@/components/data/AuctionStory";
 import { BondMeaning } from "@/components/data/BondMeaning";
 import { NewsletterBand } from "@/components/data/NewsletterBand";
+import { PackOffer } from "@/components/data/PackOffer";
 import { bondStory } from "@/lib/data/auction-stories";
 import { fitTitle } from "@/lib/seo";
 
@@ -64,7 +65,12 @@ export default async function BondAuctionPage({ params }: Props) {
           <BondMeaning rows={story.rows} />
         </>
       }
-      after={<NewsletterBand lede="The Morning every weekday, and every Monday the Weekly: the week's auctions, currencies and the stories that moved African markets. Free." />}
+      after={
+        <>
+          <PackOffer variant="band" />
+          <NewsletterBand lede="The Morning every weekday, and every Monday the Weekly: the week's auctions, currencies and the stories that moved African markets. Free." />
+        </>
+      }
     />
   );
 }

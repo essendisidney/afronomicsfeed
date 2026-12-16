@@ -10,7 +10,7 @@ export function PilotOffer({ next }: { next: string }) {
   return (
     <p className="mt-3 border-l-2 border-gold px-3 py-1 text-[13px] leading-5 text-ink-soft">
       Need every auction as CSV or API? Banks, funds and SACCOs get a{" "}
-      <Link href={institutionalPilot.href} className="font-semibold text-forest underline underline-offset-2 hover:text-ink" data-track="pricing_cta_click">
+      <Link href={institutionalPilot.href} className="font-semibold text-forest underline underline-offset-2 hover:text-ink" data-track="pricing_cta_click" data-network="pilot">
         free {institutionalPilot.days}-day pilot
       </Link>
       .{" "}

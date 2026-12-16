@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { AuctionNav, StoryBody } from "@/components/data/AuctionStory";
 import { PlainMeaning } from "@/components/data/PlainMeaning";
 import { NewsletterBand } from "@/components/data/NewsletterBand";
+import { PackOffer } from "@/components/data/PackOffer";
 import { PageShell } from "@/components/data/PageShell";
 import { SectionTitle, SourceLine } from "@/components/data/parts";
 import { allTbillWeeks, fmtDate, tbillStory } from "@/lib/data/auction-stories";
@@ -107,6 +108,7 @@ export default async function TbillAuctionPage({ params }: Props) {
       </section>
 
       <AuctionNav base="/markets/kenya-tbills" newer={newer?.date ?? null} older={older?.date ?? null} />
+      <PackOffer variant="band" />
       <NewsletterBand lede="The Morning every weekday, and every Monday the Weekly: the week's auctions, currencies and the stories that moved African markets. Free." />
     </PageShell>
   );

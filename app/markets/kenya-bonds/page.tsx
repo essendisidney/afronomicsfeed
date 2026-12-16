@@ -15,6 +15,7 @@ import { site } from "@/lib/site";
 import { fitDescription } from "@/lib/seo";
 import { FullHistoryLink } from "@/components/data/FullHistoryLink";
 import { PilotOffer } from "@/components/data/PilotOffer";
+import { PackOffer } from "@/components/data/PackOffer";
 import { xlsxHref } from "@/lib/downloads-core";
 import { ActionTile } from "@/components/ui/Card";
 
@@ -84,6 +85,7 @@ export default function KenyaBondsPage() {
               Excel workbook
             </a>
           </p>
+          <PackOffer />
           <PilotOffer next="/markets/kenya-bonds" />
         </>
       }

@@ -35,7 +35,9 @@ NAIROBI = timezone(timedelta(hours=3))
 # pattern with named groups: rate (required), date (optional, as printed), corridor (optional upper rate)
 BANKS = [
     ("kenya", "Central Bank of Kenya", "https://www.centralbank.go.ke/", "Central Bank Rate",
-     r"Central Bank Rate (?P<rate>\d+(?:\.\d+)?)% (?P<date>\d{2}/\d{2}/\d{4})"),
+     # CBK's site printed "Central Bank Rate 8.75% 07/10/2026" until its Dec 2026 redesign; its Key Rates table now reads
+     # "CBR 8.75 % 08 Dec 2026". Both are accepted.
+     r"(?:Central Bank Rate|CBR) (?P<rate>\d+(?:\.\d+)?) ?% (?P<date>\d{2}/\d{2}/\d{4}|\d{2} [A-Z][a-z]{2} \d{4})"),
     ("ghana", "Bank of Ghana", "https://www.bog.gov.gh/", "Monetary Policy Rate",
      r"(?P<rate>\d+(?:\.\d+)?) Current Monetary Policy Rate"),
     ("egypt", "Central Bank of Egypt", "https://www.cbe.org.eg/en", "Overnight deposit rate",

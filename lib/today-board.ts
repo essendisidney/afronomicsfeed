@@ -48,8 +48,13 @@ function bill(tenor: Tenor, label: string): BoardTile | null {
 function cbr(): BoardTile | null {
   const row = (loadPolicyRates().rows ?? []).find((r) => r.market === "kenya");
   if (!row) return null;
-  const printed = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(row.date_as_printed ?? "");
-  const asOf = printed ? `${printed[3]}-${printed[2]}-${printed[1]}` : row.read_at.slice(0, 10);
+  // CBK prints the date as "07/10/2026" or, since its Dec 2026 redesign, "08 Dec 2026".
+  const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const slash = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(row.date_as_printed ?? "");
+  const word = /^(\d{2}) ([A-Z][a-z]{2}) (\d{4})$/.exec(row.date_as_printed ?? "");
+  const wordMonth = word ? months.indexOf(word[2]) + 1 : 0;
+  const printed = slash ? [slash[3], slash[2], slash[1]] : word && wordMonth ? [word[3], String(wordMonth).padStart(2, "0"), word[1]] : null;
+  const asOf = printed ? `${printed[0]}-${printed[1]}-${printed[2]}` : row.read_at.slice(0, 10);
   return {
     id: "cbr",
     label: "CBK policy rate",

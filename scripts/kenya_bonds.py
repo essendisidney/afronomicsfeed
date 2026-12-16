@@ -21,6 +21,7 @@ import warnings
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.parse import unquote
 
 warnings.filterwarnings("ignore")
 
@@ -29,6 +30,9 @@ import requests  # noqa: E402
 
 BASE = "https://www.centralbank.go.ke"
 LIST_URL = f"{BASE}/bills-bonds/treasury-bonds/"
+# Since CBK's Dec 2026 redesign the result notices are listed on this page, in a table the page fills by asking
+# admin-ajax.php (action statistics_datatable) with the nonce and post id printed in the page itself.
+RESULTS_URL = "https://centralbank.go.ke/statistics/treasury-bond-results/"
 OUT = Path(__file__).resolve().parent.parent / "data" / "kenya" / "bond_auctions.json"
 UA = {"User-Agent": "AfronomicsBot/1.0 (+https://www.afronomicsfeed.com/method)"}
 
@@ -43,18 +47,68 @@ def absolute(href: str) -> str:
     return url.replace(" ", "%20")
 
 
+def signature(url: str) -> str:
+    """A notice's file name without CBK's number prefix, letters and digits only: the same notice keeps it when CBK
+    moves the file (old "1_RESULTS%20FXD1-2019-015%20AND...pdf", new "1_RESULTS-FXD1-2019-015-AND-....pdf")."""
+    name = unquote(url.rsplit("/", 1)[-1])
+    return re.sub(r"[^A-Z0-9]", "", re.sub(r"^\d+_", "", name).upper())
+
+
+def wanted(href: str, name: str) -> bool:
+    if "result" not in href.lower() and not ISSUE.search(name.replace("_", "/").replace("-", "/")):
+        return False
+    return not ("prospectus" in href.lower() or "advert" in name.lower() or TBILL_NAME.search(name))
+
+
+def results_table(session: requests.Session) -> list[tuple[str, str]]:
+    """(title, pdf url) for every row of the results table on CBK's redesigned site; [] if it cannot be read."""
+    try:
+        page = session.get(RESULTS_URL, headers=UA, timeout=60).text
+        nonce = re.search(r'StatisticsServerSide\s*=\s*\{[^}]*"nonce"\s*:\s*"([^"]+)"', page)
+        post_id = re.search(r"d\.post_id\s*=\s*(\d+)", page)
+        ajax = re.search(r'StatisticsServerSide\s*=\s*\{[^}]*"ajaxUrl"\s*:\s*"([^"]+)"', page)
+        if not (nonce and post_id):
+            print("  CBK results table: nonce or post id not found on the page")
+            return []
+        data = {
+            "action": "statistics_datatable", "nonce": nonce.group(1), "post_id": post_id.group(1),
+            "stats_filters": json.dumps({"text": {}, "dates": {}, "numbers": {}, "months": {}}),
+            "draw": "1", "start": "0", "length": "-1", "search[value]": "", "search[regex]": "false",
+            "columns[0][data]": "0", "columns[0][searchable]": "true", "columns[0][orderable]": "true",
+            "columns[1][data]": "1", "columns[1][searchable]": "false", "columns[1][orderable]": "false",
+        }
+        url = (ajax.group(1).replace("\\/", "/") if ajax else "https://centralbank.go.ke/wp-admin/admin-ajax.php")
+        rows = session.post(url, data=data, headers={**UA, "Referer": RESULTS_URL}, timeout=90).json().get("data", [])
+    except Exception as error:
+        print(f"  CBK results table not read: {str(error)[:120]}")
+        return []
+    out = []
+    for row in rows:
+        link = re.search(r'href="([^"]+)"', str(row[1]) if len(row) > 1 else "")
+        if link:
+            out.append((re.sub(r"<[^>]+>", "", str(row[0])).strip(), link.group(1).replace("\\/", "/")))
+    print(f"  CBK results table: {len(out)} notices listed")
+    return out
+
+
 def list_notices(session: requests.Session) -> list[dict]:
-    html = session.get(LIST_URL, headers=UA, timeout=60).text
     seen: dict[str, dict] = {}
-    for href in re.findall(r'href="([^"]+\.pdf)"', html, flags=re.I):
-        name = href.rsplit("/", 1)[-1].replace("%20", " ")
-        if "result" not in href.lower() and not ISSUE.search(name.replace("_", "/").replace("-", "/")):
-            continue
-        if "prospectus" in href.lower() or "advert" in name.lower() or TBILL_NAME.search(name):
-            continue
-        signature = re.sub(r"\s+", " ", re.sub(r"^\d+_", "", name).upper())
-        if signature not in seen:
-            seen[signature] = {"url": absolute(href), "name": name}
+    try:
+        html = session.get(LIST_URL, headers=UA, timeout=60).text
+    except Exception:
+        html = ""
+    links = [(href.rsplit("/", 1)[-1].replace("%20", " "), absolute(href)) for href in re.findall(r'href="([^"]+\.pdf)"', html, flags=re.I)]
+    # The new table lists every notice since 2009, under new file names; older ones are on file already, so only
+    # notices dated 2025 or later are taken from it (a few may be read again; rows are de-duplicated below).
+    recent = lambda name: any(int(y) >= 2025 for y in re.findall(r"(?<!\d)(20\d\d)(?!\d)", name))
+    links += [
+        (title + " " + unquote(url.rsplit("/", 1)[-1]), url)
+        for title, url in results_table(session)
+        if url.lower().endswith(".pdf") and recent(title + " " + url.rsplit("/", 1)[-1])
+    ]
+    for name, url in links:
+        if wanted(url, name) and signature(url) not in seen:
+            seen[signature(url)] = {"url": url.replace(" ", "%20"), "name": name}
     return list(seen.values())
 
 
@@ -231,10 +285,10 @@ def main() -> int:
     existing = {"rows": [], "sources": {}}
     if OUT.exists() and not args.full:
         existing = json.loads(OUT.read_text(encoding="utf-8"))
-    done = set(existing.get("sources", {}).keys())
+    done = {signature(u) for u in existing.get("sources", {})}
 
     session = requests.Session()
-    notices = [n for n in list_notices(session) if n["url"] not in done]
+    notices = [n for n in list_notices(session) if signature(n["url"]) not in done]
     if args.limit:
         notices = notices[: args.limit]
     print(f"{len(notices)} new notices to read", flush=True)

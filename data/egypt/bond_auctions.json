@@ -9,7 +9,7 @@
 "currency": "EGP",
 "rate_note": "weighted average yield of accepted bids, percent per annum; amounts in EGP millions; one row per auction (new issue or reopening) of each bond",
 "updated": "2026-12-15",
-"read_at": "2026-12-14T20:50:38+00:00",
+"read_at": "2026-12-16T00:24:50+00:00",
 "compiled_by": "Afronomics (afronomicsfeed.com)",
 "rows": [
 {
@@ -51,6 +51,26 @@
 "benchmark": "MID Corridor rate",
 "spread": 0.46,
 "source": "https://www.cbe.org.eg/en/auctions/egp-t-bonds-frn/historical-data"
+},
+{
+"kind": "fixed",
+"isin": "EGBGR07431F2",
+"issue_date": "2026-12-15",
+"original_issue_date": null,
+"maturity": "2029-12-15",
+"tenor_years": 3.0,
+"type": "new",
+"offered_egp_m": 20000.0,
+"received_egp_m": 27973.141,
+"accepted_egp_m": 21665.141,
+"bid_cover": 1.29,
+"min_yield": 24.74,
+"max_yield": 24.8,
+"weighted_avg_yield": 24.788,
+"coupon": 24.788,
+"benchmark": null,
+"spread": null,
+"source": "https://www.cbe.org.eg/en/auctions/egp-t-bonds-fixed-coupon/historical-data"
 },
 {
 "kind": "floating",

@@ -86,7 +86,7 @@ export function IpoCalculator({ offers, bill, today }: { offers: Offer[]; bill: 
             </p>
 
             <h3 className="mt-5 text-[14px] font-semibold text-ink">
-              If the price {offer.trading ? `on ${day(offer.trading)}` : "when trading starts"} is
+              {offer.trading && offer.trading < today ? `If the price had opened at (trading began ${day(offer.trading)})` : `If the price ${offer.trading ? `on ${day(offer.trading)}` : "when trading starts"} is`}
             </h3>
             <div className="table-box mt-2 overflow-x-auto" tabIndex={0} role="region" aria-label="Value at different prices (scrolls sideways)">
               <table className="data-table">

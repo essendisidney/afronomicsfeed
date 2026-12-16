@@ -277,19 +277,20 @@ export function foundLoan(
 /* ---------- Money market funds ---------- */
 
 /** A fund as its manager publishes it, with what a saver keeps after 15% withholding tax (`net`). */
-export type FundOption = { name: string; manager: string; url: string; date: string; net: number };
+/** unchangedSince: set when the published yield has not moved for a long while (data/health.json "late"). */
+export type FundOption = { name: string; manager: string; url: string; date: string; net: number; unchangedSince?: string };
 
 export function foundMmf(input: { fund: string; amount: number; funds: FundOption[] }, lang: FoundLang = "en"): FoundResult {
   const own = input.funds.find((f) => f.name === input.fund);
-  const best = [...input.funds].filter((f) => ok(f.net, 0, 100)).sort((a, b) => b.net - a.net)[0];
+  const best = [...input.funds].filter((f) => ok(f.net, 0, 100) && !f.unchangedSince).sort((a, b) => b.net - a.net)[0];
   if (!own || !best || !ok(input.amount, 1, 1e10) || !ok(own.net, 0, 100)) return none("mmf", "kenya", "KES");
   const yearly = Math.round((input.amount * (best.net - own.net)) / 100);
   const mine: FoundSide = { name: own.name, figure: pct(own.net), publisher: own.manager, url: own.url, date: own.date };
   const other: FoundSide = { name: best.name, figure: pct(best.net), publisher: best.manager, url: best.url, date: best.date };
   const mineLine =
     lang === "sw"
-      ? `Mfuko wako, ${own.name}, unakupa ${pct(own.net)} baada ya kodi ya zuio ya 15% (mavuno yaliyochapishwa na ${own.manager}, yalisomwa ${foundDate(own.date, lang)}).`
-      : `Your fund, ${own.name}, keeps ${pct(own.net)} after 15% withholding tax (${own.manager}, published yield read ${foundDate(own.date)}).`;
+      ? `Mfuko wako, ${own.name}, unakupa ${pct(own.net)} baada ya kodi ya zuio ya 15% (mavuno yaliyochapishwa na ${own.manager}, ${own.unchangedSince ? `hayajabadilika tangu ${foundDate(own.unchangedSince, lang)}: ukurasa wao huenda haujasasishwa` : `yalisomwa ${foundDate(own.date, lang)}`}).`
+      : `Your fund, ${own.name}, keeps ${pct(own.net)} after 15% withholding tax (${own.manager}, ${own.unchangedSince ? `published yield unchanged since ${foundDate(own.unchangedSince)}: their page may not be current` : `published yield read ${foundDate(own.date)}`}).`;
   if (best.name === own.name || yearly < 1) {
     return {
       tool: "mmf",

@@ -24,6 +24,12 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 
 import requests
+import socket
+import urllib3.util.connection
+
+# GitHub's runners have no IPv6 route: a manager's site that answers on IPv6 first (Zimele, unread since 1 Oct 2026
+# with "[Errno 101] Network is unreachable") fails there. Every site this reads also answers on IPv4.
+urllib3.util.connection.allowed_gai_family = lambda: socket.AF_INET
 
 sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent))
 from bills_common import ROOT, UA, num  # noqa: E402

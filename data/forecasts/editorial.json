@@ -981,6 +981,30 @@
    "unit": "KES per litre",
    "check_source": "KNBS, The Kenya Consumer Price Index and Inflation Report, January 2027 (knbs.or.ke), Table 3",
    "check_date": "2027-02-08"
+  },
+  {
+   "id": "RC-2026-12-16-ghana-loans-followed-kenya-markup-1",
+   "receipt": "2026-12-16-ghana-loans-followed-kenya-markup",
+   "written_at": "2026-12-16T00:49:24Z",
+   "statement": "Ghana's banks' average lending rate for December 2026 is below 15.00%, after the 3.00-point cut of 18 November",
+   "measure": "Average lending rate, December 2026, Bank of Ghana Summary of Economic and Financial Data, Table 3a",
+   "comparator": "<",
+   "threshold": 15,
+   "unit": "% a year",
+   "check_source": "Bank of Ghana, Summary of Economic and Financial Data (bog.gov.gh), Table 3a, December 2026 column",
+   "check_date": "2027-02-28"
+  },
+  {
+   "id": "RC-2026-12-16-ghana-loans-followed-kenya-markup-2",
+   "receipt": "2026-12-16-ghana-loans-followed-kenya-markup",
+   "written_at": "2026-12-16T00:49:24Z",
+   "statement": "Kenya's banks' average lending rate for December 2026 is still more than 5.00 points above the Central Bank Rate",
+   "measure": "Commercial banks' weighted average lending rate for December 2026 minus the Central Bank Rate in force on 31 December 2026, in percentage points",
+   "comparator": ">",
+   "threshold": 5,
+   "unit": "percentage points",
+   "check_source": "CBK, Commercial banks' weighted average rates (centralbank.go.ke), December 2026 row; CBR from the 9 December 2026 MPC press release",
+   "check_date": "2027-01-31"
   }
  ],
  "outcomes": [],

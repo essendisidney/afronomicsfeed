@@ -13,7 +13,7 @@
    "area": "Money market funds",
    "name": "Madison Money Market Fund",
    "status": "failed",
-   "detail": "not read on the last run: error: ConnectTimeout: ConnectTimeoutError(<HTTPSConnection(host='www.madison.co.ke', port=443) at 0x7dfa510400b0>, 'Connection to www.madison.co.ke timed out. (connect timeout=20)'))",
+   "detail": "not read on the last run: error: ConnectTimeout: ConnectTimeoutError(<HTTPSConnection(host='www.madison.co.ke', port=443) at 0x79f3d19ff5c0>, 'Connection to www.madison.co.ke timed out. (connect timeout=20)'))",
    "latest": null,
    "due_by": null,
    "link": "/rates/kenya/money-market-funds"
@@ -383,7 +383,7 @@
   {
    "name": "African auctions",
    "result": "success",
-   "day": "2026-12-16",
+   "day": "2026-12-17",
    "failures_in_row": 0
   },
   {
@@ -395,13 +395,19 @@
   {
    "name": "Forecast ledger",
    "result": "success",
-   "day": "2026-12-16",
+   "day": "2026-12-17",
    "failures_in_row": 0
   },
   {
    "name": "IndexNow",
    "result": "success",
-   "day": "2026-12-16",
+   "day": "2026-12-17",
+   "failures_in_row": 0
+  },
+  {
+   "name": "Kenya quick check",
+   "result": "success",
+   "day": "2026-12-17",
    "failures_in_row": 0
   },
   {

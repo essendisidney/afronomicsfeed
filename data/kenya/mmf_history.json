@@ -5,6 +5,14 @@
 "rows": [
 {
 "date": "2026-12-17",
+"name": "Zimele Fixed Income Fund (Savings Plan)",
+"manager": "Zimele Asset Management",
+"source": "https://www.zimele.co.ke/",
+"daily_yield": 12.65,
+"effective_annual_yield": 13.41
+},
+{
+"date": "2026-12-17",
 "name": "Kasha Money Market Fund",
 "manager": "Orient Asset Managers",
 "source": "https://www.orientasset.co.ke/",
@@ -20,6 +28,14 @@
 "effective_annual_yield": 10.37,
 "basis": "average for November 2026, net of fees, from the monthly fact sheet",
 "period_end": "2026-11-30"
+},
+{
+"date": "2026-12-17",
+"name": "CIC Money Market Fund",
+"manager": "CIC Asset Management",
+"source": "https://ke.cicinsurancegroup.com/individual-solutions/investment-solutions/?tab=money-market",
+"daily_yield": 8.12,
+"effective_annual_yield": 8.43
 },
 {
 "date": "2026-12-16",

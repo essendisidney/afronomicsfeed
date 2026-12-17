@@ -3,44 +3,17 @@
  "note": "Whether each figure on the site is as fresh as its publisher's own release rhythm says it should be. Written by scripts/data_health.py at the end of each data run.",
  "checked_on": "2026-12-17",
  "summary": {
-  "failed": 4,
-  "late": 7,
+  "failed": 1,
+  "late": 10,
   "gap": 1,
   "ok": 29
  },
  "items": [
   {
    "area": "Money market funds",
-   "name": "CIC Money Market Fund",
-   "status": "failed",
-   "detail": "not read on the last run: pattern not found",
-   "latest": null,
-   "due_by": null,
-   "link": "/rates/kenya/money-market-funds"
-  },
-  {
-   "area": "Money market funds",
    "name": "Madison Money Market Fund",
    "status": "failed",
-   "detail": "not read on the last run: error: ConnectTimeout: ConnectTimeoutError(<HTTPSConnection(host='www.madison.co.ke', port=443) at 0x78a98e73c2f0>, 'Connection to www.madison.co.ke timed out. (connect timeout=20)'))",
-   "latest": null,
-   "due_by": null,
-   "link": "/rates/kenya/money-market-funds"
-  },
-  {
-   "area": "Money market funds",
-   "name": "NCBA Money Market Fund (KES)",
-   "status": "failed",
-   "detail": "not read on the last run: pattern not found",
-   "latest": null,
-   "due_by": null,
-   "link": "/rates/kenya/money-market-funds"
-  },
-  {
-   "area": "Money market funds",
-   "name": "Zimele Fixed Income Fund (Savings Plan)",
-   "status": "failed",
-   "detail": "not read on the last run: error: ConnectTimeout: y ConnectTimeoutError(<HTTPSConnection(host='www.zimele.co.ke', port=443) at 0x78a98e73da90>, 'Connection to www.zimele.co.ke timed out. (connect timeout=20)'))",
+   "detail": "not read on the last run: error: ConnectTimeout: ConnectTimeoutError(<HTTPSConnection(host='www.madison.co.ke', port=443) at 0x7dfa510400b0>, 'Connection to www.madison.co.ke timed out. (connect timeout=20)'))",
    "latest": null,
    "due_by": null,
    "link": "/rates/kenya/money-market-funds"
@@ -83,10 +56,37 @@
   },
   {
    "area": "Money market funds",
+   "name": "CIC Money Market Fund",
+   "status": "late",
+   "detail": "published yield unchanged at 8.43% since 06 Oct: the page may not be current",
+   "latest": "2026-10-06",
+   "due_by": null,
+   "link": "/rates/kenya/money-market-funds"
+  },
+  {
+   "area": "Money market funds",
    "name": "Kasha Money Market Fund",
    "status": "late",
    "detail": "published yield unchanged at 10.35% since 30 Nov: the page may not be current",
    "latest": "2026-11-30",
+   "due_by": null,
+   "link": "/rates/kenya/money-market-funds"
+  },
+  {
+   "area": "Money market funds",
+   "name": "NCBA Money Market Fund (KES)",
+   "status": "late",
+   "detail": "the manager's page was last updated 18 Aug 2026; left out until it is updated",
+   "latest": null,
+   "due_by": null,
+   "link": "/rates/kenya/money-market-funds"
+  },
+  {
+   "area": "Money market funds",
+   "name": "Zimele Fixed Income Fund (Savings Plan)",
+   "status": "late",
+   "detail": "published yield unchanged at 13.41% since 01 Oct: the page may not be current",
+   "latest": "2026-10-01",
    "due_by": null,
    "link": "/rates/kenya/money-market-funds"
   },
@@ -184,9 +184,9 @@
    "area": "Eurobond yields",
    "name": "Nigeria",
    "status": "ok",
-   "detail": "latest prices 14 Dec",
-   "latest": "2026-12-14",
-   "due_by": "2026-12-18",
+   "detail": "latest prices 16 Dec",
+   "latest": "2026-12-16",
+   "due_by": "2026-12-20",
    "link": "/markets/eurobonds"
   },
   {
@@ -202,8 +202,8 @@
    "area": "Policy rates",
    "name": "Egypt",
    "status": "ok",
-   "detail": "20.0% read 16 Dec",
-   "latest": "2026-12-16",
+   "detail": "20.0% read 17 Dec",
+   "latest": "2026-12-17",
    "due_by": null,
    "link": "/rates/policy"
   },
@@ -211,8 +211,8 @@
    "area": "Policy rates",
    "name": "Ghana",
    "status": "ok",
-   "detail": "11.0% read 16 Dec",
-   "latest": "2026-12-16",
+   "detail": "11.0% read 17 Dec",
+   "latest": "2026-12-17",
    "due_by": null,
    "link": "/rates/policy"
   },
@@ -220,8 +220,8 @@
    "area": "Policy rates",
    "name": "Malawi",
    "status": "ok",
-   "detail": "24.0% read 16 Dec",
-   "latest": "2026-12-16",
+   "detail": "24.0% read 17 Dec",
+   "latest": "2026-12-17",
    "due_by": null,
    "link": "/rates/policy"
   },
@@ -229,8 +229,8 @@
    "area": "Policy rates",
    "name": "Nigeria",
    "status": "ok",
-   "detail": "23.0% read 16 Dec",
-   "latest": "2026-12-16",
+   "detail": "23.0% read 17 Dec",
+   "latest": "2026-12-17",
    "due_by": null,
    "link": "/rates/policy"
   },
@@ -238,8 +238,8 @@
    "area": "Policy rates",
    "name": "South Africa",
    "status": "ok",
-   "detail": "7.25% read 16 Dec",
-   "latest": "2026-12-16",
+   "detail": "7.25% read 17 Dec",
+   "latest": "2026-12-17",
    "due_by": null,
    "link": "/rates/policy"
   },
@@ -247,8 +247,8 @@
    "area": "Policy rates",
    "name": "Tanzania",
    "status": "ok",
-   "detail": "6.25% read 16 Dec",
-   "latest": "2026-12-16",
+   "detail": "6.25% read 17 Dec",
+   "latest": "2026-12-17",
    "due_by": null,
    "link": "/rates/policy"
   },
@@ -256,8 +256,8 @@
    "area": "Policy rates",
    "name": "Zambia",
    "status": "ok",
-   "detail": "10.75% read 16 Dec",
-   "latest": "2026-12-16",
+   "detail": "10.75% read 17 Dec",
+   "latest": "2026-12-17",
    "due_by": null,
    "link": "/rates/policy"
   },
@@ -389,25 +389,13 @@
   {
    "name": "Calls ledger",
    "result": "success",
-   "day": "2026-12-16",
-   "failures_in_row": 0
-  },
-  {
-   "name": "Documents",
-   "result": "success",
-   "day": "2026-12-14",
+   "day": "2026-12-17",
    "failures_in_row": 0
   },
   {
    "name": "Forecast ledger",
    "result": "success",
    "day": "2026-12-16",
-   "failures_in_row": 0
-  },
-  {
-   "name": "Index release",
-   "result": "success",
-   "day": "2026-12-14",
    "failures_in_row": 0
   },
   {
@@ -419,19 +407,19 @@
   {
    "name": "Morning note",
    "result": "success",
-   "day": "2026-12-16",
+   "day": "2026-12-17",
    "failures_in_row": 0
   },
   {
    "name": "Probe",
    "result": "success",
-   "day": "2026-12-16",
+   "day": "2026-12-17",
    "failures_in_row": 0
   },
   {
    "name": "Reader tests",
    "result": "success",
-   "day": "2026-12-16",
+   "day": "2026-12-17",
    "failures_in_row": 0
   },
   {
@@ -443,13 +431,7 @@
   {
    "name": "Site QA",
    "result": "success",
-   "day": "2026-12-16",
-   "failures_in_row": 0
-  },
-  {
-   "name": "Weekly edition snapshot",
-   "result": "success",
-   "day": "2026-12-14",
+   "day": "2026-12-17",
    "failures_in_row": 0
   }
  ]

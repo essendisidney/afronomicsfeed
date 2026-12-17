@@ -1005,6 +1005,42 @@
    "unit": "percentage points",
    "check_source": "CBK, Commercial banks' weighted average rates (centralbank.go.ke), December 2026 row; CBR from the 9 December 2026 MPC press release",
    "check_date": "2027-01-31"
+  },
+  {
+   "id": "RC-2026-12-17-tanzania-bills-third-of-ask-1",
+   "receipt": "2026-12-17-tanzania-bills-third-of-ask",
+   "written_at": "2026-12-17T00:44:17Z",
+   "statement": "At the Bank of Tanzania's next Treasury bill auction after 16 December 2026, total bids are again less than the total amount offered",
+   "measure": "Sum of 'Amount Tendered' divided by sum of 'Amount Offered' across all tenors, first Treasury bill auction held after 16 December 2026, in percent",
+   "comparator": "<",
+   "threshold": 100,
+   "unit": "% of amount offered",
+   "check_source": "Bank of Tanzania, Treasury Bills Auction Results (bot.go.tz/TBills), auction summary of the first auction after No. 1212",
+   "check_date": "2027-01-31"
+  },
+  {
+   "id": "RC-2026-12-17-tanzania-bills-third-of-ask-2",
+   "receipt": "2026-12-17-tanzania-bills-third-of-ask",
+   "written_at": "2026-12-17T00:44:17Z",
+   "statement": "The one-year bill's weighted average yield at the first Treasury bill auction of January 2027 is above 6.66%, its level of 2 December 2026",
+   "measure": "364-day 'Weighted Average Yield', first Bank of Tanzania Treasury bill auction held in January 2027",
+   "comparator": ">",
+   "threshold": 6.66,
+   "unit": "% a year",
+   "check_source": "Bank of Tanzania, Treasury Bills Auction Results (bot.go.tz/TBills), first January 2027 auction summary",
+   "check_date": "2027-01-31"
+  },
+  {
+   "id": "RC-2026-12-17-tanzania-bills-third-of-ask-3",
+   "receipt": "2026-12-17-tanzania-bills-third-of-ask",
+   "written_at": "2026-12-17T00:44:17Z",
+   "statement": "The 182-day bill's weighted average yield at the first Treasury bill auction of January 2027 is above the 6.25% Central Bank Rate",
+   "measure": "182-day 'Weighted Average Yield', first Bank of Tanzania Treasury bill auction held in January 2027",
+   "comparator": ">",
+   "threshold": 6.25,
+   "unit": "% a year",
+   "check_source": "Bank of Tanzania, Treasury Bills Auction Results (bot.go.tz/TBills), first January 2027 auction summary",
+   "check_date": "2027-01-31"
   }
  ],
  "outcomes": [],

@@ -65,8 +65,8 @@ followUps:
   - { date: "2027-01-31", what: "Bid cover and the 182-day and 364-day rates at the first Treasury bill auctions after 16 December, against the three calls" }
 tiles:
   - label: "Bids at Tanzania's Treasury bill auction of 16 December 2026, against the amount offered"
-    value: "TZS 162.5bn of TZS 488.7bn"
-    note: "33.25%; every one of the 36 bids was accepted"
+    value: "TZS 162.5bn"
+    note: "Of TZS 488.7bn offered: 33.25%. Every one of the 36 bids was accepted"
     source: "Bank of Tanzania, Treasury Bill Auction Summary, Auction No. 1212 (16 December 2026)"
   - label: "Lowest accepted one-year bid, as a yield"
     value: "9.00%"

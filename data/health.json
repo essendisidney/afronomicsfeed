@@ -1,7 +1,7 @@
 {
  "dataset": "Afronomics data health",
  "note": "Whether each figure on the site is as fresh as its publisher's own release rhythm says it should be. Written by scripts/data_health.py at the end of each data run.",
- "checked_on": "2026-12-17",
+ "checked_on": "2026-12-18",
  "summary": {
   "failed": 1,
   "late": 10,
@@ -13,7 +13,7 @@
    "area": "Money market funds",
    "name": "Madison Money Market Fund",
    "status": "failed",
-   "detail": "not read on the last run: error: ConnectTimeout: ConnectTimeoutError(<HTTPSConnection(host='www.madison.co.ke', port=443) at 0x79f3d19ff5c0>, 'Connection to www.madison.co.ke timed out. (connect timeout=20)'))",
+   "detail": "not read on the last run: error: ConnectTimeout: ConnectTimeoutError(<HTTPSConnection(host='www.madison.co.ke', port=443) at 0x7eb76f4f7ec0>, 'Connection to www.madison.co.ke timed out. (connect timeout=20)'))",
    "latest": null,
    "due_by": null,
    "link": "/rates/kenya/money-market-funds"

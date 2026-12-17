@@ -30,6 +30,12 @@
       "page": "/prices",
       "match": "best money market fund Kenya",
       "reason": "The same rate-card sponsor line as /advertise, shown in the price guide: a quoted search query, not a claim that any fund is best."
+    },
+    {
+      "check": "copy",
+      "page": "/weekly/listed-bank-results-week-checklist",
+      "match": "guaranteed",
+      "reason": "Lists the words this series will not use (\"Words we will not use in this series: buy, sell, hold, overweight, price target, guaranteed\"); it is the opposite of a claim. The example in docs/qa.md, missing from this file."
     }
   ]
 }

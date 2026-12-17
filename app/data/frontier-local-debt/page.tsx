@@ -136,9 +136,11 @@ export default function FrontierLocalDebtPage() {
             note="Read from each issuer's own notice and linked to it. Rates as each publisher measures them: weighted average, cut-off or marginal (see the API notes). Information, not advice."
           />
           <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {snaps.map((snap) => (
-              <BondMarketCard key={snap.market.slug} snap={snap} label={snap.market.slug === "waemu" ? "WAEMU (8 markets)" : undefined} />
-            ))}
+            {snaps.map((snap, index) => {
+              const last = index === snaps.length - 1;
+              const lone = last ? { sm: snaps.length % 2 === 1, lg: snaps.length % 3 === 1 } : undefined;
+              return <BondMarketCard key={snap.market.slug} snap={snap} lone={lone} label={snap.market.slug === "waemu" ? "WAEMU (8 markets)" : undefined} />;
+            })}
           </div>
         </section>
       ) : null}

@@ -2,7 +2,8 @@ import type { BondSnapshot } from "@/lib/data/sovereign-bonds";
 import { FullHistoryLink } from "./FullHistoryLink";
 
 const longDate = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
-const monthLabel = (ym: string) => new Date(`${ym}-15T12:00:00Z`).toLocaleDateString("en-GB", { month: "short", year: "2-digit", timeZone: "UTC" });
+// "Jan 2025", not "Jan 25": with two digits the year read as a day of the month beside a rate.
+const monthLabel = (ym: string) => new Date(`${ym}-15T12:00:00Z`).toLocaleDateString("en-GB", { month: "short", year: "numeric", timeZone: "UTC" });
 const pct = (v: number) => `${v.toFixed(2)}%`;
 const tenor = (y: number | null) => (y === null ? "—" : y < 1 ? `${Math.round(y * 12)}m` : `${Number.isInteger(y) ? y : y.toFixed(1)}y`);
 
@@ -51,58 +52,69 @@ function Trend({ points }: { points: { month: string; rate: number }[] }) {
   );
 }
 
-/** One market's newest bond auction and its two-year trend, for the institutional product page. */
-export function BondMarketCard({ snap, label }: { snap: BondSnapshot; label?: string }) {
+/**
+ * One market's newest bond auction and its two-year trend, for the institutional product page.
+ * `lone` is a last card alone on its grid row (seven markets: one under two full rows of three, or under three rows of
+ * two): it spans the row, with the results on the left and the trend and links on the right, instead of leaving empty
+ * columns beside it (the same rule as /markets/bonds). The grid sets the span; this only lays the card out.
+ */
+export function BondMarketCard({ snap, label, lone }: { snap: BondSnapshot; label?: string; lone?: { sm: boolean; lg: boolean } }) {
   const { market, latest, latestDate } = snap;
   const showIssue = latest.some((r) => r.issue && market.slug === "waemu");
+  const span = lone ? `${lone.sm ? "sm:col-span-2" : ""} ${lone.lg ? "lg:col-span-3" : lone.sm ? "lg:col-span-1" : ""}` : "";
+  const split = lone ? `${lone.sm ? "sm:grid sm:grid-cols-2 sm:gap-x-8" : ""} ${lone.lg ? "lg:grid lg:grid-cols-2 lg:gap-x-8" : lone.sm ? "lg:flex" : ""}` : "";
   return (
-    <article className="flex flex-col rounded-xl border border-rule bg-paper-2 px-4 py-4">
-      <header className="flex items-baseline justify-between gap-3">
-        <h3 className="font-serif text-lg text-ink">{label ?? market.country}</h3>
-        <span className="shrink-0 text-[11px] text-muted">{market.currency}</span>
-      </header>
-      <p className="text-[12px] text-ink-soft">
-        {market.dateKind === "settlement" ? "Latest issue, settling" : "Latest auction"} {longDate(latestDate)} · {snap.results.toLocaleString("en-US")} results since {new Date(`${snap.since}T12:00:00Z`).getUTCFullYear()}
-      </p>
-      <table className="mt-3 w-full text-[13px]">
-        <thead>
-          <tr className="text-left text-[11px] text-muted">
-            {showIssue ? <th className="pb-1 font-normal">Issuer</th> : null}
-            <th className="pb-1 font-normal">Tenor</th>
-            <th className="pb-1 text-right font-normal">Rate</th>
-            <th className="pb-1 text-right font-normal">Bid cover</th>
-          </tr>
-        </thead>
-        <tbody>
-          {latest.map((r, i) => (
-            <tr key={`${r.isin ?? r.issue ?? ""}-${r.tenor_years}-${i}`} className="border-t border-rule">
-              {showIssue ? <td className="py-1 text-ink-soft">{r.issue}</td> : null}
-              <td className="py-1 text-ink">{tenor(r.tenor_years)}</td>
-              <td className="py-1 text-right font-mono text-ink">{pct(r.rate)}</td>
-              <td className="py-1 text-right font-mono text-ink-soft">{r.bid_cover ? `${r.bid_cover.toFixed(2)}×` : "—"}</td>
+    <article className={`flex flex-col rounded-xl border border-rule bg-paper-2 px-4 py-4 ${span} ${split}`}>
+      <div>
+        <header className="flex items-baseline justify-between gap-3">
+          <h3 className="font-serif text-lg text-ink">{label ?? market.country}</h3>
+          <span className="shrink-0 text-[11px] text-muted">{market.currency}</span>
+        </header>
+        <p className="text-[12px] text-ink-soft">
+          {market.dateKind === "settlement" ? "Latest issue, settling" : "Latest auction"} {longDate(latestDate)} · {snap.results.toLocaleString("en-US")} results since {new Date(`${snap.since}T12:00:00Z`).getUTCFullYear()}
+        </p>
+        <table className="mt-3 w-full text-[13px]">
+          <thead>
+            <tr className="text-left text-[11px] text-muted">
+              {showIssue ? <th className="pb-1 font-normal">Issuer</th> : null}
+              <th className="pb-1 font-normal">Tenor</th>
+              <th className="pb-1 text-right font-normal">Rate</th>
+              <th className="pb-1 text-right font-normal">Bid cover</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
-      <Trend points={snap.monthly} />
-      {/* Links on one row (44px tall on a phone), then the publisher and the free-tier note as one quiet line. */}
-      <p className="mt-auto flex flex-wrap items-center gap-x-4 pt-3 text-[13px] [&_a]:inline-flex [&_a]:min-h-11 [&_a]:min-w-6 [&_a]:items-center sm:[&_a]:min-h-7">
-        {latest[0]?.source ? (
-          <a href={latest[0].source} target="_blank" rel="noopener noreferrer" className="text-forest underline underline-offset-2">
-            Source notice
+          </thead>
+          <tbody>
+            {latest.map((r, i) => (
+              <tr key={`${r.isin ?? r.issue ?? ""}-${r.tenor_years}-${i}`} className="border-t border-rule">
+                {showIssue ? <td className="py-1 text-ink-soft">{r.issue}</td> : null}
+                <td className="py-1 text-ink">{tenor(r.tenor_years)}</td>
+                <td className="py-1 text-right font-mono text-ink">{pct(r.rate)}</td>
+                <td className="py-1 text-right font-mono text-ink-soft">{r.bid_cover ? `${r.bid_cover.toFixed(2)}×` : "—"}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div className="flex flex-1 flex-col">
+        <Trend points={snap.monthly} />
+        {/* Links on one row (44px tall on a phone), then the publisher and the free-tier note as one quiet line. */}
+        <p className="mt-auto flex flex-wrap items-center gap-x-4 pt-3 text-[13px] [&_a]:inline-flex [&_a]:min-h-11 [&_a]:min-w-6 [&_a]:items-center sm:[&_a]:min-h-7">
+          {latest[0]?.source ? (
+            <a href={latest[0].source} target="_blank" rel="noopener noreferrer" className="text-forest underline underline-offset-2">
+              Source notice
+            </a>
+          ) : null}
+          <a href={`/api/data/bonds/${market.slug}`} title="Latest 12 months free" className="text-forest underline underline-offset-2">
+            CSV
           </a>
-        ) : null}
-        <a href={`/api/data/bonds/${market.slug}`} title="Latest 12 months free" className="text-forest underline underline-offset-2">
-          CSV
-        </a>
-        <a href={`/api/v1/bonds/${market.slug}`} title="Latest 12 months free; full history with a key" className="text-forest underline underline-offset-2">
-          API
-        </a>
-        <FullHistoryLink csv={`/api/data/bonds/${market.slug}`} />
-      </p>
-      <p className="mt-1 text-[12px] leading-5 text-muted">
-        {market.publisher}. CSV and API: latest 12 months free.
-      </p>
+          <a href={`/api/v1/bonds/${market.slug}`} title="Latest 12 months free; full history with a key" className="text-forest underline underline-offset-2">
+            API
+          </a>
+          <FullHistoryLink csv={`/api/data/bonds/${market.slug}`} />
+        </p>
+        <p className="mt-1 text-[12px] leading-5 text-muted">
+          {market.publisher}. CSV and API: latest 12 months free.
+        </p>
+      </div>
     </article>
   );
 }

@@ -681,3 +681,117 @@ contradiction above.
 Checks: `npx tsc --noEmit -p .`, `npx eslint` on changed files, `python3 -m pytest -q tests/site`, `next build`,
 `scripts/site-qa.mjs` PASS on the 106 pages × 4 variants of this pass and on the usual list (`tests/site/pages.json`),
 both with `--skip-links '^/api/data/'` because this sandbox has no internet.
+
+# Weekly pass 7: 17 December 2026 (ISO week 51, slice s–z)
+
+**Scope.** (a) Header, phone menu and tab bar, footer, Today, `/pricing` (with the pilot form), the pilot path
+(`/data/frontier-local-debt#pilot`, `/thank-you`), `/data/frontier-local-debt`, `/markets/bonds`, `/for-institutions`.
+(b) Pages changed in the last 7 days. `main` was squashed again on 12 Dec (`5a93fb4`, 1,313 files), so the week was
+read from the later commits: the Investment Committee Pack offer on the Kenya auction pages (`PackOffer`, #353) and
+`/markets/kenya-tbills`, `/markets/kenya-bonds` and their dated pages; `/markets/ipo-calculator` (closed offers marked
+closed); `/status` (DataTable cards); the fund tools behind `/rates/kenya*` and `/rates/remittances` (a fund whose yield
+has stopped moving is never "the best option"); Today's board; the five new Receipts (13–17 Dec), `/pulse` and four
+pulses, the Mozambique brief, `/morning`, `/weekly`, `/markets/tbills/{tanzania,mozambique}`, `/markets/eurobonds`
+(CBK redesign reader). (c) Slice s–z (week 51 mod 4 = 3): every sitemap page whose first segment starts s–z —
+`/status`, `/stories`, `/subscribe`, `/sw`, `/tools`, `/topics` and its nine topics, `/trust`, `/weekly` and
+`/weekly/listed-bank-results-week-checklist`, `/widgets` (19 pages; `/search` and `/thank-you` reviewed too). 53 pages in
+the pass list, at 390px and 1280px, light and dark, on a production build (`SUPABASE_URL` pointed at a dead port,
+`NODE_USE_ENV_PROXY=1`). (d) The latest Site QA run on `main` (run 49982686549, 17 Dec 05:19 UTC, on `f2c5f61`)
+**failed in `next build`**, before the QA step: "Failed to build /countries/[slug]/page: /countries/algeria after 3
+attempts" (each attempt over Next's 60-second page limit; `/markets/borrowing-costs` and `/weekly` also needed retries).
+It uploaded no artifact. The run before it (49944086070, 00:43 UTC) failed QA with one overflow (the Receipt tile at
+390px, fixed in #358) and the one on 16 Dec (49686981820) with one axe finding; both artifacts are on GitHub but the
+artifact store answers 403 from this sandbox, so the failures were read from the job logs.
+
+Screenshots: session scratchpad, `…/scratchpad/uiux-w51/` (`before-<page>-<width>[-dark].png` and the matching
+`after-…`; `before-menu-*` / `after-menu-*`).
+
+## Baseline
+
+| Check | Before | After |
+| --- | --- | --- |
+| Site QA on `main` (CI) | **FAIL**: `next build` timed out on `/countries/algeria` (slow World Bank reads, 2 × 15–20s per read) | each read in a build capped at one 9s try (was up to 2 × 20s); the stall cannot be reproduced here, where the proxy refuses at once |
+| Site QA, usual list (84 pages × 4 variants, 1,107 links) | PASS | PASS |
+| Site QA, slice and this week's pages (53 × 4, 499 links) | **FAIL, 3**: 1 copy (`/weekly/listed-bank-results-week-checklist` "guaranteed"), 2 console (`/widgets` embeds, sandbox only) | 2 console (`/widgets`, sandbox only); PASS without `/widgets` |
+| Menu and footer links to the Investment Committee Pack (`/pack`, the lead product, D-035) | 0 and 0 | 1 and 1 |
+| Kenya bill history chart at 390px | axis labels drawn at about 4px, end labels overlapping | 10–11px, drawn at the phone's width |
+| Tap targets under 44px on dated Kenya auction pages (390px, own scan) | 6 (bills), 9 (bonds) | 4, 7 (the rest inline text links) |
+| `/status` "Detail" for a publisher that timed out | raw Python error, about 230 characters | "madison.co.ke did not answer in time" |
+
+## Findings, ranked (trust and conversion first)
+
+1. **The QA gate on `main` was red because the build died on a slow publisher.** Every upstream read in a build could
+   take 15–20 seconds twice (`lib/data/fetcher.ts`), and a country page makes several; when the World Bank stalled,
+   `/countries/algeria` passed Next's 60-second limit three times and the whole build, so the deploy check, failed.
+   *Fixed:* during `next build` (`NEXT_PHASE`) each read gets one try of 9 seconds; a page built without the data shows
+   its fallback and is regenerated within its revalidate window. Live renders keep their own timeouts and retries. 9s
+   rather than 8s so `series.ts` still treats a slow failure as "publisher down" and does not fan out.
+2. **The lead product had no way in from the site's navigation.** D-035 made the Investment Committee Pack the lead
+   product and #353 notes `/pack` had 0 visitor-days in 30 days, yet neither the menu's institutional block (Overview,
+   Pricing, Data API, "Watch pack sample") nor the footer's "For institutions" column linked to it. *Fixed:* "Committee
+   pack" in both (`components/layout/Header.tsx`, `lib/site.ts`); the menu's fourth slot was the SACCO Watch pack
+   sample, which `/for-institutions` still links.
+3. **`/status` showed raw stack text** to the risk and data teams it is written for (`/trust` sends them there):
+   "not read on the last run: error: ConnectTimeout: ConnectTimeoutError(<HTTPSConnection(host='www.madison.co.ke',
+   port=443) at 0x78a98e73c2f0>, …)" and "pattern not found". *Fixed:* `plainDetail` (`lib/data/health.ts`) says it in
+   words ("madison.co.ke did not answer in time", "the figure was not found where it usually is on the publisher's
+   page"); the desk keeps the raw text (`HealthList raw`).
+4. **History charts were unreadable on a phone.** `LineChart` drew at 820 units and scaled down, so at 390px the axis
+   labels were about 4px and the three end labels ("364d 8.98%…") overlapped (`/markets/kenya-tbills`,
+   `/markets/tbills/<market>`, `/markets/bill-index`, `/rates/kenya`, `/rates/kenya/money-market-funds`). *Fixed:*
+   under 640px the chart is drawn at the measured width, 240px tall (set in CSS, so measuring shifts nothing), with
+   fewer year labels; from 640px it is unchanged.
+5. **The page feedback question broke on every market and data page at 390px.** "Did you find what you were looking
+   for? [Yes]" then "[Not quite]" alone on the next line, in square off-kit buttons; the follow-up field and select had
+   no label and a 36px Send. *Fixed* (`components/ui/PageFeedback.tsx`): the question above two kit chips, kit fields
+   (44px on phones, labelled) and a kit button.
+6. **Dated bill auction pages spoke ISO.** "← Auction of 2026-11-30" and a breadcrumb "2026-12-07" under a headline
+   that says "7 December 2026"; the links were 17px tall. *Fixed* (`AuctionNav`, both dated bill templates): "←
+   Previous auction, 30 Nov 2026", "Next auction, … →" as on the bond pages, breadcrumb "7 Dec 2026", 44px on phones.
+   The bond auction pages' row of the same links is 44px on phones too.
+7. **`/data/frontier-local-debt` at desktop left WAEMU alone under two full rows**, two empty columns beside it (the
+   problem pass 5 fixed on `/markets/bonds`). *Fixed:* a lone last card spans the row, results on the left, trend and
+   links on the right. The card trend labels read "Jan 2025 27.13%", not "Jan 25 27.13%" (left open since pass 5).
+8. **A copy rule failure in the slice:** `/weekly/listed-bank-results-week-checklist` lists the words the series will
+   not use, "guaranteed" among them. The allowlist entry `docs/qa.md` quotes for exactly this page was missing from
+   `tests/site/allowlist.json`; *added* with its reason.
+
+## Left, and why
+
+- **`/widgets` console errors in this sandbox.** The FX and headlines widget previews answer 503 because their
+  publishers (`open.er-api.com`, the wire feeds) are unreachable here; the route serves a styled "updating" note with
+  a 503 on purpose. On CI, with internet, the page is expected to pass; if it does not, the 503 should become a 200.
+- **Two sales asides back to back above the Kenya bill and bond rates on a phone** (the Committee Pack line from #353,
+  then the PilotOffer line), after the CSV tile and Excel link: about 250px of offers before the first rate. #353 is a
+  measured money-sprint experiment (`pricing_cta_click` with `,pack` / `,pilot`); moving it now would confound the
+  count. Revisit with its numbers.
+- **Today's institutional band says "Kenyan institutions from KES 16,000"** (the local Analyst tier) while the pack it
+  mentions starts at KES 12,000 on the rate card. Both true; which price leads is the founder's call.
+- **`/data/frontier-local-debt` repeats "Full history: free 30-day pilot" on all seven cards**, under a pilot tile in
+  the page head and the form at the foot. Conversion copy; left for the founder with finding 2 of pass 5 as precedent.
+- **Data freshness visible on the shared pages:** `/status` lists 11 figures late or not read, including Kenya bills
+  (latest value date 7 Dec), Kenya bonds (23 Nov), WAEMU (11 Nov, after UMOA-Titres' redesign) and four money market
+  funds. The readers were rewritten this week (CBK and UMOA-Titres redesigns); the pages say so honestly, nothing to
+  change in the UI.
+- **`/pricing` still shows the pack only in the small print** under Reader plans; the institutional ladder is the USD
+  API. A KES pack row on `/pricing` is a pricing-page structure decision.
+- **Receipt chart actions wrap "Share" onto a line of its own at 390px** (Download PNG, Download CSV, Embed, Share).
+  Cosmetic.
+- **Topic chips are 36px on phones** (`/topics/*`, `/weekly`, `/stories`, briefs) against the kit's 44px `chipClass`; set
+  deliberately in pass 3 as card metadata, not CTAs, and QA does not count them.
+- Carried over: `/pricing` hero lede length; Nigeria's two "5y" and Egypt's two "1.5y" rows without issue codes; USD
+  approximations from two sources; breadcrumb height; `/pricing` Institutions/Readers switch; welcome email "every
+  weekday at 7:00"; "Within minutes" alert promises; personal-email pilot label; "five minutes on 54 economies";
+  JPMorgan "new" index; launch rates "during 2026" (two weeks left); Today's Companies & IPOs led by October items.
+
+## Changed in code
+
+`lib/data/fetcher.ts`, `lib/data/health.ts`, `lib/site.ts`, `components/layout/Header.tsx`,
+`components/ui/PageFeedback.tsx`, `components/data/{LineChart,BondMarketCard,HealthList,AuctionStory}.tsx`,
+`components/bonds/BondAuctionView.tsx`, `app/data/frontier-local-debt/page.tsx`,
+`app/markets/kenya-tbills/[date]/page.tsx`, `app/markets/tbills/[country]/[date]/page.tsx`, `app/desk/OpsPanels.tsx`,
+`tests/site/allowlist.json`. No prices, figures or claims changed.
+
+Checks: `npx tsc --noEmit -p .`, `npx eslint` on changed files, `python3 -m pytest -q tests/site` (308 passed, 13
+skipped), `next build` (1,988 pages), `scripts/site-qa.mjs` PASS on the usual list (84 × 4) and on this pass's 53
+pages except the two sandbox-only `/widgets` console errors (52 × 4 PASS), all with `--skip-links '^/api/data/'`.

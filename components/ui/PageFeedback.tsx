@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { buttonClass, chipClass } from "./Button";
 import { INSTITUTIONAL_PATHS } from "./MicroSurvey";
 
 const roles = [
@@ -17,7 +18,11 @@ const roles = [
   { value: "other", label: "Other" },
 ];
 
-/** "Did you find what you were looking for?" — one tap, optional detail. Stored anonymously. */
+/**
+ * "Did you find what you were looking for?" — one tap, optional detail. Stored anonymously. Kit chips and button: the
+ * question above the two answers on a phone, so "Not quite" never wraps onto a line of its own (it did at 390px on
+ * every market and data page until 17 Dec 2026), and the fields are 44px tall on a phone like every other form.
+ */
 export function PageFeedback() {
   const path = usePathname();
   const [found, setFound] = useState<boolean | null>(null);
@@ -44,25 +49,27 @@ export function PageFeedback() {
   return (
     <section className="mt-12 border-t border-rule pt-4 text-sm" aria-label="Page feedback">
       {state === "ask" ? (
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3">
           <span className="text-ink-soft">Did you find what you were looking for?</span>
-          {[
-            { label: "Yes", value: true },
-            { label: "Not quite", value: false },
-          ].map((option) => (
-            <button
-              key={option.label}
-              type="button"
-              onClick={() => {
-                setFound(option.value);
-                void send({ found: option.value });
-                setState("detail");
-              }}
-              className="inline-flex min-h-11 items-center border border-rule px-3 py-1 font-medium text-[12.5px] sm:min-h-0 text-ink hover:border-gold"
-            >
-              {option.label}
-            </button>
-          ))}
+          <span className="flex gap-2">
+            {[
+              { label: "Yes", value: true },
+              { label: "Not quite", value: false },
+            ].map((option) => (
+              <button
+                key={option.label}
+                type="button"
+                onClick={() => {
+                  setFound(option.value);
+                  void send({ found: option.value });
+                  setState("detail");
+                }}
+                className={chipClass({ className: "text-ink" })}
+              >
+                {option.label}
+              </button>
+            ))}
+          </span>
         </div>
       ) : (
         <form
@@ -78,16 +85,22 @@ export function PageFeedback() {
             onChange={(event) => setText(event.target.value)}
             maxLength={600}
             placeholder={found ? "What will you use it for? (optional)" : "What were you looking for?"}
-            className="border border-rule bg-paper px-3 py-2 text-sm text-ink placeholder:text-muted"
+            aria-label={found ? "What will you use it for? (optional)" : "What were you looking for?"}
+            className="min-h-11 rounded-xl border border-rule bg-paper px-3 py-2 text-sm text-ink placeholder:text-muted sm:min-h-10"
           />
-          <select value={role} onChange={(event) => setRole(event.target.value)} className="border border-rule bg-paper px-3 py-2 text-sm text-ink">
+          <select
+            value={role}
+            onChange={(event) => setRole(event.target.value)}
+            aria-label="Where you work (optional)"
+            className="min-h-11 rounded-xl border border-rule bg-paper px-3 py-2 text-sm text-ink sm:min-h-10"
+          >
             {roles.map((r) => (
               <option key={r.value} value={r.value}>
                 {r.label}
               </option>
             ))}
           </select>
-          <button type="submit" className="rounded-full bg-forest px-4 py-2 text-[14px] font-semibold text-paper hover:bg-forest-deep">
+          <button type="submit" className={buttonClass({ size: "sm" })}>
             Send
           </button>
         </form>

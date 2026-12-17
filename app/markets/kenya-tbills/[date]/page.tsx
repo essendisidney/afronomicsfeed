@@ -9,6 +9,7 @@ import { SectionTitle, SourceLine } from "@/components/data/parts";
 import { allTbillWeeks, fmtDate, tbillStory } from "@/lib/data/auction-stories";
 import { tenorLabel } from "@/lib/data/kenya-tbills";
 import { fitDescription, fitTitle } from "@/lib/seo";
+import { formatDate } from "@/lib/format";
 import { site } from "@/lib/site";
 import { TableScroll } from "@/components/ui/DataTable";
 
@@ -55,7 +56,7 @@ export default async function TbillAuctionPage({ params }: Props) {
 
   return (
     <PageShell
-      crumbs={[{ href: "/", label: "Home" }, { href: "/markets/kenya-tbills", label: "Kenya T-bills" }, { label: week.date }]}
+      crumbs={[{ href: "/", label: "Home" }, { href: "/markets/kenya-tbills", label: "Kenya T-bills" }, { label: formatDate(week.date) }]}
       kicker={`Kenya Treasury bills · auction of ${fmtDate(week.date)}`}
       title={story.headline}
     >

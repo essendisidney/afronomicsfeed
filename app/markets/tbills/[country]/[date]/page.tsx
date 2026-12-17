@@ -11,6 +11,7 @@ import { PlainMeaning } from "@/components/data/PlainMeaning";
 import { fmtDate, marketDates, marketStory } from "@/lib/data/market-stories";
 import { billMarkets } from "@/lib/data/sovereign-bills";
 import { fitDescription, fitTitle } from "@/lib/seo";
+import { formatDate } from "@/lib/format";
 import { site } from "@/lib/site";
 import { TableScroll } from "@/components/ui/DataTable";
 
@@ -58,7 +59,7 @@ export default async function MarketAuctionPage({ params }: Props) {
 
   return (
     <PageShell
-      crumbs={[{ href: "/", label: "Home" }, { href: "/markets/tbills", label: "T-bill monitor" }, { href: market.href, label: market.country }, { label: week.date }]}
+      crumbs={[{ href: "/", label: "Home" }, { href: "/markets/tbills", label: "T-bill monitor" }, { href: market.href, label: market.country }, { label: formatDate(week.date) }]}
       kicker={`${market.country} Treasury bills · auction of ${fmtDate(week.date)}`}
       title={story.headline}
     >

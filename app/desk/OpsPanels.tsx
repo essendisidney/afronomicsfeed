@@ -43,7 +43,7 @@ export function HealthPanel({ health, latency, freshness }: { health: Health | n
       ) : null}
       {attention.length ? (
         <div className="mt-4">
-          <HealthList items={attention} label="Figures late or not read" />
+          <HealthList raw items={attention} label="Figures late or not read" />
         </div>
       ) : null}
       {health?.workflows?.some((w) => w.failures_in_row) ? (

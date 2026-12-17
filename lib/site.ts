@@ -217,6 +217,7 @@ export const footerColumns = [
     title: "For institutions",
     links: [
       { href: "/for-institutions", label: "Overview" },
+      { href: "/pack", label: "Committee pack" },
       { href: "/data/frontier-local-debt", label: "Local debt data" },
       { href: "/data/frontier-local-debt/monitor", label: "Debt Monitor" },
       { href: "/data-api", label: "Data API" },

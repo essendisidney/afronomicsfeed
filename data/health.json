@@ -1,19 +1,28 @@
 {
  "dataset": "Afronomics data health",
  "note": "Whether each figure on the site is as fresh as its publisher's own release rhythm says it should be. Written by scripts/data_health.py at the end of each data run.",
- "checked_on": "2026-12-18",
+ "checked_on": "2026-12-19",
  "summary": {
-  "failed": 1,
+  "failed": 2,
   "late": 10,
   "gap": 1,
-  "ok": 29
+  "ok": 28
  },
  "items": [
   {
    "area": "Money market funds",
    "name": "Madison Money Market Fund",
    "status": "failed",
-   "detail": "not read on the last run: error: ConnectTimeout: ConnectTimeoutError(<HTTPSConnection(host='www.madison.co.ke', port=443) at 0x7fc04323c0b0>, 'Connection to www.madison.co.ke timed out. (connect timeout=20)'))",
+   "detail": "not read on the last run: error: ConnectTimeout: ConnectTimeoutError(<HTTPSConnection(host='www.madison.co.ke', port=443) at 0x7f0e908400b0>, 'Connection to www.madison.co.ke timed out. (connect timeout=20)'))",
+   "latest": null,
+   "due_by": null,
+   "link": "/rates/kenya/money-market-funds"
+  },
+  {
+   "area": "Money market funds",
+   "name": "Zimele Fixed Income Fund (Savings Plan)",
+   "status": "failed",
+   "detail": "not read on the last run: error: ConnectTimeout: y ConnectTimeoutError(<HTTPSConnection(host='www.zimele.co.ke', port=443) at 0x7f0e90841f10>, 'Connection to www.zimele.co.ke timed out. (connect timeout=20)'))",
    "latest": null,
    "due_by": null,
    "link": "/rates/kenya/money-market-funds"
@@ -82,15 +91,6 @@
    "link": "/rates/kenya/money-market-funds"
   },
   {
-   "area": "Money market funds",
-   "name": "Zimele Fixed Income Fund (Savings Plan)",
-   "status": "late",
-   "detail": "published yield unchanged at 13.41% since 01 Oct: the page may not be current",
-   "latest": "2026-10-01",
-   "due_by": null,
-   "link": "/rates/kenya/money-market-funds"
-  },
-  {
    "area": "Policy rates",
    "name": "Kenya",
    "status": "late",
@@ -107,6 +107,15 @@
    "latest": "2026-12-09",
    "due_by": null,
    "link": "/rates/policy"
+  },
+  {
+   "area": "T-bill auctions",
+   "name": "Kenya",
+   "status": "late",
+   "detail": "latest auction 07 Dec; it usually auctions weekly",
+   "latest": "2026-12-07",
+   "due_by": "2026-12-18",
+   "link": "/markets/kenya-tbills"
   },
   {
    "area": "Policy rates",
@@ -305,15 +314,6 @@
    "latest": "2026-12-11",
    "due_by": "2026-12-22",
    "link": "/markets/tbills/ghana"
-  },
-  {
-   "area": "T-bill auctions",
-   "name": "Kenya",
-   "status": "ok",
-   "detail": "latest auction 07 Dec (auctions weekly)",
-   "latest": "2026-12-07",
-   "due_by": "2026-12-18",
-   "link": "/markets/kenya-tbills"
   },
   {
    "area": "T-bill auctions",

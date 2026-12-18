@@ -21,7 +21,7 @@ import warnings
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.parse import unquote
+from urllib.parse import unquote, urljoin, urlsplit
 
 warnings.filterwarnings("ignore")
 
@@ -45,6 +45,13 @@ def absolute(href: str) -> str:
     href = href.strip()
     url = href if href.startswith("http") else BASE + "/" + href.lstrip("/")
     return url.replace(" ", "%20")
+
+
+def cbk_url(url: str) -> bool:
+    """Only https links on CBK's own site are fetched or stored as a source: the admin-ajax rows are third-party HTML
+    that the site later links to, so a link elsewhere (or a javascript: URL) is never followed or published."""
+    parts = urlsplit(url)
+    return parts.scheme == "https" and (parts.hostname or "") in ("centralbank.go.ke", "www.centralbank.go.ke")
 
 
 def signature(url: str) -> str:
@@ -93,8 +100,9 @@ def results_table(session: requests.Session, results_url: str = RESULTS_URL) -> 
     out = []
     for row in rows:
         link = re.search(r'href="([^"]+)"', str(row[1]) if len(row) > 1 else "")
-        if link:
-            out.append((re.sub(r"<[^>]+>", "", str(row[0])).strip(), link.group(1).replace("\\/", "/")))
+        href = urljoin(results_url, link.group(1).replace("\\/", "/")) if link else ""
+        if href and cbk_url(href):
+            out.append((re.sub(r"<[^>]+>", "", str(row[0])).strip(), href))
     print(f"  CBK results table: {len(out)} notices listed")
     return out
 

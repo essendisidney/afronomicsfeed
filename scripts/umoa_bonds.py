@@ -188,6 +188,9 @@ def from_feed(data: dict) -> list[dict]:
         country = "guinea-bissau" if r.get("pays") == "guinee-bissau" else r.get("pays")
         ins = str(r.get("ins") or "").upper()
         url = str(r.get("url") or "")
+        # source is published and linked on the site: only https pages on UMOA-Titres' own site are kept.
+        if not re.fullmatch(r"https://(www\.)?umoatitres\.org/[^\s\"'<>]*", url):
+            continue
         if country not in countries or ins not in ("BAT", "OAT") or "rachat" in url or plain(str(r.get("eta") or "")) != "realisee":
             continue
         sought, bids, accepted, y = num(r.get("mt")), num(r.get("ms")), num(r.get("mr")), num(r.get("rmp"))

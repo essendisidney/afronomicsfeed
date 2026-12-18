@@ -158,3 +158,10 @@ def test_feed_skips_buybacks_and_issues_without_results():
 def test_feed_line_key_matches_page_rows_so_nothing_doubles():
     page_row = {"country": "mali", "instrument": "OAT", "operation_date": "2026-11-11", "months": 36, "maturity": "2029-11-12"}
     assert um.line_key(page_row) == um.line_key(um.from_feed(FEED)[1])
+
+
+def test_feed_keeps_only_umoa_titres_links():
+    # Security review 18 Dec 2026: the feed's url becomes the published "Source notice" link.
+    bad = [dict(FEED["rows"][0], url=u) for u in ("javascript:alert(1)", "https://example.com/emission/x/", "http://umoatitres.org/x/")]
+    assert um.from_feed({"rows": bad}) == []
+    assert len(um.from_feed({"rows": [dict(FEED["rows"][0], url="https://www.umoatitres.org/fr/emission/x/")]})) == 1

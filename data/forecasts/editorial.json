@@ -1041,6 +1041,42 @@
    "unit": "% a year",
    "check_source": "Bank of Tanzania, Treasury Bills Auction Results (bot.go.tz/TBills), first January 2027 auction summary",
    "check_date": "2027-01-31"
+  },
+  {
+   "id": "RC-2026-12-18-egypt-holds-20-monthly-pace-22-42-1",
+   "receipt": "2026-12-18-egypt-holds-20-monthly-pace-22-42",
+   "written_at": "2026-12-18T00:50:29Z",
+   "statement": "Egypt's annual headline urban inflation for December 2026 is above November's 14.3%",
+   "measure": "Headline (y/y) inflation for December 2026 on the Central Bank of Egypt's Inflation Rates page, in percent",
+   "comparator": ">",
+   "threshold": 14.3,
+   "unit": "% a year",
+   "check_source": "Central Bank of Egypt, Inflation Rates (cbe.org.eg/en/economic-research/statistics/inflation-rates), December 2026 figure",
+   "check_date": "2027-01-31"
+  },
+  {
+   "id": "RC-2026-12-18-egypt-holds-20-monthly-pace-22-42-2",
+   "receipt": "2026-12-18-egypt-holds-20-monthly-pace-22-42",
+   "written_at": "2026-12-18T00:50:29Z",
+   "statement": "The one-year Treasury bill's weighted average rate at the first auction of January 2027 is above 26.00%",
+   "measure": "364-day weighted average rate, first Central Bank of Egypt T-bill auction with a value date in January 2027",
+   "comparator": ">",
+   "threshold": 26.0,
+   "unit": "% a year",
+   "check_source": "Central Bank of Egypt, EGP T-bills historical data (Afronomics Egypt T-bill file)",
+   "check_date": "2027-01-31"
+  },
+  {
+   "id": "RC-2026-12-18-egypt-holds-20-monthly-pace-22-42-3",
+   "receipt": "2026-12-18-egypt-holds-20-monthly-pace-22-42",
+   "written_at": "2026-12-18T00:50:29Z",
+   "statement": "The overnight deposit rate is not cut at the Central Bank of Egypt's first MPC meeting of 2027",
+   "measure": "Overnight deposit rate announced at the first MPC meeting of 2027, in percent",
+   "comparator": ">=",
+   "threshold": 20.0,
+   "unit": "% a year",
+   "check_source": "Central Bank of Egypt, MPC press release of the first 2027 meeting (cbe.org.eg, MPC Decisions)",
+   "check_date": "2027-03-31"
   }
  ],
  "outcomes": [],

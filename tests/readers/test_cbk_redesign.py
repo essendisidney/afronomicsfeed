@@ -61,3 +61,15 @@ def test_bot_check_is_named():
     page = "You are being redirected... Javascript is required. Please enable javascript before you are allowed to see this page."
     assert kb.blocked(page)
     assert not kb.blocked("<html>" + "x" * 5000 + "</html>")
+
+
+def test_only_https_links_on_cbks_own_site_are_followed():
+    # Security review 18 Dec 2026: the admin-ajax rows are third-party HTML; their links are fetched and published.
+    assert kb.cbk_url(NEW)
+    assert kb.cbk_url("https://www.centralbank.go.ke/uploads/x.pdf")
+    assert not kb.cbk_url("http://centralbank.go.ke/x.pdf")
+    assert not kb.cbk_url("javascript:alert(1)//.pdf")
+    assert not kb.cbk_url("https://centralbank.go.ke.example.com/x.pdf")
+    assert not kb.cbk_url("https://169.254.169.254/latest/x.pdf")
+    rows = ROWS + '<tr><td>18-12-2026</td><td><a href="https://example.com/Weekly-CBK-Bulletin.pdf">View</a></td></tr>'
+    assert "2026-12-18" not in eb.document_rows(rows)

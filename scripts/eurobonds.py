@@ -21,7 +21,7 @@ import re
 import sys
 import warnings
 from datetime import datetime, timezone
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlsplit
 
 import requests
 
@@ -145,7 +145,9 @@ def document_rows(rows_html: str) -> dict[str, str]:
     for row in re.findall(r"<tr.*?</tr>", rows_html, flags=re.S | re.I):
         m = re.search(r">\s*(\d{2})-(\d{2})-(20\d\d)\s*<", row)
         href = re.search(r'href="([^"]+\.pdf)"', row, flags=re.I)
-        if m and href:
+        url = urlsplit(href.group(1)) if href else None
+        # Only https links on CBK's own site are fetched (the rows are third-party HTML).
+        if m and url and url.scheme == "https" and url.hostname in ("centralbank.go.ke", "www.centralbank.go.ke"):
             out.setdefault(f"{m.group(3)}-{m.group(2)}-{m.group(1)}", href.group(1))
     return out
 

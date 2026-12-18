@@ -37,3 +37,27 @@ def test_bulletin_rows_by_week():
 
 def test_no_parent_id_means_no_request():
     assert eb.cbk_documents("<html>no table here</html>") == {}
+
+
+# T-bill result notices moved the same way in the Dec 2026 redesign.
+import kenya_tbills as kt  # noqa: E402
+
+OLD_BILL = "https://www.centralbank.go.ke/uploads/91_day_historical_treasury_bill_results/1154080067_RESULTS%202660-091%202634-182%202589-364%20DATED%2015-12-2025.pdf"
+OTHER_FOLDER = "https://www.centralbank.go.ke/uploads/364_day_historical_treasury_bill_results/55501_RESULTS%202660-091%202634-182%202589-364%20DATED%2015-12-2025.pdf"
+NEW_BILL = "https://centralbank.go.ke/wp-content/uploads/statistics/1154080067_RESULTS-2660-091-2634-182-2589-364-DATED-15-12-2025.pdf"
+
+
+def test_a_moved_bill_notice_is_recognised_as_read():
+    assert kt.signature(OLD_BILL) == kt.signature(NEW_BILL) == kt.signature(OTHER_FOLDER)
+
+
+def test_new_bill_names_still_give_value_date_and_issues():
+    name = "1154080067_RESULTS-2660-091-2634-182-2589-364-DATED-15-12-2025.pdf"
+    assert kt.value_date_from_name(name) == "2025-12-15"
+    assert kt.value_date_from_name("RESULTS 2660-091 DATED 15-12-2025.pdf") == "2025-12-15"
+
+
+def test_bot_check_is_named():
+    page = "You are being redirected... Javascript is required. Please enable javascript before you are allowed to see this page."
+    assert kb.blocked(page)
+    assert not kb.blocked("<html>" + "x" * 5000 + "</html>")

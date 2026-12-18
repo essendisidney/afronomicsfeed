@@ -60,10 +60,18 @@ def wanted(href: str, name: str) -> bool:
     return not ("prospectus" in href.lower() or "advert" in name.lower() or TBILL_NAME.search(name))
 
 
-def results_table(session: requests.Session) -> list[tuple[str, str]]:
-    """(title, pdf url) for every row of the results table on CBK's redesigned site; [] if it cannot be read."""
+def blocked(page: str) -> bool:
+    """CBK's bot check: a short page that asks for JavaScript instead of the content (seen from GitHub, Dec 2026)."""
+    return len(page) < 2000 and "javascript is required" in page.lower()
+
+
+def results_table(session: requests.Session, results_url: str = RESULTS_URL) -> list[tuple[str, str]]:
+    """(title, pdf url) for every row of a results table on CBK's redesigned site; [] if it cannot be read."""
     try:
-        page = session.get(RESULTS_URL, headers=UA, timeout=60).text
+        page = session.get(results_url, headers=UA, timeout=60).text
+        if blocked(page):
+            print("  CBK results table: CBK answered with its 'Javascript is required' bot check, not the page")
+            return []
         nonce = re.search(r'StatisticsServerSide\s*=\s*\{[^}]*"nonce"\s*:\s*"([^"]+)"', page)
         post_id = re.search(r"d\.post_id\s*=\s*(\d+)", page)
         ajax = re.search(r'StatisticsServerSide\s*=\s*\{[^}]*"ajaxUrl"\s*:\s*"([^"]+)"', page)
@@ -78,7 +86,7 @@ def results_table(session: requests.Session) -> list[tuple[str, str]]:
             "columns[1][data]": "1", "columns[1][searchable]": "false", "columns[1][orderable]": "false",
         }
         url = (ajax.group(1).replace("\\/", "/") if ajax else "https://centralbank.go.ke/wp-admin/admin-ajax.php")
-        rows = session.post(url, data=data, headers={**UA, "Referer": RESULTS_URL}, timeout=90).json().get("data", [])
+        rows = session.post(url, data=data, headers={**UA, "Referer": results_url}, timeout=90).json().get("data", [])
     except Exception as error:
         print(f"  CBK results table not read: {str(error)[:120]}")
         return []

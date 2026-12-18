@@ -23,10 +23,10 @@
   "bonds:zambia": "2026-10-13"
  },
  "overall": {
-  "timed": 47,
-  "results": 121,
-  "p50_h": 6.3,
-  "p90_h": 17.5
+  "timed": 48,
+  "results": 122,
+  "p50_h": 6.1,
+  "p90_h": 17.2
  },
  "summary": [
   {
@@ -176,12 +176,12 @@
    "kind": "bonds",
    "market": "zambia",
    "name": "Zambia",
-   "results": 1,
-   "timed": 1,
+   "results": 2,
+   "timed": 2,
    "p50_h": null,
    "p90_h": null,
    "publisher_time": "last-changed time of the auction entry in the Bank of Zambia's JSON:API",
-   "status": "1 timed result so far; figures from 5"
+   "status": "2 timed results so far; figures from 5"
   },
   {
    "kind": "bonds",
@@ -218,6 +218,16 @@
   }
  ],
  "results": [
+  {
+   "key": "bonds:zambia:2026-12-18",
+   "kind": "bonds",
+   "market": "zambia",
+   "date": "2026-12-18",
+   "first_seen_at": "2026-12-18T17:46:59+00:00",
+   "published_at": "2026-12-18T14:12:00+00:00",
+   "published_how": "last-changed time of the auction entry in the Bank of Zambia's JSON:API",
+   "delay_h": 3.58
+  },
   {
    "key": "bonds:morocco:2026-12-16",
    "kind": "bonds",
@@ -1355,5 +1365,5 @@
    "published_how": null
   }
  ],
- "updated_at": "2026-12-16T23:11:07+00:00"
+ "updated_at": "2026-12-18T17:50:58+00:00"
 }

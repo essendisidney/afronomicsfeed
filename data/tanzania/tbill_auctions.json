@@ -3,12 +3,56 @@
  "publisher": "Bank of Tanzania",
  "source_page": "https://www.bot.go.tz/TBills?lang=en",
  "compiled_by": "Afronomics (afronomicsfeed.com)",
- "updated_at": "2026-12-03T07:05:12+00:00",
+ "updated_at": "2026-12-16T15:20:56+00:00",
  "units": {
   "amounts": "TZS millions",
   "rates": "weighted average yield, percent per annum"
  },
  "rows": [
+  {
+   "tenor": 364,
+   "auction_no": 1212,
+   "value_date": "2026-12-16",
+   "offered_tzs_m": 269000.0,
+   "received_tzs_m": 92000.0,
+   "accepted_tzs_m": 92000.0,
+   "weighted_avg_rate": 7.0951,
+   "price_per_100": 93.3919,
+   "source": "https://www.bot.go.tz/TBills?lang=en"
+  },
+  {
+   "tenor": 182,
+   "auction_no": 1212,
+   "value_date": "2026-12-16",
+   "offered_tzs_m": 99900.0,
+   "received_tzs_m": 15500.0,
+   "accepted_tzs_m": 15500.0,
+   "weighted_avg_rate": 7.3977,
+   "price_per_100": 96.4425,
+   "source": "https://www.bot.go.tz/TBills?lang=en"
+  },
+  {
+   "tenor": 91,
+   "auction_no": 1212,
+   "value_date": "2026-12-16",
+   "offered_tzs_m": 69900.0,
+   "received_tzs_m": 40000.0,
+   "accepted_tzs_m": 40000.0,
+   "weighted_avg_rate": 4.9251,
+   "price_per_100": 98.787,
+   "source": "https://www.bot.go.tz/TBills?lang=en"
+  },
+  {
+   "tenor": 35,
+   "auction_no": 1212,
+   "value_date": "2026-12-16",
+   "offered_tzs_m": 49900.0,
+   "received_tzs_m": 15000.0,
+   "accepted_tzs_m": 15000.0,
+   "weighted_avg_rate": 4.1167,
+   "price_per_100": 99.6068,
+   "source": "https://www.bot.go.tz/TBills?lang=en"
+  },
   {
    "tenor": 364,
    "auction_no": 1211,
@@ -13490,6 +13534,10 @@
   "1211": {
    "status": "parsed",
    "date": "2026-12-02"
+  },
+  "1212": {
+   "status": "parsed",
+   "date": "2026-12-16"
   }
  }
 }

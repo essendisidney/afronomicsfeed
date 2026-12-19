@@ -3,12 +3,54 @@
  "publisher": "Reserve Bank of Malawi",
  "source_page": "https://www.rbm.mw/FinancialMarkets/TreasuryBills/",
  "compiled_by": "Afronomics (afronomicsfeed.com)",
- "updated_at": "2026-12-08T18:18:13+00:00",
+ "updated_at": "2026-12-16T15:28:13+00:00",
  "units": {
   "amounts": "MWK millions",
   "rates": "average yield of allotted bids, percent per annum"
  },
  "rows": [
+  {
+   "tenor": 364,
+   "auction_date": "2026-12-15",
+   "value_date": "2026-12-15",
+   "kind": "primary",
+   "offered_mwk_m": null,
+   "received_mwk_m": 22822.64,
+   "accepted_mwk_m": 22822.64,
+   "accepted_cost_mwk_m": 19682.13,
+   "lowest_yield": 16.0,
+   "highest_yield": 16.0,
+   "weighted_avg_rate": 16.0,
+   "source": "https://www.rbm.mw/Home/GetContentFile/?ContentID=63937"
+  },
+  {
+   "tenor": 182,
+   "auction_date": "2026-12-15",
+   "value_date": "2026-12-15",
+   "kind": "primary",
+   "offered_mwk_m": null,
+   "received_mwk_m": 10000.0,
+   "accepted_mwk_m": 10000.0,
+   "accepted_cost_mwk_m": 9325.74,
+   "lowest_yield": 14.5,
+   "highest_yield": 14.5,
+   "weighted_avg_rate": 14.5,
+   "source": "https://www.rbm.mw/Home/GetContentFile/?ContentID=63937"
+  },
+  {
+   "tenor": 91,
+   "auction_date": "2026-12-15",
+   "value_date": "2026-12-15",
+   "kind": "primary",
+   "offered_mwk_m": null,
+   "received_mwk_m": 149.85,
+   "accepted_mwk_m": 149.85,
+   "accepted_cost_mwk_m": 145.5,
+   "lowest_yield": 12.0,
+   "highest_yield": 12.0,
+   "weighted_avg_rate": 12.0,
+   "source": "https://www.rbm.mw/Home/GetContentFile/?ContentID=63937"
+  },
   {
    "tenor": 364,
    "auction_date": "2026-12-08",
@@ -26292,6 +26334,14 @@
   },
   "https://www.rbm.mw/Home/GetContentFile/?ContentID=63909": {
    "status": "no sale"
+  },
+  "https://www.rbm.mw/Home/GetContentFile/?ContentID=63937": {
+   "status": "parsed",
+   "tenors": [
+    91,
+    182,
+    364
+   ]
   }
  }
 }

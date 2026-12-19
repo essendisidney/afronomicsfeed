@@ -11,7 +11,7 @@ export function savingsPlaces(): Place[] {
   const funds = options.filter((o) => o.group === "Money market funds").sort((a, b) => b.net - a.net);
   const out: Place[] = [];
   if (funds.length) {
-    out.push({ name: `Best money market fund we track (${funds[0].name})`, short: "the best money market fund we track", net: funds[0].net, effective: true, note: "withdraw in 2 to 3 days", href: "/rates/kenya/money-market-funds" });
+    out.push({ name: `Highest-yielding money market fund we track (${funds[0].name})`, short: "the highest-yielding money market fund we track", net: funds[0].net, effective: true, note: "withdraw in 2 to 3 days", href: "/rates/kenya/money-market-funds" });
     const mid = funds[Math.floor(funds.length / 2)];
     if (funds.length > 2) out.push({ name: `A typical money market fund (${mid.name})`, short: "a typical money market fund", net: mid.net, effective: true, note: "the middle of the funds we track", href: "/rates/kenya/money-market-funds" });
   }

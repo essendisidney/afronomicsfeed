@@ -29,11 +29,13 @@ function themeSnapshot(): ThemeMode {
   return readThemeMode();
 }
 
+// The Investment Committee Pack is the lead product (D-035) and had no way in from the menu or the footer until
+// 17 Dec 2026; the SACCO Watch pack sample is linked from /for-institutions.
 const institutionLinks = [
   { href: "/for-institutions", label: "Overview" },
-  { href: "/pricing", label: "Pricing" },
+  { href: "/pack", label: "Committee pack" },
   { href: "/data-api", label: "Data API" },
-  { href: "/watch/sample", label: "Watch pack sample" },
+  { href: "/pricing", label: "Pricing" },
 ] as const;
 
 const readerLinks = [

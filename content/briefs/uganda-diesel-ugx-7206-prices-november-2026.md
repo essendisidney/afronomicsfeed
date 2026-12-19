@@ -1,6 +1,6 @@
 ---
 title: "A litre of diesel in Uganda costs UGX 7,206, up from UGX 4,702 a year ago: what 12 everyday prices did as inflation hit 7.2%"
-date: "2026-12-18"
+date: "2026-12-19"
 authors:
   - "Afronomics Desk"
 category: brief

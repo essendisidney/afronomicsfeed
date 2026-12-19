@@ -25,14 +25,20 @@ import warnings
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.parse import unquote
 
 warnings.filterwarnings("ignore")
 
 import pdfplumber  # noqa: E402
 import requests  # noqa: E402
 
+from kenya_bonds import results_table, signature  # noqa: E402  (scripts/ is on the path when run as a script)
+
 BASE = "https://www.centralbank.go.ke"
 LIST_URL = f"{BASE}/bills-bonds/treasury-bills/"
+# Since CBK's Dec 2026 redesign the old page lists no result notices; they are in this page's admin-ajax table
+# (the same statistics_datatable the bond results use), under new file names.
+RESULTS_URL = "https://centralbank.go.ke/statistics/treasury-bills-results/"
 OUT = Path(__file__).resolve().parent.parent / "data" / "kenya" / "tbill_auctions.json"
 UA = {"User-Agent": "AfronomicsBot/1.0 (+https://www.afronomicsfeed.com/method)"}
 
@@ -54,24 +60,32 @@ def absolute(href: str) -> str:
 
 
 def list_notices(session: requests.Session) -> list[dict]:
-    html = session.get(LIST_URL, headers=UA, timeout=60).text
-    hrefs = re.findall(r'href="([^"]+\.pdf)"', html, flags=re.I)
+    try:
+        html = session.get(LIST_URL, headers=UA, timeout=60).text
+    except Exception:
+        html = ""
+    links = [(href.rsplit("/", 1)[-1].replace("%20", " "), absolute(href)) for href in re.findall(r'href="([^"]+\.pdf)"', html, flags=re.I)]
+    # The new table lists every notice back to 2009 under new names; older ones are on file already, so only
+    # notices dated 2025 or later are taken from it (rows are de-duplicated by value date and tenor anyway).
+    recent = lambda text: any(int(y) >= 2025 for y in re.findall(r"(?<!\d)(20\d\d)(?!\d)", text))
+    for title, url in results_table(session, RESULTS_URL):
+        name = unquote(url.rsplit("/", 1)[-1])
+        if url.lower().endswith(".pdf") and recent(title + " " + name):
+            links.append((name, url))
     seen: dict[str, dict] = {}
-    for href in hrefs:
-        name = href.rsplit("/", 1)[-1]
-        if "result" not in href.lower():
+    for name, url in links:
+        if "result" not in url.lower():
             continue
-        # The same notice is filed under the 91-, 182- and 364-day folders with different prefixes.
-        signature = re.sub(r"^\d+_", "", name).upper().replace("%20", " ")
-        signature = re.sub(r"\s+", " ", signature)
-        if signature in seen:
+        # The same notice is filed under the 91-, 182- and 364-day folders with different prefixes, and CBK
+        # moved and renamed every file in Dec 2026: the signature (letters and digits after the prefix) matches them.
+        if signature(url) in seen:
             continue
-        seen[signature] = {"url": absolute(href), "name": name.replace("%20", " ")}
+        seen[signature(url)] = {"url": url.replace(" ", "%20"), "name": name}
     return list(seen.values())
 
 
 def value_date_from_name(name: str) -> str | None:
-    match = re.search(r"DATED\s*(\d{2})[-._ ](\d{2})[-._ ](\d{4})", name, flags=re.I)
+    match = re.search(r"DATED[\s_-]*(\d{2})[-._ ](\d{2})[-._ ](\d{4})", name, flags=re.I)
     if not match:
         return None
     d, m, y = match.groups()
@@ -238,10 +252,10 @@ def main() -> int:
     existing = {"rows": [], "sources": {}}
     if OUT.exists() and not args.full:
         existing = json.loads(OUT.read_text(encoding="utf-8"))
-    done = set(existing.get("sources", {}).keys())
+    done = {signature(u) for u in existing.get("sources", {})}
 
     session = requests.Session()
-    notices = [n for n in list_notices(session) if n["url"] not in done]
+    notices = [n for n in list_notices(session) if signature(n["url"]) not in done]
     if args.limit:
         notices = notices[: args.limit]
     print(f"{len(notices)} new notices to read", flush=True)

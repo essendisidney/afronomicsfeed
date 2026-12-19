@@ -21,7 +21,7 @@ import re
 import sys
 import warnings
 from datetime import datetime, timezone
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlsplit
 
 import requests
 
@@ -125,7 +125,7 @@ def nigeria(previous: dict) -> dict | None:
     }
 
 
-CBK_PAGE = "https://www.centralbank.go.ke/releases/weekly-bulletin/"
+CBK_PAGE = "https://centralbank.go.ke/publications/releases/weekly-bulletin/"
 MON_ABBR = {m[:3].lower(): i for i, m in enumerate(MONTHS, 1)}
 
 
@@ -137,6 +137,36 @@ def cbk_links(html: str, base: str) -> dict[str, str]:
         if m:
             out[f"{m.group(3)}-{m.group(2)}-{m.group(1)}"] = urljoin(base, href)
     return out
+
+
+def document_rows(rows_html: str) -> dict[str, str]:
+    """{'2026-12-11': '<pdf url>'} from the rows CBK's redesigned site returns: a cell 'dd-mm-yyyy', then the PDF links."""
+    out = {}
+    for row in re.findall(r"<tr.*?</tr>", rows_html, flags=re.S | re.I):
+        m = re.search(r">\s*(\d{2})-(\d{2})-(20\d\d)\s*<", row)
+        href = re.search(r'href="([^"]+\.pdf)"', row, flags=re.I)
+        url = urlsplit(href.group(1)) if href else None
+        # Only https links on CBK's own site are fetched (the rows are third-party HTML).
+        if m and url and url.scheme == "https" and url.hostname in ("centralbank.go.ke", "www.centralbank.go.ke"):
+            out.setdefault(f"{m.group(3)}-{m.group(2)}-{m.group(1)}", href.group(1))
+    return out
+
+
+def cbk_documents(html: str) -> dict[str, str]:
+    """Since CBK's Dec 2026 redesign the bulletin table is filled in the browser: the page asks admin-ajax.php
+    (action get_filtered_documents) with the parent id printed in the page. The newest 20 are enough."""
+    parent = re.search(r'data-parent-id="(\d+)"', html)
+    if not parent:
+        return {}
+    data = {"action": "get_filtered_documents", "parent_id": parent.group(1), "category_id": "0", "with_category_id": "0",
+            "without_years": "0", "search": "", "page": "1", "per_page": "20"}
+    try:
+        r = requests.post("https://centralbank.go.ke/wp-admin/admin-ajax.php", data=data,
+                          headers={**UA, "Referer": CBK_PAGE}, timeout=(15, 60), verify=False).json()
+        return document_rows((r.get("data") or {}).get("rows", "")) if r.get("success") else {}
+    except Exception as error:
+        print(f"  CBK: bulletin table not read: {str(error)[:100]}")
+        return {}
 
 
 def parse_cbk(text: str) -> dict[str, dict[str, float]] | None:
@@ -182,7 +212,7 @@ def kenya(previous: dict) -> dict | None:
     import pdfplumber
 
     page = requests.get(CBK_PAGE, headers=UA, timeout=(15, 60), verify=False)
-    links = cbk_links(page.text, page.url)
+    links = cbk_links(page.text, page.url) or cbk_documents(page.text)
     print(f"  CBK: {len(links)} bulletins listed; newest {max(links) if links else '-'}")
     if not links:
         return None

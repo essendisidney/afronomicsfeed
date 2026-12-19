@@ -144,6 +144,9 @@ function hash(value: string) {
   return (h >>> 0).toString(36);
 }
 
+/** Publisher housekeeping that is not news, e.g. BusinessDay's "editorial verification i59912" access-check post. */
+const NOT_NEWS = /\beditorial verification\b|\bverification post for access\b/i;
+
 function parseFeed(xml: string, feed: Feed): WireItem[] {
   const blocks = xml.match(/<item[\s>][\s\S]*?<\/item>/gi) ?? [];
   const home = feed.home_country ? countries.find((country) => country.iso === feed.home_country) : undefined;
@@ -154,6 +157,7 @@ function parseFeed(xml: string, feed: Feed): WireItem[] {
     const published = new Date(dateRaw);
     if (!title || !/^https?:\/\//.test(url) || Number.isNaN(published.getTime())) return [];
     const summary = decode(tag(block, "description")).slice(0, 280);
+    if (NOT_NEWS.test(title) || NOT_NEWS.test(summary)) return [];
     const categories = (block.match(/<category[^>]*>([\s\S]*?)<\/category>/gi) ?? []).map(decode).join(" ");
     const haystack = `${title} ${summary} ${categories}`;
 

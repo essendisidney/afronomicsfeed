@@ -1,5 +1,6 @@
 import { loadFxQuote } from "@/lib/data/fx";
 import { fundLeague, rateOptions } from "@/lib/data/kenya-rates";
+import { loadHealth } from "@/lib/data/health";
 import { loadMobileLoans } from "@/lib/data/mobile-loans";
 import { loadMpesaTariffs } from "@/lib/data/mpesa-tariffs";
 import { countryName, destSlug, loadRemittances, periodLabel } from "@/lib/data/remittances";
@@ -14,7 +15,9 @@ import type { FulizaTariff, FundOption, FxRef, LoanProduct, RemitCorridor, Remit
 
 /** Kenya, "Is my rate fair?" (save): every money market fund and the 364-day bill, after 15% withholding tax. */
 export function kenyaSaveOptions(): SaveOption[] {
-  const funds = fundLeague().map((f) => ({ name: f.name, rate: f.net, publisher: f.manager, url: f.source, date: f.readOn }));
+  // A fund whose published yield has stopped moving (data/health.json "late") is not offered as the better option.
+  const stale = staleFunds();
+  const funds = fundLeague().filter((f) => !stale.has(f.name)).map((f) => ({ name: f.name, rate: f.net, publisher: f.manager, url: f.source, date: f.readOn }));
   const bill = rateOptions().options.find((o) => o.name === "364-day Treasury bill");
   return [...funds, ...(bill ? [{ name: bill.name, rate: bill.net, publisher: bill.publisher, url: bill.source, date: bill.asOf }] : [])];
 }
@@ -41,7 +44,20 @@ export function fulizaTariff(): FulizaTariff {
 }
 
 export function fundOptions(): FundOption[] {
-  return fundLeague().map((f) => ({ name: f.name, manager: f.manager, url: f.source, date: f.readOn, net: f.net }));
+  const stale = staleFunds();
+  return fundLeague().map((f) => ({
+    name: f.name,
+    manager: f.manager,
+    url: f.source,
+    date: f.readOn,
+    net: f.net,
+    ...(stale.has(f.name) ? { unchangedSince: f.unchangedSince } : {}),
+  }));
+}
+
+/** Funds data/health.json marks late: the manager's published yield has not moved, so the page may not be current. */
+function staleFunds() {
+  return new Set((loadHealth()?.items ?? []).filter((x) => x.area === "Money market funds" && x.status === "late").map((x) => x.name));
 }
 
 export function remitCorridors(): RemitCorridor[] {

@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 export type ChartSeries = { key: string; label: string; color: string };
 export type ChartRow = { date: string; values: Record<string, number | null> };
@@ -8,12 +8,16 @@ export type ChartRow = { date: string; values: Record<string, number | null> };
 /**
  * Multi-series line chart on one y-axis. 2px lines, recessive grid, direct end labels plus a legend,
  * crosshair tooltip on hover or touch. Colours come from the validated --series-N tokens.
+ *
+ * Under 640px the chart is drawn at the phone's own width (240px tall, set in CSS so nothing shifts when it is measured).
+ * Drawn at 820 units and scaled down, a 390px phone showed the axis labels at about 4px and the end labels overlapping
+ * (until 17 Dec 2026). From 640px it keeps the 820-unit drawing, which scales to readable sizes.
  */
 export function LineChart({
   rows,
   series,
   unit = "%",
-  height = 300,
+  height: wideHeight = 300,
   label,
 }: {
   rows: ChartRow[]; // ascending by date
@@ -22,10 +26,23 @@ export function LineChart({
   height?: number;
   label: string;
 }) {
-  const width = 820;
+  const figureRef = useRef<HTMLElement>(null);
+  const [narrow, setNarrow] = useState<number | null>(null);
+  useEffect(() => {
+    const el = figureRef.current;
+    if (!el || typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(([entry]) => {
+      const w = Math.round(entry.contentRect.width);
+      setNarrow(w > 0 && w < 640 ? Math.max(280, w) : null);
+    });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+  const width = narrow ?? 820;
+  const height = narrow ? PHONE_HEIGHT : wideHeight;
   // The right margin holds each line's end label ("ASBI 364d 12.37%"): about 6.5 units a character at 11px.
   const labelChars = Math.max(0, ...series.map((s) => endLabel(s.label).length + 1 + `00.00${unit}`.length));
-  const pad = { top: 16, right: Math.max(88, Math.ceil(labelChars * 6.5) + 14), bottom: 28, left: 44 };
+  const pad = { top: 16, right: Math.max(narrow ? 72 : 88, Math.ceil(labelChars * 6.5) + 14), bottom: 28, left: narrow ? 36 : 44 };
   const ref = useRef<SVGSVGElement>(null);
   const [hover, setHover] = useState<number | null>(null);
 
@@ -50,7 +67,9 @@ export function LineChart({
         prev = year;
       }
     });
-    const everyN = Math.ceil(yearTicks.length / 9);
+    // About one year label per 70px of plot: nine across a desktop, four on a phone.
+    const maxYears = Math.max(3, Math.min(9, Math.floor((width - pad.left - pad.right) / 70)));
+    const everyN = Math.ceil(yearTicks.length / maxYears);
     const pathFor = (key: string) => {
       let d = "";
       let pen = false;
@@ -80,7 +99,7 @@ export function LineChart({
       paths: Object.fromEntries(series.map((s) => [s.key, pathFor(s.key)])),
       last: Object.fromEntries(series.map((s) => [s.key, lastPoint(s.key)])),
     };
-  }, [rows, series, height, pad.bottom, pad.left, pad.right, pad.top]);
+  }, [rows, series, width, height, pad.bottom, pad.left, pad.right, pad.top]);
 
   // Keep end labels from colliding: spread them at least 14px apart.
   const endLabels = series
@@ -122,7 +141,7 @@ export function LineChart({
   }
 
   return (
-    <figure className="relative">
+    <figure ref={figureRef} className="relative">
       <div className="mb-2 flex flex-wrap gap-x-5 gap-y-1 text-xs text-ink-soft" aria-hidden>
         {series.map((s) => (
           <span key={s.key} className="inline-flex items-center gap-1.5">
@@ -134,7 +153,7 @@ export function LineChart({
       <svg
         ref={ref}
         viewBox={`0 0 ${width} ${height}`}
-        className="block h-auto w-full touch-pan-y select-none"
+        className="block h-60 w-full touch-pan-y select-none sm:h-auto"
         role="img"
         aria-label={label}
         onPointerMove={onMove}
@@ -204,6 +223,8 @@ export function LineChart({
  * The name beside a line's last point. The right margin fits about a dozen characters before the value, so a long
  * name ("Zimele Fixed Income Fund (Savings Plan)") is cut to its first word; the legend above keeps the full name.
  */
+const PHONE_HEIGHT = 240;
+
 function endLabel(label: string) {
   const short = label.replace("-day", "d");
   return short.length <= 12 ? short : short.split(/\s+/)[0];

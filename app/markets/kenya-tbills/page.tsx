@@ -18,6 +18,7 @@ import { site } from "@/lib/site";
 import { fitDescription, fitTitle } from "@/lib/seo";
 import { FullHistoryLink } from "@/components/data/FullHistoryLink";
 import { PilotOffer } from "@/components/data/PilotOffer";
+import { PackOffer } from "@/components/data/PackOffer";
 import { xlsxHref } from "@/lib/downloads-core";
 import { ActionTile } from "@/components/ui/Card";
 import { Change } from "@/components/rates/Change";
@@ -33,7 +34,8 @@ export function generateMetadata(): Metadata {
 }
 
 const dateFmt = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
-const kes = (m: number | null | undefined) => (m == null ? "—" : `KES ${(m / 1000).toFixed(1)}bn`);
+const kes = (m: number | null | undefined) =>
+  m == null ? "—" : `KES ${(m / 1000).toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}bn`;
 const pct = (v: number | null | undefined, d = 2) => (v == null ? "—" : `${v.toFixed(d)}%`);
 
 export default function KenyaTbillsPage() {
@@ -91,12 +93,12 @@ export default function KenyaTbillsPage() {
             <span className="block">Every row links to its CBK notice</span>
           </ActionTile>
           <p className="mt-2 px-1 text-[13px] font-medium">
-            <FullHistoryLink csv={"/api/data/kenya-tbills"} />
-            <span aria-hidden="true"> · </span>
+            <FullHistoryLink csv={"/api/data/kenya-tbills"} whenSignedOut="none" after={<span aria-hidden="true"> · </span>} />
             <a href={xlsxHref("/api/data/kenya-tbills")} download className="text-forest underline underline-offset-2">
               Excel workbook
             </a>
           </p>
+          <PackOffer />
           <PilotOffer next="/markets/kenya-tbills" />
         </>
       }
@@ -185,7 +187,8 @@ export default function KenyaTbillsPage() {
               ].map((stat) => (
                 <div key={stat.label} className="bg-paper-2 px-4 py-4">
                   <p className="font-medium text-[12px] text-muted">{stat.label}</p>
-                  <p className="mt-1 font-serif text-2xl text-ink">{stat.value}</p>
+                  {/* "KES 1,236.0bn" on one line: at 24px it broke after "KES" in a phone tile. */}
+                  <p className="mt-1 whitespace-nowrap font-serif text-xl tabular-nums text-ink sm:text-2xl">{stat.value}</p>
                 </div>
               ))}
             </section>

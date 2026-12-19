@@ -205,7 +205,7 @@ export const rateCard: RateGroup[] = [
     who: "Analysts, treasurers, journalists, students and investors",
     items: [
       { id: "open", name: "Open", amount: 0, currency: "KES", unit: "", what: "Every number, headline, country file, the T-bill monitor, auction pages, the Sovereign Bill Index, CSV downloads of the latest 12 months and the Weekly. Free, with attribution.", href: "/subscribe" },
-      { id: "pro", name: "Pro", amount: 1500, currency: "KES", unit: "a month", what: "The Morning note by email every weekday, auction alerts the moment each market reports, every brief in full, and the web tools and CSV downloads. One seat. KES 15,000 a year.", checkout: "pro", href: "/pricing" },
+      { id: "pro", name: "Pro", amount: 1500, currency: "KES", unit: "a month", what: "Every brief in full, auction alerts as each market reports, and the web tools and CSV downloads. One seat. KES 15,000 a year.", checkout: "pro", href: "/pricing" },
       { id: "team", name: "Team", amount: 6000, currency: "KES", usd: 49, unit: "a month", what: "Five Pro seats on one invoice and priority requests for new datasets. KES 60,000 a year.", checkout: "professional", href: "/pricing" },
       { id: "trial", name: "Kenya desk trial", amount: 200, currency: "KES", unit: "for 14 days", what: "Fourteen days of Pro, paid by M-Pesa, so a desk can try it before the finance department is involved.", checkout: "trial", href: "/pricing" },
       { id: "whatsapp", name: "Auction alerts on WhatsApp", amount: 300, currency: "KES", unit: "a month", what: "The Kenya auction result on WhatsApp within minutes of the CBK posting it, with the 91-, 182- and 364-day rates and the change. Reply to the receipt with your number.", checkout: "alerts_whatsapp" },

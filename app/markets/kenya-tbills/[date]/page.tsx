@@ -3,12 +3,15 @@ import { notFound } from "next/navigation";
 import { AuctionNav, StoryBody } from "@/components/data/AuctionStory";
 import { PlainMeaning } from "@/components/data/PlainMeaning";
 import { NewsletterBand } from "@/components/data/NewsletterBand";
+import { PackOffer } from "@/components/data/PackOffer";
 import { PageShell } from "@/components/data/PageShell";
 import { SectionTitle, SourceLine } from "@/components/data/parts";
 import { allTbillWeeks, fmtDate, tbillStory } from "@/lib/data/auction-stories";
 import { tenorLabel } from "@/lib/data/kenya-tbills";
 import { fitDescription, fitTitle } from "@/lib/seo";
+import { formatDate } from "@/lib/format";
 import { site } from "@/lib/site";
+import { TableScroll } from "@/components/ui/DataTable";
 
 export const revalidate = 86400;
 
@@ -53,7 +56,7 @@ export default async function TbillAuctionPage({ params }: Props) {
 
   return (
     <PageShell
-      crumbs={[{ href: "/", label: "Home" }, { href: "/markets/kenya-tbills", label: "Kenya T-bills" }, { label: week.date }]}
+      crumbs={[{ href: "/", label: "Home" }, { href: "/markets/kenya-tbills", label: "Kenya T-bills" }, { label: formatDate(week.date) }]}
       kicker={`Kenya Treasury bills · auction of ${fmtDate(week.date)}`}
       title={story.headline}
     >
@@ -69,7 +72,7 @@ export default async function TbillAuctionPage({ params }: Props) {
 
       <section className="mt-12">
         <SectionTitle kicker="Results" title="By tenor" />
-        <div className="overflow-x-auto">
+        <TableScroll label="Results by tenor">
           <table className="data-table mt-2">
             <thead>
               <tr>
@@ -101,11 +104,12 @@ export default async function TbillAuctionPage({ params }: Props) {
               })}
             </tbody>
           </table>
-        </div>
+        </TableScroll>
         {week.source ? <SourceLine name="Central Bank of Kenya result notice" href={week.source} detail="the PDF these figures were read from" /> : null}
       </section>
 
       <AuctionNav base="/markets/kenya-tbills" newer={newer?.date ?? null} older={older?.date ?? null} />
+      <PackOffer variant="band" />
       <NewsletterBand lede="The Morning every weekday, and every Monday the Weekly: the week's auctions, currencies and the stories that moved African markets. Free." />
     </PageShell>
   );

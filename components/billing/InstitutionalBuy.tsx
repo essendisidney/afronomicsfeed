@@ -14,6 +14,7 @@ export function InstitutionalBuy({ tier, name, variant = "primary" }: { tier: In
     return (
       <Link
         href={`/pricing?plan=${tier}#invoice`}
+        aria-label={`Request an invoice for ${name}`}
         className={buttonClass({ variant: variant === "primary" ? "primary" : "secondary", block: true })}
       >
         Request an invoice

@@ -120,3 +120,48 @@ def test_french_numbers():
     assert um.fr_num("1 234,5") == 1234.5
     assert um.fr_num("") is None
     assert um.fr_num("n/a") is None
+
+
+# The JSON feed behind the issues page since UMOA-Titres' Dec 2026 redesign (lines copied from it, 16 Dec 2026).
+FEED = {"rows": [
+    {"pays": "mali", "url": "https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-mali-du-11-11-2026/",
+     "ref": 20261111, "dat": 20261112, "mt": 45000, "eta": "réalisée", "tl": "ES (Titre 1)", "ins": "BAT", "mat": 12, "ech": 20271110,
+     "tx": "multiple", "ms": 13525, "mr": 6500, "pm": None, "tm": 4.15, "ppm": None, "tmp": 4.1353, "rmp": 4.32},
+    {"pays": "mali", "url": "https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-mali-du-11-11-2026/",
+     "ref": 20261111, "dat": 20261112, "mt": 45000, "eta": "réalisée", "tl": "ES (Titre 2)", "ins": "OAT", "mat": 36, "ech": 20291112,
+     "tx": 6, "ms": 47335.08, "mr": 38500, "pm": 9550, "tm": None, "ppm": 9587.57, "tmp": None, "rmp": 7.59},
+    {"pays": "senegal", "url": "https://umoatitres.org/emission/rachat-simultanee-de-bons-et-dobligations-du-tresor-du-senegal-du-04-12-2026/",
+     "ref": 20261204, "dat": 20261207, "mt": -8000, "eta": "réalisée", "ins": "BAT", "mat": 0.07, "ech": 20261208,
+     "tx": "multiple", "ms": -5000, "mr": -5000, "tm": 2.5, "tmp": 2.5, "rmp": 2.5},
+    {"pays": "guinee-bissau", "url": "https://umoatitres.org/emission/x/", "ref": 20261208, "dat": 20261209, "mt": 11050,
+     "eta": "réalisée", "ins": "OAT", "mat": 36, "ech": 20291209, "tx": 6.25, "ms": 11169.92, "mr": 10020, "pm": 9460, "ppm": 9477.45, "rmp": 8.29},
+    {"pays": "togo", "url": "https://umoatitres.org/emission/y/", "ref": 20261220, "dat": 20261221, "mt": 30000,
+     "eta": "planifiée", "ins": "OAT", "mat": 36, "ech": 20291221, "tx": 6, "rmp": None},
+]}
+
+
+def test_feed_maps_fields_as_the_issue_pages_print_them():
+    rows = um.from_feed(FEED)
+    bat, oat, gb = rows
+    # The same Mali 11 Nov 2026 lines as read earlier from the issue page.
+    assert (bat["instrument"], bat["months"], bat["operation_date"], bat["value_date"], bat["maturity"]) == ("BAT", 12, "2026-11-11", "2026-11-12", "2027-11-10")
+    assert (bat["sought_xof_m"], bat["bids_xof_m"], bat["accepted_xof_m"]) == (45000, 13525, 6500)
+    assert (bat["weighted_rate"], bat["marginal_rate"], bat["weighted_yield"], bat["coupon"]) == (4.1353, 4.15, 4.32, None)
+    assert (oat["coupon"], oat["weighted_price"], oat["marginal_price"], oat["weighted_yield"], oat["bid_cover"]) == (6, 9587.57, 9550, 7.59, 1.23)
+    assert gb["country"] == "guinea-bissau"
+
+
+def test_feed_skips_buybacks_and_issues_without_results():
+    assert [r["country"] for r in um.from_feed(FEED)] == ["mali", "mali", "guinea-bissau"]
+
+
+def test_feed_line_key_matches_page_rows_so_nothing_doubles():
+    page_row = {"country": "mali", "instrument": "OAT", "operation_date": "2026-11-11", "months": 36, "maturity": "2029-11-12"}
+    assert um.line_key(page_row) == um.line_key(um.from_feed(FEED)[1])
+
+
+def test_feed_keeps_only_umoa_titres_links():
+    # Security review 18 Dec 2026: the feed's url becomes the published "Source notice" link.
+    bad = [dict(FEED["rows"][0], url=u) for u in ("javascript:alert(1)", "https://example.com/emission/x/", "http://umoatitres.org/x/")]
+    assert um.from_feed({"rows": bad}) == []
+    assert len(um.from_feed({"rows": [dict(FEED["rows"][0], url="https://www.umoatitres.org/fr/emission/x/")]})) == 1

@@ -3,12 +3,54 @@
  "publisher": "Central Bank of Nigeria",
  "source_page": "https://www.cbn.gov.ng/rates/GovtSecurities.html",
  "compiled_by": "Afronomics (afronomicsfeed.com)",
- "updated_at": "2026-12-09T17:52:57+00:00",
+ "updated_at": "2026-12-16T23:01:19+00:00",
  "units": {
   "amounts": "NGN millions",
   "rates": "percent per annum; stop rate is the CBN's published issue rate"
  },
  "rows": [
+  {
+   "tenor": 364,
+   "value_date": "2026-12-16",
+   "maturity": "2027-12-16",
+   "offered_ngn_m": 1946620.119,
+   "received_ngn_m": 3538293.09,
+   "accepted_ngn_m": 1946620.119,
+   "stop_rate": 17.85,
+   "true_yield": null,
+   "bid_range_low": 16.64,
+   "bid_range_high": 19.3,
+   "cbn_id": 7928,
+   "source": "https://www.cbn.gov.ng/rates/GovtSecurities.html"
+  },
+  {
+   "tenor": 182,
+   "value_date": "2026-12-16",
+   "maturity": "2027-06-17",
+   "offered_ngn_m": 100000.0,
+   "received_ngn_m": 60232.784,
+   "accepted_ngn_m": 58871.069,
+   "stop_rate": 16.66,
+   "true_yield": null,
+   "bid_range_low": 16.0,
+   "bid_range_high": 17.0,
+   "cbn_id": 7927,
+   "source": "https://www.cbn.gov.ng/rates/GovtSecurities.html"
+  },
+  {
+   "tenor": 91,
+   "value_date": "2026-12-16",
+   "maturity": "2027-03-18",
+   "offered_ngn_m": 100000.0,
+   "received_ngn_m": 83968.25,
+   "accepted_ngn_m": 80013.249,
+   "stop_rate": 16.49,
+   "true_yield": null,
+   "bid_range_low": 15.5,
+   "bid_range_high": 18.0,
+   "cbn_id": 7926,
+   "source": "https://www.cbn.gov.ng/rates/GovtSecurities.html"
+  },
   {
    "tenor": 364,
    "value_date": "2026-12-09",

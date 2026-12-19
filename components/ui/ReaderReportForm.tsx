@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { track } from "@/lib/track";
 import { bounds, COUNTRIES, country as findCountry, ITEMS, item as findItem } from "@/lib/reader-reports-core";
+import { buttonClass, chipClass } from "@/components/ui/Button";
 
 /**
  * "What did you pay?" — a price or a rate in a few taps, or a story for the editor. Figures are published only as
@@ -60,7 +61,8 @@ export function ReaderReportForm({ defaultCountry = "KE" }: { defaultCountry?: s
               setMode(m);
               setState(null);
             }}
-            className={`rounded-full px-4 py-1.5 text-[13px] font-semibold ${mode === m ? "bg-ink text-paper" : "border border-rule text-ink-soft hover:border-accent"}`}
+            aria-pressed={mode === m}
+            className={chipClass({ active: mode === m, className: "px-4 font-semibold" })}
           >
             {m === "figure" ? "A price or rate" : "A story for the editor"}
           </button>
@@ -121,7 +123,7 @@ export function ReaderReportForm({ defaultCountry = "KE" }: { defaultCountry?: s
           </>
         )}
         <div className="flex flex-wrap items-center gap-3 sm:col-span-2">
-          <button type="submit" disabled={busy} className="rounded-full bg-ink px-5 py-2.5 text-[14px] font-semibold text-paper hover:bg-forest disabled:opacity-60">
+          <button type="submit" disabled={busy} className={buttonClass({ variant: "primary" })}>
             {busy ? "Sending…" : "Send"}
           </button>
           {state ? (

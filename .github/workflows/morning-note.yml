@@ -28,11 +28,18 @@ jobs:
           curl -fsS --retry 4 --retry-delay 20 -m 120 "$base?format=linkedin" -o "editions/morning/$day/linkedin.txt"
           cp "editions/morning/$day/note.json" "editions/morning/$day/linkedin.txt" editions/morning/latest/
           echo "$day" > editions/morning/latest/DAY
+      # Fallback sender. Vercel's cron (vercel.json) sends at 07:00 Nairobi; GitHub's scheduler often runs this job
+      # hours late, so it sends only on a Nairobi weekday from 07:00, and Resend idempotency keys (per day and
+      # address) stop anyone getting the edition twice.
       - name: Send to subscribers
         env:
           AF_CRON_SECRET: ${{ secrets.AF_CRON_SECRET }}
         run: |
           if [ -z "$AF_CRON_SECRET" ]; then echo "AF_CRON_SECRET not set; skipping send"; exit 0; fi
+          dow=$(TZ=Africa/Nairobi date +%u); hour=$(TZ=Africa/Nairobi date +%H)
+          if [ "${{ github.event_name }}" = "schedule" ] && { [ "$dow" -gt 5 ] || [ "$hour" -lt 7 ]; }; then
+            echo "Nairobi day $dow hour $hour: outside the weekday send window; skipping send"; exit 0
+          fi
           curl -fsS --retry 2 --retry-delay 30 -m 300 -X POST -H "Authorization: Bearer $AF_CRON_SECRET" \
             https://www.afronomicsfeed.com/api/send/morning | tee editions/morning/latest/send.json
       - name: Commit

@@ -9,6 +9,7 @@ import { ShareRow } from "@/components/ui/ShareRow";
 import { LOAN_APPS, lenderBySlug, lenderDomain, lenderHref, lenderSlug, loadLenders } from "@/lib/data/loan-apps";
 import { site } from "@/lib/site";
 import { rpc } from "@/lib/store";
+import { fitDescription, fitTitle } from "@/lib/seo";
 
 export const revalidate = 3600;
 
@@ -30,10 +31,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const name = found.lender?.name ?? found.removed!.name;
   const updated = longDate(found.file.updated);
   return {
-    title: `Is ${name} licensed by the CBK? Licence and contacts`,
-    description: found.lender
+    title: fitTitle(`Is ${name} licensed by the CBK? Licence and contacts`),
+    description: fitDescription(found.lender
       ? `Yes: ${name} is on the Central Bank of Kenya's directory of licensed digital credit providers of ${updated}${found.lender.licensed ? `, licensed ${longDate(found.lender.licensed)}` : ""}. Its contacts as the CBK publishes them, and what borrowers report it costs.`
-      : `${name} is no longer on the Central Bank of Kenya's directory of licensed digital credit providers (directory of ${updated}).`,
+      : `${name} is no longer on the Central Bank of Kenya's directory of licensed digital credit providers (directory of ${updated}).`),
     alternates: { canonical: `${site.url}${lenderHref(name)}` },
   };
 }

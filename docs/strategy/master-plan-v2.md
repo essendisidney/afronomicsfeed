@@ -126,6 +126,13 @@ and 10 wait for their gates. Leak fixed instead: **personal-address pilot reques
 (migration 0052 `af_trial_key_personal`: one key per address ever, 5 a day), and the desk inbox has "send pilot key"
 for requests already waiting. Before this, 2 of the 3 genuine pilot requests (22 Oct, 8 Dec) got no key (D-037).
 
+**Status, 16 Dec 2026 (money sprint).** No list item's gate opened (0 payments, no pilot asking, D-004 not met; 5
+still blocked by D-034). Leak fixed instead: **the lead product (D-035) had no way in from the pages its readers use.**
+`/pack` and `/for-institutions` drew 0 visitor-days in 30 days, while the Kenya bill and bond pages offered only the
+global data pilot. `components/data/PackOffer.tsx` now offers the pack and its free sample PDF on `/markets/kenya-tbills`,
+`/markets/kenya-bonds` and every dated Kenya auction page, priced from the rate card. Clicks are told apart in
+`events_daily` as `pricing_cta_click` with `,pack`, `,pack_sample` or `,pilot` after the path (D-038).
+
 Not on the list until a gate opens: new Edge markets (§3), MCP connector and Snowflake (after the first payer), the
 consumer tools (D-001, parked), tenders (D-002), and local payment accounts outside Kenya (D-014).
 

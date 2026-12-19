@@ -15,6 +15,7 @@ import { site } from "@/lib/site";
 import { fitDescription } from "@/lib/seo";
 import { FullHistoryLink } from "@/components/data/FullHistoryLink";
 import { PilotOffer } from "@/components/data/PilotOffer";
+import { PackOffer } from "@/components/data/PackOffer";
 import { xlsxHref } from "@/lib/downloads-core";
 import { ActionTile } from "@/components/ui/Card";
 
@@ -79,12 +80,12 @@ export default function KenyaBondsPage() {
             <span className="block">Every row links to its CBK notice</span>
           </ActionTile>
           <p className="mt-2 px-1 text-[13px] font-medium">
-            <FullHistoryLink csv={"/api/data/kenya-bonds"} />
-            <span aria-hidden="true"> · </span>
+            <FullHistoryLink csv={"/api/data/kenya-bonds"} whenSignedOut="none" after={<span aria-hidden="true"> · </span>} />
             <a href={xlsxHref("/api/data/kenya-bonds")} download className="text-forest underline underline-offset-2">
               Excel workbook
             </a>
           </p>
+          <PackOffer />
           <PilotOffer next="/markets/kenya-bonds" />
         </>
       }

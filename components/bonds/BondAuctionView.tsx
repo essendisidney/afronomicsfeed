@@ -395,7 +395,7 @@ export function BondAuctionView({
         </div>
       </section>
 
-      <nav aria-label="Other auctions" className="mt-10 grid gap-3 border-t border-rule pt-5 text-[13px] sm:grid-cols-3">
+      <nav aria-label="Other auctions" className="mt-10 grid gap-x-3 border-t border-rule pt-3 text-[13px] sm:grid-cols-3 sm:gap-3 sm:pt-5 [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center sm:[&_a]:min-h-0">
         <div>
           {a.older ? (
             <Link href={bondAuctionPath(market.slug, a.older, issuer?.name) ?? a.marketPath} className={link}>

@@ -5,6 +5,8 @@ import { fmtBpsSigned, fmtCover, fmtMillions, fmtRate, shortDate, type Compared,
 
 const KENYA_BONDS_CSV = "/api/data/kenya-bonds";
 const link = "text-forest underline underline-offset-2 hover:text-gold";
+// The card's link row: 44px tall on a phone (a thumb target), plain text height from sm.
+const rowLink = `inline-flex min-h-11 items-center sm:min-h-0 ${link}`;
 
 const DATE_WORD: Record<Compared["dateKind"], string> = { auction: "auction", settlement: "settlement date", value: "value date" };
 
@@ -160,38 +162,38 @@ export function MarketWeekCard({ market }: { market: MarketWeek }) {
         Rate: {notes.join("; ")}. Change: against the previous sale of the same tenor{meta.key === "kenya" && hasBond ? " (for Kenya’s bonds, the same bond line)" : ""}. Cover: bids received ÷ accepted.
         Source: {publishers.join("; ")}.
       </p>
-      <p className="mt-auto flex flex-wrap gap-x-3 gap-y-1 pt-3 text-[12px]">
+      <p className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-0 pt-3 sm:gap-y-1 text-[12px]">
         {meta.bondSlug ? (
-          <Link href={`/markets/bonds/${meta.bondSlug}`} className={link}>
+          <Link href={`/markets/bonds/${meta.bondSlug}`} className={rowLink}>
             {meta.group ? "WAEMU bonds" : `${meta.country} bonds`}
           </Link>
         ) : null}
         {meta.billHref ? (
-          <Link href={meta.billHref} className={link}>
+          <Link href={meta.billHref} className={rowLink}>
             {meta.country} bills
           </Link>
         ) : null}
         {hasBill && meta.billSlug ? (
           <>
-            <a href={`/api/data/tbills/${meta.billSlug}`} className={link}>
+            <a href={`/api/data/tbills/${meta.billSlug}`} className={rowLink}>
               Bills CSV
             </a>
-            <FullHistoryLink csv={`/api/data/tbills/${meta.billSlug}`} className={link} />
-            <a href={`/api/v1/tbills/${meta.billSlug}`} className={link}>
+            <FullHistoryLink csv={`/api/data/tbills/${meta.billSlug}`} className={rowLink} />
+            <a href={`/api/v1/tbills/${meta.billSlug}`} className={rowLink}>
               Bills API
             </a>
           </>
         ) : null}
         {hasBond && meta.bondSlug === "kenya" ? (
           <>
-            <a href={KENYA_BONDS_CSV} className={link}>
+            <a href={KENYA_BONDS_CSV} className={rowLink}>
               Bonds CSV
             </a>
-            <FullHistoryLink csv={KENYA_BONDS_CSV} className={link} />
+            <FullHistoryLink csv={KENYA_BONDS_CSV} className={rowLink} />
           </>
         ) : null}
         {hasBond && meta.bondSlug ? (
-          <a href={`/api/v1/bonds/${meta.bondSlug}${issueQuery}`} className={link}>
+          <a href={`/api/v1/bonds/${meta.bondSlug}${issueQuery}`} className={rowLink}>
             Bonds API
           </a>
         ) : null}

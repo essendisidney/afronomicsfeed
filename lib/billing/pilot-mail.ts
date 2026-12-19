@@ -1,5 +1,5 @@
 import { sendEmail } from "@/lib/mail";
-import { isWebmail } from "@/lib/billing/pilot";
+import { canonicalPersonalEmail, isWebmail } from "@/lib/billing/pilot";
 import { institutionalPilot } from "@/lib/billing/ratecard";
 import { redactEmails } from "@/lib/security";
 import { rpc } from "@/lib/store";
@@ -28,8 +28,10 @@ export type IssueResult =
 export async function issuePilotKey(secret: string, email: string, organisation: string, days = institutionalPilot.days): Promise<IssueResult> {
   if (!secret) return { status: "unavailable" };
   const personal = isWebmail(email);
+  // A personal address is capped by its mailbox, not its spelling: aliases (+tag, Gmail dots) share one key ever.
+  const mailbox = personal ? canonicalPersonalEmail(email) : email;
   const issued = personal
-    ? await rpc("af_trial_key_personal", { p_secret: secret, p_email: email, p_label: `${organisation} (${email})`, p_days: days })
+    ? await rpc("af_trial_key_personal", { p_secret: secret, p_email: mailbox, p_label: `${organisation} (${mailbox})`, p_days: days })
     : await rpc("af_trial_key_issue", { p_secret: secret, p_email: email, p_label: `Pilot: ${organisation} (${email})`, p_days: days });
   const v = issued.ok ? (issued.value as { status?: string; key?: string; expires_at?: string } | null) : null;
   if (v?.status === "issued" && v.key && v.expires_at) return { status: "issued", key: v.key, prefix: v.key.slice(0, 10), expiresAt: v.expires_at };

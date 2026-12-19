@@ -11,7 +11,9 @@ import { PlainMeaning } from "@/components/data/PlainMeaning";
 import { fmtDate, marketDates, marketStory } from "@/lib/data/market-stories";
 import { billMarkets } from "@/lib/data/sovereign-bills";
 import { fitDescription, fitTitle } from "@/lib/seo";
+import { formatDate } from "@/lib/format";
 import { site } from "@/lib/site";
+import { TableScroll } from "@/components/ui/DataTable";
 
 export const revalidate = 86400;
 
@@ -57,7 +59,7 @@ export default async function MarketAuctionPage({ params }: Props) {
 
   return (
     <PageShell
-      crumbs={[{ href: "/", label: "Home" }, { href: "/markets/tbills", label: "T-bill monitor" }, { href: market.href, label: market.country }, { label: week.date }]}
+      crumbs={[{ href: "/", label: "Home" }, { href: "/markets/tbills", label: "T-bill monitor" }, { href: market.href, label: market.country }, { label: formatDate(week.date) }]}
       kicker={`${market.country} Treasury bills · auction of ${fmtDate(week.date)}`}
       title={story.headline}
     >
@@ -72,7 +74,7 @@ export default async function MarketAuctionPage({ params }: Props) {
 
       <section className="mt-12">
         <SectionTitle kicker="Results" title="By tenor" />
-        <div className="overflow-x-auto">
+        <TableScroll label="Results by tenor">
           <table className="data-table mt-2">
             <thead>
               <tr>
@@ -100,7 +102,7 @@ export default async function MarketAuctionPage({ params }: Props) {
               })}
             </tbody>
           </table>
-        </div>
+        </TableScroll>
         {week.source ? <SourceLine name={`${market.publisher} result`} href={week.source} detail={market.rateNote} /> : null}
         <div className="mt-6 flex flex-wrap items-center gap-4">
           <AlertButton market={market.slug} label={`Alert me on ${market.country} results`} />

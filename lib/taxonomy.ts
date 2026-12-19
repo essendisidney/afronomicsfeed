@@ -64,7 +64,7 @@ export const institutions: Institution[] = [
     slug: "sasra",
     name: "Sacco Societies Regulatory Authority",
     short: "SASRA",
-    mandate: "Supervision of sacco societies under its published mandate, including deposit-taking saccos.",
+    mandate: "Supervision of SACCO societies under its published mandate, including deposit-taking SACCOs.",
     url: "https://www.sasra.go.ke/",
     topics: ["saccos"],
   },

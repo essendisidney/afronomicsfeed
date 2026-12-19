@@ -8,12 +8,25 @@ export const FROM = process.env.MAIL_FROM ?? "Afronomics <morning@afronomicsfeed
 
 export type SendResult = { ok: true; id: string } | { ok: false; reason: string };
 
-export async function sendEmail(to: string, subject: string, html: string, text: string, unsubscribeUrl?: string): Promise<SendResult> {
+/**
+ * idempotencyKey: Resend sends at most one email per key within 24 hours, so two senders (the Vercel cron and the
+ * GitHub fallback) can both run without anyone getting the same edition twice.
+ */
+export async function sendEmail(
+  to: string,
+  subject: string,
+  html: string,
+  text: string,
+  unsubscribeUrl?: string,
+  idempotencyKey?: string,
+): Promise<SendResult> {
   const key = process.env.RESEND_API_KEY;
   if (!key) return { ok: false, reason: "RESEND_API_KEY not set" };
+  const headers: Record<string, string> = { Authorization: `Bearer ${key}`, "Content-Type": "application/json" };
+  if (idempotencyKey) headers["Idempotency-Key"] = idempotencyKey.slice(0, 256);
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
-    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+    headers,
     body: JSON.stringify({
       from: FROM,
       to,
@@ -25,7 +38,9 @@ export async function sendEmail(to: string, subject: string, html: string, text:
     }),
   }).catch(() => null);
   if (!res) return { ok: false, reason: "network" };
-  const body = (await res.json().catch(() => ({}))) as { id?: string; message?: string };
+  const body = (await res.json().catch(() => ({}))) as { id?: string; message?: string; name?: string };
+  // 409 on a keyed send: this recipient already has (or is being sent) this edition from the other sender.
+  if (idempotencyKey && res.status === 409) return { ok: false, reason: "already sent" };
   return res.ok && body.id ? { ok: true, id: body.id } : { ok: false, reason: body.message ?? `${res.status}` };
 }
 

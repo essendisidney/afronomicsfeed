@@ -76,7 +76,7 @@ function comparableFor(spec: Found): { side: FoundSide; label: string } | null {
       };
     }
     case "mmf": {
-      const best = [...fundOptions()].sort((a, b) => b.net - a.net)[0];
+      const best = fundOptions().filter((f) => !f.unchangedSince).sort((a, b) => b.net - a.net)[0];
       return best ? { side: { name: best.name, figure: pctN(best.net), publisher: best.manager, url: best.url, date: best.date }, label: `Best fund we track, after tax: ${best.name}` } : null;
     }
     case "remit":

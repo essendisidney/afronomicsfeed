@@ -37,6 +37,16 @@ type FetchOptions = {
   tags?: string[];
 };
 
+/**
+ * During `next build` every upstream read is capped at one try of 9 seconds. Next fails the whole build when one page
+ * takes more than 60 seconds to render (three tries), and a slow publisher did exactly that: the Site QA run of
+ * 17 Dec 2026 05:19 UTC failed on /countries/algeria after the World Bank stalled. A page built without the data
+ * shows its fallback and is regenerated within its revalidate window; a reader on the live site still gets the
+ * page's own timeout and retries. 9s (not 8s) keeps series.ts from fanning out after a slow failure.
+ */
+const BUILD_TIMEOUT_MS = 9000;
+const building = () => process.env.NEXT_PHASE === "phase-production-build";
+
 async function readOnce(url: string, kind: "json" | "text", options: FetchOptions) {
   const response = await fetch(url, {
     headers: { Accept: options.accept ?? (kind === "json" ? "application/json" : "*/*"), "User-Agent": USER_AGENT },
@@ -54,9 +64,11 @@ async function read(url: string, kind: "json" | "text", options: FetchOptions): 
   if (hit && Date.now() - hit.at < MEMO_MS) return hit.promise;
 
   const promise = (async () => {
-    const attempts = (options.retries ?? 1) + 1;
+    const build = building();
+    const attempts = build ? 1 : (options.retries ?? 1) + 1;
+    const timeoutMs = build ? Math.min(options.timeoutMs ?? 15000, BUILD_TIMEOUT_MS) : (options.timeoutMs ?? 15000);
     for (let attempt = 0; attempt < attempts; attempt += 1) {
-      const value = await withTimeout(readOnce(url, kind, options), options.timeoutMs ?? 15000);
+      const value = await withTimeout(readOnce(url, kind, options), timeoutMs);
       if (value !== null) return value;
     }
     return null;

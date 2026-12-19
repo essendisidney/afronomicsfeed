@@ -422,3 +422,20 @@ what we changed. Newest at the bottom. Read this first every week.
   promise a desk follow-up before day 30 (D-034).
 - **Why it is not a policy change on price or terms:** same pilot, same 30 days, same API limits; only who waits for it.
 - **How we will know:** next Wednesday, trial keys issued to personal addresses and whether any key has calls on 2+ days.
+
+### D-038 · 16 Dec 2026 · The committee pack is offered on the Kenya auction pages (money sprint)
+- **Found (VERIFIED, read-only SQL, 16 Dec, counts only):** 0 real payments (1 test row ever); deals 90 `prospect`,
+  35 `contacted`, 3 `pilot`, 1 `lost`, none changed since 8 Dec; 0 new leads 9–15 Dec; no key issued since 30 Oct and
+  0 key calls in the last 7 days; 0 `checkout_start` ever; 0 pilot-form starts and 0 pricing clicks 9–15 Dec.
+  `/pack` and `/for-institutions` had **0 visitor-days in 30 days**, although D-035 made the pack the lead product.
+  The Kenya bill and bond pages, main and dated, are where Kenyan readers land on debt data, and they offered only
+  the global data pilot (main pages) or nothing (dated pages).
+- **No build-list item was open:** 5 is blocked by D-034; 6 needs a first payment; 9 needs a pilot to ask; 10 needs
+  the D-004 result. 1–4, 7 and 8 have shipped.
+- **Shipped:** `components/data/PackOffer.tsx` on `/markets/kenya-tbills`, `/markets/kenya-bonds` and their dated
+  auction pages: one line pointing to `/pack` and the existing free sample PDF, the price read from the rate card
+  (`rateItem("pack")`), "Information, not advice". `lib/track.ts` keeps which offer was clicked (`,pack`,
+  `,pack_sample`, `,pilot`) after the path of `pricing_cta_click`; the live `af_event` already accepts it, so no
+  migration. No price, product, Paystack or email change.
+- **How we will know:** next Wednesday, `pricing_cta_click` rows ending `,pack` or `,pack_sample` and `/pack` visitor-days
+  against this week's 0.

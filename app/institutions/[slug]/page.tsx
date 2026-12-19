@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArticleCard } from "@/components/ui/ArticleCard";
-import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
-import { PageHeader } from "@/components/ui/PageHeader";
+import { PageShell } from "@/components/data/PageShell";
 import { TopicChips } from "@/components/ui/TopicChips";
 import { getArticlesByInstitution, toIndexItem } from "@/lib/content";
 import { getInstitution, institutions } from "@/lib/taxonomy";
@@ -35,39 +34,41 @@ export default async function InstitutionPage({
   const articles = getArticlesByInstitution(institution.slug).map(toIndexItem);
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-14 sm:px-6">
-      <Breadcrumbs
-        items={[
-          { href: "/", label: "Home" },
-          { href: "/institutions", label: "Institutions" },
-          { label: institution.short },
-        ]}
-      />
-      <div className="mt-8">
-        <PageHeader kicker={institution.short} title={institution.name} lede={institution.mandate} />
-      </div>
-      <p className="mt-6 text-sm">
-        <a
-          href={institution.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-[12.5px] font-semibold text-forest hover:text-gold"
-        >
-          Official site ↗
-        </a>
-      </p>
-      <div className="mt-6">
+    <PageShell
+      crumbs={[
+        { href: "/", label: "Today" },
+        { href: "/institutions", label: "Institutions" },
+        { label: institution.short },
+      ]}
+      kicker={institution.short}
+      title={institution.name}
+      lede={
+        <>
+          <p>{institution.mandate}</p>
+          <p className="mt-2">
+            <a
+              href={institution.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 items-center text-[14px] font-semibold text-forest underline underline-offset-2 hover:text-gold sm:min-h-0"
+            >
+              Official site ↗
+            </a>
+          </p>
+        </>
+      }
+      share={false}
+    >
+      <div className="max-w-3xl">
         <TopicChips topics={institution.topics} />
+        <div className="mt-12 space-y-12">
+          {articles.length === 0 ? (
+            <p className="text-sm text-muted">No stories filed against this institution yet.</p>
+          ) : (
+            articles.map((article) => <ArticleCard key={`${article.category}-${article.slug}`} article={article} />)
+          )}
+        </div>
       </div>
-      <div className="mt-12 space-y-12">
-        {articles.length === 0 ? (
-          <p className="text-sm text-muted">No pieces filed against this institution yet.</p>
-        ) : (
-          articles.map((article) => (
-            <ArticleCard key={`${article.category}-${article.slug}`} article={article} />
-          ))
-        )}
-      </div>
-    </div>
+    </PageShell>
   );
 }

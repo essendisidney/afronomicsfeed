@@ -1,37 +1,43 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PageHeader } from "@/components/ui/PageHeader";
+import { PageShell } from "@/components/data/PageShell";
 import { getArticlesByInstitution } from "@/lib/content";
 import { institutions } from "@/lib/taxonomy";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Institutions",
+  title: "Institutions: who publishes what in Kenya",
   alternates: { canonical: `${site.url}/institutions` },
-  description: "The primaries this desk cites: CBK, CMA, NSE, Treasury, SASRA, and IRA.",
+  description: "The Kenyan regulators and publishers Afronomics cites as primary sources: CBK, CMA, NSE, the Treasury, SASRA and IRA.",
 };
 
 export default function InstitutionsPage() {
   return (
-    <div className="mx-auto max-w-3xl px-4 py-14 sm:px-6">
-      <PageHeader
-        kicker="Institutions"
-        title="Cite the right primary"
-        lede="A map of who publishes what. Mandates are role descriptions, not this week’s prints. Official sites remain the source of record."
-      />
-      <ul className="mt-12 space-y-4">
+    <PageShell
+      crumbs={[{ href: "/", label: "Today" }, { label: "Institutions" }]}
+      kicker="Institutions"
+      title="Who publishes what"
+      lede={
+        <p>
+          The Kenyan regulators and publishers our stories cite as primary sources, what each is responsible for, and the stories filed
+          against each. Mandates are role descriptions, not this week’s figures; the official sites remain the source of record.
+        </p>
+      }
+      share={false}
+    >
+      <ul className="grid max-w-5xl gap-4 sm:grid-cols-2">
         {institutions.map((institution) => {
           const count = getArticlesByInstitution(institution.slug).length;
           return (
             <li key={institution.slug}>
               <Link
                 href={`/institutions/${institution.slug}`}
-                className="block border border-rule px-5 py-5 hover:border-gold"
+                className="block h-full rounded-2xl border border-rule bg-surface px-5 py-5 hover:border-gold"
               >
                 <div className="flex items-baseline justify-between gap-4">
                   <h2 className="font-serif text-2xl text-ink">{institution.short}</h2>
                   <span className="font-medium text-[12.5px] text-muted">
-                    {count} {count === 1 ? "piece" : "pieces"}
+                    {count} {count === 1 ? "story" : "stories"}
                   </span>
                 </div>
                 <p className="mt-1 text-sm text-forest">{institution.name}</p>
@@ -41,6 +47,6 @@ export default function InstitutionsPage() {
           );
         })}
       </ul>
-    </div>
+    </PageShell>
   );
 }

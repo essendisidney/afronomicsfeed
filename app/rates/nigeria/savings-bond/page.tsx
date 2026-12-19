@@ -11,6 +11,7 @@ import { loadSavingsBond } from "@/lib/data/nigeria-savings-bond";
 import { savingsBondAnswers } from "@/lib/seo/answers";
 import { site } from "@/lib/site";
 import { fitDescription, fitTitle } from "@/lib/seo";
+import { TableScroll } from "@/components/ui/DataTable";
 
 export const revalidate = 3600;
 
@@ -59,7 +60,7 @@ export default function NigeriaSavingsBondPage() {
         <>
           <section>
             <SectionTitle kicker={`${o.offer} offer`} title="Rates and terms" note="As printed in the Debt Management Office’s offer document." />
-            <div className="mt-4 overflow-x-auto">
+            <TableScroll label="Rates and terms" className="mt-4">
               <table className="data-table">
                 <thead>
                   <tr>
@@ -80,7 +81,7 @@ export default function NigeriaSavingsBondPage() {
                   ))}
                 </tbody>
               </table>
-            </div>
+            </TableScroll>
             <dl className="mt-6 grid gap-px overflow-hidden rounded-2xl border border-rule bg-rule sm:grid-cols-3">
               {[
                 { k: "Minimum", v: o.minimum_naira ? naira(o.minimum_naira) : "see the offer" },
@@ -113,7 +114,7 @@ export default function NigeriaSavingsBondPage() {
           {file?.history && file.history.length > 1 ? (
             <section className="mt-12">
               <SectionTitle kicker="History" title="Earlier offers" note="Each month’s rates, from the offers read since Afronomics began tracking them." />
-              <div className="mt-4 overflow-x-auto">
+              <TableScroll label="Earlier offers" className="mt-4">
                 <table className="data-table">
                   <thead>
                     <tr>
@@ -142,7 +143,7 @@ export default function NigeriaSavingsBondPage() {
                     ))}
                   </tbody>
                 </table>
-              </div>
+              </TableScroll>
             </section>
           ) : null}
         </>

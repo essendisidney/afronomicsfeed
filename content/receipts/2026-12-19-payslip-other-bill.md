@@ -17,19 +17,19 @@ summary: "On any monthly pay between KES 30,000 and KES 108,000, SHIF (2.75%), t
 desk: "Afronomics Cost of Living Desk"
 disclosure: "Afronomics and its founder have no financial interest in this matter."
 sources:
-  - name: "KRA, PAYE Brochure 2026 (monthly bands effective 1 July 2023; SHIF and Housing Levy deductible), opened 19 December 2026"
+  - name: "KRA, PAYE Brochure 2026"
     url: "https://www.kra.go.ke/images/publications/PAYE-Brochure-2026.pdf"
     date: "2026-12-19"
   - name: "KRA, Public notice: Amendments to PAYE computation pursuant to the Tax Laws (Amendment) Act, 2024"
     url: "https://kra.go.ke/news-center/public-notices/2157-amendments-to-paye-computation-pursuant-to-the-tax-laws-amendment-act,-2024"
     date: "2024-12-27"
-  - name: "PwC Kenya, Tax alert: Year 4 NSSF rates 2026 (January 2026), opened 19 December 2026"
+  - name: "PwC Kenya, NSSF Year 4 rates alert"
     url: "https://www.pwc.com/ke/en/assets/pdf/tax-alert-year-4nssf-rates-2026.pdf"
     date: "2026-12-19"
-  - name: "KPMG Kenya, Phase 4 of NSSF Contribution Rates effective February 2026, opened 19 December 2026"
+  - name: "KPMG Kenya, Phase 4 NSSF rates"
     url: "https://assets.kpmg.com/content/dam/kpmgsites/ke/pdf/thought_leaderships/tax/2026/Phase-4-of-NSSF-Contribution-Rates-effective-February-2026.pdf.coredownload.inline.pdf"
     date: "2026-12-19"
-  - name: "PwC Worldwide Tax Summaries, Kenya: Individual, Other taxes (last reviewed 17 July 2026)"
+  - name: "PwC Tax Summaries, Kenya: Other taxes"
     url: "https://taxsummaries.pwc.com/Kenya/Individual/Other-taxes"
     date: "2026-07-17"
   - name: "Citizen Digital, PAYE changes: What's the real benefit and effect on take-home pay? (23 October 2026, updated 19 December 2026)"
@@ -67,26 +67,26 @@ tiles:
   - label: "Of every KES 1,000 of gross pay, taken by SHIF, the Housing Levy and NSSF before PAYE"
     value: "KES 102.50"
     note: "2.75% + 1.5% + 6% on any monthly pay from KES 30,000 to KES 108,000"
-    source: "PwC Worldwide Tax Summaries, Kenya: Individual, Other taxes (last reviewed 17 July 2026)"
+    source: "PwC Tax Summaries, Kenya: Other taxes"
   - label: "On a KES 30,000 payslip: levies and contributions against PAYE"
     value: "KES 3,075 vs KES 731.25"
     note: "Four times the income tax. Our arithmetic on KRA's method"
-    source: "KRA, PAYE Brochure 2026 (monthly bands effective 1 July 2023; SHIF and Housing Levy deductible), opened 19 December 2026"
+    source: "KRA, PAYE Brochure 2026"
 charts:
   - type: bar
     title: "On a KES 30,000 payslip, PAYE is the third-largest of four deductions"
-    unit: "Deduction from KES 30,000 gross monthly pay, KES a month (our arithmetic on KRA's method)"
-    source: "KRA, PAYE Brochure 2026 (monthly bands effective 1 July 2023; SHIF and Housing Levy deductible), opened 19 December 2026"
+    unit: "Deduction from KES 30,000 gross monthly pay, KES a month: NSSF 6%, SHIF 2.75%, Housing Levy 1.5% (our arithmetic on KRA's method)"
+    source: "KRA, PAYE Brochure 2026"
     data:
-      - { label: "NSSF (6%)", value: 1800 }
-      - { label: "SHIF (2.75%)", value: 825 }
+      - { label: "NSSF", value: 1800 }
+      - { label: "SHIF", value: 825 }
       - { label: "PAYE", value: 731.25 }
-      - { label: "Housing Levy (1.5%)", value: 450 }
+      - { label: "Housing levy", value: 450 }
     highlight: ["PAYE"]
   - type: bar
     title: "The three levies take the same KES 102.50 per KES 1,000 at every level; PAYE passes them only near KES 50,000"
     unit: "Taken per KES 1,000 of gross monthly pay, KES (our arithmetic on KRA's method)"
-    source: "KRA, PAYE Brochure 2026 (monthly bands effective 1 July 2023; SHIF and Housing Levy deductible), opened 19 December 2026"
+    source: "KRA, PAYE Brochure 2026"
     data:
       - { label: "PAYE on KES 100,000", value: 193.08 }
       - { label: "PAYE on KES 50,000", value: 116.92 }
@@ -97,13 +97,13 @@ charts:
 keyNumbers:
   - value: "KES 102.50"
     label: "Taken by SHIF, the Housing Levy and NSSF from every KES 1,000 of pay, before PAYE is worked out"
-    source: "PwC Worldwide Tax Summaries, Kenya: Individual, Other taxes (last reviewed 17 July 2026)"
+    source: "PwC Tax Summaries, Kenya: Other taxes"
   - value: "KES 45,678"
     label: "The monthly pay at which PAYE first takes as much as the other three deductions together"
-    source: "KRA, PAYE Brochure 2026 (monthly bands effective 1 July 2023; SHIF and Housing Levy deductible), opened 19 December 2026"
+    source: "KRA, PAYE Brochure 2026"
   - value: "KES 75"
     label: "What the employer adds per KES 1,000 of pay, for NSSF and the Housing Levy, that never shows on the payslip"
-    source: "PwC Kenya, Tax alert: Year 4 NSSF rates 2026 (January 2026), opened 19 December 2026"
+    source: "PwC Kenya, NSSF Year 4 rates alert"
 forYou:
   - "On pay below KES 45,678 a month, your largest deductions are SHIF, the Housing Levy and NSSF, not income tax."
   - "A zero PAYE band up to KES 32,333 would remove the PAYE line on a KES 30,000 payslip; the KES 3,075 of the other three stays."

@@ -5,6 +5,14 @@
 "rows": [
 {
 "date": "2026-12-19",
+"name": "Zimele Fixed Income Fund (Savings Plan)",
+"manager": "Zimele Asset Management",
+"source": "https://www.zimele.co.ke/",
+"daily_yield": 12.65,
+"effective_annual_yield": 13.41
+},
+{
+"date": "2026-12-19",
 "name": "Kasha Money Market Fund",
 "manager": "Orient Asset Managers",
 "source": "https://www.orientasset.co.ke/",

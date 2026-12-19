@@ -3,8 +3,8 @@
  "note": "Whether each figure on the site is as fresh as its publisher's own release rhythm says it should be. Written by scripts/data_health.py at the end of each data run.",
  "checked_on": "2026-12-19",
  "summary": {
-  "failed": 2,
-  "late": 10,
+  "failed": 1,
+  "late": 11,
   "gap": 1,
   "ok": 28
  },
@@ -13,16 +13,7 @@
    "area": "Money market funds",
    "name": "Madison Money Market Fund",
    "status": "failed",
-   "detail": "not read on the last run: error: ConnectTimeout: ConnectTimeoutError(<HTTPSConnection(host='www.madison.co.ke', port=443) at 0x7f0e908400b0>, 'Connection to www.madison.co.ke timed out. (connect timeout=20)'))",
-   "latest": null,
-   "due_by": null,
-   "link": "/rates/kenya/money-market-funds"
-  },
-  {
-   "area": "Money market funds",
-   "name": "Zimele Fixed Income Fund (Savings Plan)",
-   "status": "failed",
-   "detail": "not read on the last run: error: ConnectTimeout: y ConnectTimeoutError(<HTTPSConnection(host='www.zimele.co.ke', port=443) at 0x7f0e90841f10>, 'Connection to www.zimele.co.ke timed out. (connect timeout=20)'))",
+   "detail": "not read on the last run: error: ConnectTimeout: ConnectTimeoutError(<HTTPSConnection(host='www.madison.co.ke', port=443) at 0x7f55893c34a0>, 'Connection to www.madison.co.ke timed out. (connect timeout=20)'))",
    "latest": null,
    "due_by": null,
    "link": "/rates/kenya/money-market-funds"
@@ -87,6 +78,15 @@
    "status": "late",
    "detail": "the manager's page was last updated 18 Aug 2026; left out until it is updated",
    "latest": null,
+   "due_by": null,
+   "link": "/rates/kenya/money-market-funds"
+  },
+  {
+   "area": "Money market funds",
+   "name": "Zimele Fixed Income Fund (Savings Plan)",
+   "status": "late",
+   "detail": "published yield unchanged at 13.41% since 01 Oct: the page may not be current",
+   "latest": "2026-10-01",
    "due_by": null,
    "link": "/rates/kenya/money-market-funds"
   },
@@ -211,8 +211,8 @@
    "area": "Policy rates",
    "name": "Egypt",
    "status": "ok",
-   "detail": "20.0% read 18 Dec",
-   "latest": "2026-12-18",
+   "detail": "20.0% read 19 Dec",
+   "latest": "2026-12-19",
    "due_by": null,
    "link": "/rates/policy"
   },
@@ -220,8 +220,8 @@
    "area": "Policy rates",
    "name": "Ghana",
    "status": "ok",
-   "detail": "11.0% read 18 Dec",
-   "latest": "2026-12-18",
+   "detail": "11.0% read 19 Dec",
+   "latest": "2026-12-19",
    "due_by": null,
    "link": "/rates/policy"
   },
@@ -229,8 +229,8 @@
    "area": "Policy rates",
    "name": "Malawi",
    "status": "ok",
-   "detail": "24.0% read 18 Dec",
-   "latest": "2026-12-18",
+   "detail": "24.0% read 19 Dec",
+   "latest": "2026-12-19",
    "due_by": null,
    "link": "/rates/policy"
   },
@@ -238,8 +238,8 @@
    "area": "Policy rates",
    "name": "Nigeria",
    "status": "ok",
-   "detail": "23.0% read 18 Dec",
-   "latest": "2026-12-18",
+   "detail": "23.0% read 19 Dec",
+   "latest": "2026-12-19",
    "due_by": null,
    "link": "/rates/policy"
   },
@@ -247,8 +247,8 @@
    "area": "Policy rates",
    "name": "South Africa",
    "status": "ok",
-   "detail": "7.25% read 18 Dec",
-   "latest": "2026-12-18",
+   "detail": "7.25% read 19 Dec",
+   "latest": "2026-12-19",
    "due_by": null,
    "link": "/rates/policy"
   },
@@ -256,8 +256,8 @@
    "area": "Policy rates",
    "name": "Tanzania",
    "status": "ok",
-   "detail": "6.25% read 18 Dec",
-   "latest": "2026-12-18",
+   "detail": "6.25% read 19 Dec",
+   "latest": "2026-12-19",
    "due_by": null,
    "link": "/rates/policy"
   },
@@ -265,8 +265,8 @@
    "area": "Policy rates",
    "name": "Zambia",
    "status": "ok",
-   "detail": "10.75% read 18 Dec",
-   "latest": "2026-12-18",
+   "detail": "10.75% read 19 Dec",
+   "latest": "2026-12-19",
    "due_by": null,
    "link": "/rates/policy"
   },
@@ -381,6 +381,12 @@
  ],
  "workflows": [
   {
+   "name": "Site QA",
+   "result": "failure",
+   "day": "2026-12-19",
+   "failures_in_row": 4
+  },
+  {
    "name": "African auctions",
    "result": "success",
    "day": "2026-12-18",
@@ -389,7 +395,7 @@
   {
    "name": "Calls ledger",
    "result": "success",
-   "day": "2026-12-18",
+   "day": "2026-12-19",
    "failures_in_row": 0
   },
   {
@@ -401,7 +407,7 @@
   {
    "name": "IndexNow",
    "result": "success",
-   "day": "2026-12-18",
+   "day": "2026-12-19",
    "failures_in_row": 0
   },
   {
@@ -419,19 +425,13 @@
   {
    "name": "Probe",
    "result": "success",
-   "day": "2026-12-18",
+   "day": "2026-12-19",
    "failures_in_row": 0
   },
   {
    "name": "Reader tests",
    "result": "success",
-   "day": "2026-12-18",
-   "failures_in_row": 0
-  },
-  {
-   "name": "Site QA",
-   "result": "success",
-   "day": "2026-12-18",
+   "day": "2026-12-19",
    "failures_in_row": 0
   }
  ]

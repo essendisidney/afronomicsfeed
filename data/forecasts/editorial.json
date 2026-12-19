@@ -1077,6 +1077,30 @@
    "unit": "% a year",
    "check_source": "Central Bank of Egypt, MPC press release of the first 2027 meeting (cbe.org.eg, MPC Decisions)",
    "check_date": "2027-03-31"
+  },
+  {
+   "id": "RC-2026-12-19-payslip-other-bill-1",
+   "receipt": "2026-12-19-payslip-other-bill",
+   "written_at": "2026-12-19T01:32:29Z",
+   "statement": "KRA's PAYE table for February 2027 pay still taxes the first KES 24,000 a month at 10%: the zero band is not yet in force",
+   "measure": "Rate KRA applies to the first KES 24,000 of monthly taxable pay for February 2027 payroll, in percent",
+   "comparator": ">=",
+   "threshold": 10,
+   "unit": "%",
+   "check_source": "KRA, PAYE rates (kra.go.ke, Individual, PAYE) and KRA public notices, as in force for February 2027 payroll",
+   "check_date": "2027-03-09"
+  },
+  {
+   "id": "RC-2026-12-19-payslip-other-bill-2",
+   "receipt": "2026-12-19-payslip-other-bill",
+   "written_at": "2026-12-19T01:32:29Z",
+   "statement": "In June 2027, SHIF, the Affordable Housing Levy and NSSF together still take at least KES 3,000 from a KES 30,000 monthly payslip",
+   "measure": "Employee SHIF contribution plus employee Affordable Housing Levy plus employee NSSF contribution on gross monthly pay of KES 30,000, at the rates in force for June 2027 payroll, in KES",
+   "comparator": ">=",
+   "threshold": 3000,
+   "unit": "KES a month",
+   "check_source": "Rates in force for June 2027 payroll: KRA PAYE guidance (kra.go.ke), the Social Health Authority, and NSSF's notice to employers for Year 5 (nssf.or.ke)",
+   "check_date": "2027-07-09"
   }
  ],
  "outcomes": [],

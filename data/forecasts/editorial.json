@@ -1101,6 +1101,42 @@
    "unit": "KES a month",
    "check_source": "Rates in force for June 2027 payroll: KRA PAYE guidance (kra.go.ke), the Social Health Authority, and NSSF's notice to employers for Year 5 (nssf.or.ke)",
    "check_date": "2027-07-09"
+  },
+  {
+   "id": "RC-2026-12-20-zambia-long-bonds-bids-back-284m-turned-away-1",
+   "receipt": "2026-12-20-zambia-long-bonds-bids-back-284m-turned-away",
+   "written_at": "2026-12-20T00:55:51Z",
+   "statement": "At the first GRZ bond auction after 18 December 2026, the 15-year bond's cut-off yield is 15.45% or higher",
+   "measure": "Cut-off yield rate of the 15-year bond (or the longest bond of 10 to 15 years on offer), first Bank of Zambia GRZ bond auction held after 18 December 2026",
+   "comparator": ">=",
+   "threshold": 15.45,
+   "unit": "% a year",
+   "check_source": "Bank of Zambia, GRZ bond auction results (boz.zm), notice of the first bond tender after 09/2026/BA",
+   "check_date": "2027-03-31"
+  },
+  {
+   "id": "RC-2026-12-20-zambia-long-bonds-bids-back-284m-turned-away-2",
+   "receipt": "2026-12-20-zambia-long-bonds-bids-back-284m-turned-away",
+   "written_at": "2026-12-20T00:55:51Z",
+   "statement": "At the first GRZ bond auction after 18 December 2026, bids for the seven-, 10- and 15-year bonds together are again less than the amount offered for them",
+   "measure": "Amount bid (face value) for the 7-, 10- and 15-year bonds divided by the amount offered for them, first Bank of Zambia GRZ bond auction held after 18 December 2026, in percent",
+   "comparator": "<",
+   "threshold": 100,
+   "unit": "% of amount offered",
+   "check_source": "Bank of Zambia, GRZ bond auction results (boz.zm), notice of the first bond tender after 09/2026/BA",
+   "check_date": "2027-03-31"
+  },
+  {
+   "id": "RC-2026-12-20-zambia-long-bonds-bids-back-284m-turned-away-3",
+   "receipt": "2026-12-20-zambia-long-bonds-bids-back-284m-turned-away",
+   "written_at": "2026-12-20T00:55:51Z",
+   "statement": "At the first GRZ bond auction after 18 December 2026, the 20-year bond's cut-off yield is 17.00% or higher",
+   "measure": "Cut-off yield rate of the 20-year bond, first Bank of Zambia GRZ bond auction held after 18 December 2026",
+   "comparator": ">=",
+   "threshold": 17.0,
+   "unit": "% a year",
+   "check_source": "Bank of Zambia, GRZ bond auction results (boz.zm), notice of the first bond tender after 09/2026/BA",
+   "check_date": "2027-03-31"
   }
  ],
  "outcomes": [],

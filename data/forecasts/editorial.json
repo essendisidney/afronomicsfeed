@@ -1137,6 +1137,42 @@
    "unit": "% a year",
    "check_source": "Bank of Zambia, GRZ bond auction results (boz.zm), notice of the first bond tender after 09/2026/BA",
    "check_date": "2027-03-31"
+  },
+  {
+   "id": "RC-2026-12-21-morocco-2-36-percent-quarter-of-bids-1",
+   "receipt": "2026-12-21-morocco-2-36-percent-quarter-of-bids",
+   "written_at": "2026-12-21T01:05:09Z",
+   "statement": "Across its Treasury auctions held in January 2027, Morocco's government takes a larger share of the bids than the 24.33% it took in December 2026",
+   "measure": "Total amount accepted divided by total amount bid, all DTFE Treasury auctions held in January 2027, in percent",
+   "comparator": ">",
+   "threshold": 24.33,
+   "unit": "% of amount bid",
+   "check_source": "Ministry of Economy and Finance (finances.gov.ma), DTFE auction result notices for January 2027 (Afronomics Morocco auction file)",
+   "check_date": "2027-02-10"
+  },
+  {
+   "id": "RC-2026-12-21-morocco-2-36-percent-quarter-of-bids-2",
+   "receipt": "2026-12-21-morocco-2-36-percent-quarter-of-bids",
+   "written_at": "2026-12-21T01:05:09Z",
+   "statement": "The first 52-week Treasury bill Morocco sells in 2027 costs less than 2.50%",
+   "measure": "Weighted average rate (TMP retenu) of the 52-week line at the first DTFE auction of 2027 at which any 52-week bill is accepted, in percent",
+   "comparator": "<",
+   "threshold": 2.5,
+   "unit": "% a year",
+   "check_source": "Ministry of Economy and Finance (finances.gov.ma), DTFE auction result notices (Afronomics Morocco auction file)",
+   "check_date": "2027-03-31"
+  },
+  {
+   "id": "RC-2026-12-21-morocco-2-36-percent-quarter-of-bids-3",
+   "receipt": "2026-12-21-morocco-2-36-percent-quarter-of-bids",
+   "written_at": "2026-12-21T01:05:09Z",
+   "statement": "Bank Al-Maghrib does not cut its policy rate at its meeting of 23 March 2027",
+   "measure": "Policy rate (taux directeur) announced after the Bank Al-Maghrib Council meeting of 23 March 2027, in percent",
+   "comparator": ">=",
+   "threshold": 2.25,
+   "unit": "% a year",
+   "check_source": "Bank Al-Maghrib, press release of the Council meeting of 23 March 2027 (bkam.ma)",
+   "check_date": "2027-03-24"
   }
  ],
  "outcomes": [],

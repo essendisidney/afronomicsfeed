@@ -71,9 +71,9 @@ followUps:
   - { date: "2027-02-10", what: "January 2027 auctions: share of bids taken, against the 24.33% call; first 52-week rate of 2027, against the 2.50% call" }
   - { date: "2027-03-24", what: "Bank Al-Maghrib's decision of 23 March 2027, against the no-cut call" }
 tiles:
-  - label: "Bid at Morocco's three December auctions, and taken"
-    value: "MAD 10,070m bid, MAD 2,450m taken"
-    note: "24.33% of bids; 26.03% at the same three auctions a year earlier"
+  - label: "Taken at Morocco's three December auctions, of MAD 10,070m bid"
+    value: "MAD 2,450m"
+    note: "24.33% of bids; 26.03% at the same point a year earlier"
     source: "Afronomics Morocco auction file (DTFE auction results, 2 December 2025 to 16 December 2026)"
   - label: "What Morocco pays a year for 1,000 dirhams of 52-week money"
     value: "MAD 23.61"

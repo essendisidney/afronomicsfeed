@@ -24,7 +24,7 @@
  },
  "overall": {
   "timed": 49,
-  "results": 123,
+  "results": 124,
   "p50_h": 6.0,
   "p90_h": 17.0
  },
@@ -165,7 +165,7 @@
    "kind": "bonds",
    "market": "egypt",
    "name": "Egypt",
-   "results": 9,
+   "results": 10,
    "timed": 0,
    "p50_h": null,
    "p90_h": null,
@@ -218,6 +218,15 @@
   }
  ],
  "results": [
+  {
+   "key": "bonds:egypt:2026-12-22",
+   "kind": "bonds",
+   "market": "egypt",
+   "date": "2026-12-22",
+   "first_seen_at": "2026-12-21T21:07:28+00:00",
+   "published_at": null,
+   "published_how": null
+  },
   {
    "key": "bonds:zambia:2026-12-18",
    "kind": "bonds",
@@ -1375,5 +1384,5 @@
    "published_how": null
   }
  ],
- "updated_at": "2026-12-19T17:53:15+00:00"
+ "updated_at": "2026-12-21T21:10:58+00:00"
 }

@@ -24,7 +24,7 @@
  },
  "overall": {
   "timed": 49,
-  "results": 124,
+  "results": 126,
   "p50_h": 6.0,
   "p90_h": 17.0
  },
@@ -88,7 +88,7 @@
    "kind": "bills",
    "market": "egypt",
    "name": "Egypt",
-   "results": 9,
+   "results": 10,
    "timed": 0,
    "p50_h": null,
    "p90_h": null,
@@ -99,7 +99,7 @@
    "kind": "bills",
    "market": "southafrica",
    "name": "South Africa",
-   "results": 10,
+   "results": 11,
    "timed": 0,
    "p50_h": null,
    "p90_h": null,
@@ -224,6 +224,24 @@
    "market": "egypt",
    "date": "2026-12-22",
    "first_seen_at": "2026-12-21T21:07:28+00:00",
+   "published_at": null,
+   "published_how": null
+  },
+  {
+   "key": "bills:egypt:2026-12-22",
+   "kind": "bills",
+   "market": "egypt",
+   "date": "2026-12-22",
+   "first_seen_at": "2026-12-22T11:29:38+00:00",
+   "published_at": null,
+   "published_how": null
+  },
+  {
+   "key": "bills:southafrica:2026-12-21",
+   "kind": "bills",
+   "market": "southafrica",
+   "date": "2026-12-21",
+   "first_seen_at": "2026-12-22T11:29:54+00:00",
    "published_at": null,
    "published_how": null
   },
@@ -1384,5 +1402,5 @@
    "published_how": null
   }
  ],
- "updated_at": "2026-12-21T21:10:58+00:00"
+ "updated_at": "2026-12-22T11:39:47+00:00"
 }

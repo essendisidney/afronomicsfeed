@@ -9,7 +9,7 @@
 "currency": "EGP",
 "rate_note": "weighted average yield of accepted bids, percent per annum; amounts in EGP millions; one row per auction (new issue or reopening) of each bond",
 "updated": "2026-12-22",
-"read_at": "2026-12-21T21:07:28+00:00",
+"read_at": "2026-12-22T11:35:11+00:00",
 "compiled_by": "Afronomics (afronomicsfeed.com)",
 "rows": [
 {
@@ -31,6 +31,26 @@
 "benchmark": "6M T-Bills max rate",
 "spread": 0.4998,
 "source": "https://www.cbe.org.eg/en/auctions/egp-t-bonds-frn/historical-data"
+},
+{
+"kind": "fixed",
+"isin": "EGBGR07431F2",
+"issue_date": "2026-12-22",
+"original_issue_date": null,
+"maturity": "2029-12-15",
+"tenor_years": 3.0,
+"type": "reopening",
+"offered_egp_m": 20000.0,
+"received_egp_m": 25703.62,
+"accepted_egp_m": 1595.0,
+"bid_cover": 16.12,
+"min_yield": 24.8,
+"max_yield": 24.8,
+"weighted_avg_yield": 24.8,
+"coupon": 24.788,
+"benchmark": null,
+"spread": null,
+"source": "https://www.cbe.org.eg/en/auctions/egp-t-bonds-fixed-coupon/historical-data"
 },
 {
 "kind": "floating",

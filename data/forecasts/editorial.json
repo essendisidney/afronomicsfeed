@@ -1173,6 +1173,42 @@
    "unit": "% a year",
    "check_source": "Bank Al-Maghrib, press release of the Council meeting of 23 March 2027 (bkam.ma)",
    "check_date": "2027-03-24"
+  },
+  {
+   "id": "RC-2026-12-22-banks-sat-out-home-borrowing-1",
+   "receipt": "2026-12-22-banks-sat-out-home-borrowing",
+   "written_at": "2026-12-22T00:54:47Z",
+   "statement": "Commercial banks' share of Kenya's government domestic debt is below 32.68% in the first CBK Weekly Bulletin published in April 2027",
+   "measure": "Commercial banks' share of government domestic debt (Table 9, 'O/W Commercial Banks'), latest week shown in the first CBK Weekly Bulletin dated in April 2027, in percent",
+   "comparator": "<",
+   "threshold": 32.68,
+   "unit": "% of domestic debt",
+   "check_source": "Central Bank of Kenya, Weekly Bulletin, first issue of April 2027 (centralbank.go.ke, weekly bulletins)",
+   "check_date": "2027-04-10"
+  },
+  {
+   "id": "RC-2026-12-22-banks-sat-out-home-borrowing-2",
+   "receipt": "2026-12-22-banks-sat-out-home-borrowing",
+   "written_at": "2026-12-22T00:54:47Z",
+   "statement": "Growth in commercial banks' lending to the private sector is at least 10.6% in the latest month cited after the MPC's February 2027 meeting",
+   "measure": "Year-on-year growth in commercial banks' lending to the private sector, latest month cited in the CBK MPC press release after the February 2027 meeting, in percent",
+   "comparator": ">=",
+   "threshold": 10.6,
+   "unit": "% a year",
+   "check_source": "Central Bank of Kenya, MPC press release after the February 2027 meeting (centralbank.go.ke)",
+   "check_date": "2027-03-15"
+  },
+  {
+   "id": "RC-2026-12-22-banks-sat-out-home-borrowing-3",
+   "receipt": "2026-12-22-banks-sat-out-home-borrowing",
+   "written_at": "2026-12-22T00:54:47Z",
+   "statement": "Kenyan banks' gross non-performing loans are below 13.8% of gross loans in the latest month cited after the MPC's February 2027 meeting",
+   "measure": "Ratio of gross non-performing loans to gross loans, latest month cited in the CBK MPC press release after the February 2027 meeting, in percent",
+   "comparator": "<",
+   "threshold": 13.8,
+   "unit": "% of gross loans",
+   "check_source": "Central Bank of Kenya, MPC press release after the February 2027 meeting (centralbank.go.ke)",
+   "check_date": "2027-03-15"
   }
  ],
  "outcomes": [],

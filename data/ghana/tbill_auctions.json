@@ -3,12 +3,48 @@
  "publisher": "Bank of Ghana",
  "source_page": "https://www.bog.gov.gh/gog_auction_results/",
  "compiled_by": "Afronomics (afronomicsfeed.com)",
- "updated_at": "2026-12-11T20:48:11+00:00",
+ "updated_at": "2026-12-19T17:41:42+00:00",
  "units": {
   "amounts": "GHS millions",
   "rates": "percent per annum (interest-rate equivalent; discount rate also given)"
  },
  "rows": [
+  {
+   "tenor": 364,
+   "tender": 2038,
+   "auction_date": "2026-12-18",
+   "value_date": "2026-12-21",
+   "received_ghs_m": 1463.11,
+   "accepted_ghs_m": 289.29,
+   "discount_rate": 9.0396,
+   "weighted_avg_rate": 9.938,
+   "target_total_ghs_m": 5406.0,
+   "source": "https://www.bog.gov.gh/wp-content/uploads/2026/12/Auctresult2038.pdf"
+  },
+  {
+   "tenor": 182,
+   "tender": 2038,
+   "auction_date": "2026-12-18",
+   "value_date": "2026-12-21",
+   "received_ghs_m": 466.96,
+   "accepted_ghs_m": 441.96,
+   "discount_rate": 5.9199,
+   "weighted_avg_rate": 6.1005,
+   "target_total_ghs_m": 5406.0,
+   "source": "https://www.bog.gov.gh/wp-content/uploads/2026/12/Auctresult2038.pdf"
+  },
+  {
+   "tenor": 91,
+   "tender": 2038,
+   "auction_date": "2026-12-18",
+   "value_date": "2026-12-21",
+   "received_ghs_m": 1994.79,
+   "accepted_ghs_m": 1844.79,
+   "discount_rate": 4.7723,
+   "weighted_avg_rate": 4.83,
+   "target_total_ghs_m": 5406.0,
+   "source": "https://www.bog.gov.gh/wp-content/uploads/2026/12/Auctresult2038.pdf"
+  },
   {
    "tenor": 364,
    "tender": 2037,
@@ -17138,6 +17174,14 @@
    ]
   },
   "https://www.bog.gov.gh/wp-content/uploads/2026/12/Auctresult2037.pdf": {
+   "status": "parsed",
+   "tenors": [
+    91,
+    182,
+    364
+   ]
+  },
+  "https://www.bog.gov.gh/wp-content/uploads/2026/12/Auctresult2038.pdf": {
    "status": "parsed",
    "tenors": [
     91,

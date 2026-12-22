@@ -3,18 +3,28 @@
  "publisher": "Central Bank of Nigeria",
  "source": "https://www.cbn.gov.ng/rates/mnymktind.html",
  "compiled_by": "Afronomics (afronomicsfeed.com)",
- "read_at": "2026-12-18T22:04:20+00:00",
+ "read_at": "2026-12-21T21:09:52+00:00",
  "note": "Money Market Indicators as the CBN publishes them, % a year: monetary policy rate, Treasury bill rate, savings deposit rate, deposit rates by term, prime and maximum lending rates.",
  "rows": [
+  {
+   "month": "2026-11",
+   "mpr": 23.0,
+   "tbill": 15.77,
+   "savings": 6.99,
+   "deposit_3m": 10.98,
+   "deposit_12m": 9.31,
+   "prime_lending": 19.04,
+   "max_lending": 32.62
+  },
   {
    "month": "2026-10",
    "mpr": 23.0,
    "tbill": 15.47,
-   "savings": 5.35,
-   "deposit_3m": 11.56,
-   "deposit_12m": 9.48,
-   "prime_lending": 18.61,
-   "max_lending": 33.11
+   "savings": 5.36,
+   "deposit_3m": 10.33,
+   "deposit_12m": 10.5,
+   "prime_lending": 19.04,
+   "max_lending": 32.62
   },
   {
    "month": "2026-09",
@@ -1195,16 +1205,6 @@
    "deposit_12m": 10.76,
    "prime_lending": 17.09,
    "max_lending": 28.55
-  },
-  {
-   "month": "2016-11",
-   "mpr": 14.0,
-   "tbill": 13.99,
-   "savings": 4.28,
-   "deposit_3m": 8.63,
-   "deposit_12m": 10.14,
-   "prime_lending": 17.06,
-   "max_lending": 28.53
   }
  ]
 }

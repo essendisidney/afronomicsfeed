@@ -23,10 +23,10 @@
   "bonds:zambia": "2026-10-13"
  },
  "overall": {
-  "timed": 48,
-  "results": 122,
-  "p50_h": 6.1,
-  "p90_h": 17.2
+  "timed": 49,
+  "results": 124,
+  "p50_h": 6.0,
+  "p90_h": 17.0
  },
  "summary": [
   {
@@ -55,10 +55,10 @@
    "kind": "bills",
    "market": "ghana",
    "name": "Ghana",
-   "results": 8,
-   "timed": 8,
-   "p50_h": 4.9,
-   "p90_h": 12.7,
+   "results": 9,
+   "timed": 9,
+   "p50_h": 3.0,
+   "p90_h": 12.3,
    "publisher_time": "upload time in the Bank of Ghana's media index",
    "status": "measured"
   },
@@ -165,7 +165,7 @@
    "kind": "bonds",
    "market": "egypt",
    "name": "Egypt",
-   "results": 9,
+   "results": 10,
    "timed": 0,
    "p50_h": null,
    "p90_h": null,
@@ -219,6 +219,15 @@
  ],
  "results": [
   {
+   "key": "bonds:egypt:2026-12-22",
+   "kind": "bonds",
+   "market": "egypt",
+   "date": "2026-12-22",
+   "first_seen_at": "2026-12-21T21:07:28+00:00",
+   "published_at": null,
+   "published_how": null
+  },
+  {
    "key": "bonds:zambia:2026-12-18",
    "kind": "bonds",
    "market": "zambia",
@@ -227,6 +236,16 @@
    "published_at": "2026-12-18T14:12:00+00:00",
    "published_how": "last-changed time of the auction entry in the Bank of Zambia's JSON:API",
    "delay_h": 3.58
+  },
+  {
+   "key": "bills:ghana:2026-12-18",
+   "kind": "bills",
+   "market": "ghana",
+   "date": "2026-12-18",
+   "first_seen_at": "2026-12-19T17:41:42+00:00",
+   "published_at": "2026-12-19T16:28:38+00:00",
+   "published_how": "upload time in the Bank of Ghana's media index",
+   "delay_h": 1.22
   },
   {
    "key": "bonds:morocco:2026-12-16",
@@ -1365,5 +1384,5 @@
    "published_how": null
   }
  ],
- "updated_at": "2026-12-18T17:50:58+00:00"
+ "updated_at": "2026-12-21T21:10:58+00:00"
 }

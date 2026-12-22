@@ -2,7 +2,7 @@
  "note": "What scripts/telegram_post.py has already posted to the Telegram channel, by item.",
  "posted": {
   "bills:egypt": "2026-12-15",
-  "bills:ghana": "2026-12-14",
+  "bills:ghana": "2026-12-21",
   "bills:kenya": "2026-12-07",
   "bills:malawi": "2026-12-15",
   "bills:mozambique": "2026-12-09",
@@ -29,6 +29,7 @@
   "story:sending-200-dollars-to-south-africa-what-it-costs": "2026-10-21",
   "story:sending-200-dollars-to-uganda-what-it-costs": "2026-10-19",
   "story:tanzania-one-year-bill-rises-to-6-66": "2026-12-07",
+  "story:uganda-diesel-ugx-7206-prices-november-2026": "2026-12-19",
   "story:uganda-one-year-bill-rises-to-14-50": "2026-10-27"
  }
 }

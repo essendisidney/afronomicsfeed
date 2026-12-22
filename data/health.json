@@ -4,16 +4,16 @@
  "checked_on": "2026-12-22",
  "summary": {
   "failed": 2,
-  "late": 12,
+  "late": 11,
   "gap": 1,
-  "ok": 26
+  "ok": 27
  },
  "items": [
   {
    "area": "Money market funds",
    "name": "Madison Money Market Fund",
    "status": "failed",
-   "detail": "not read on the last run: error: ConnectTimeout: ConnectTimeoutError(<HTTPSConnection(host='www.madison.co.ke', port=443) at 0x7fd6c16fbf50>, 'Connection to www.madison.co.ke timed out. (connect timeout=20)'))",
+   "detail": "not read on the last run: error: ConnectTimeout: ConnectTimeoutError(<HTTPSConnection(host='www.madison.co.ke', port=443) at 0x7fe08fbfac60>, 'Connection to www.madison.co.ke timed out. (connect timeout=20)'))",
    "latest": null,
    "due_by": null,
    "link": "/rates/kenya/money-market-funds"
@@ -61,15 +61,6 @@
    "detail": "latest prices 26 Nov",
    "latest": "2026-11-26",
    "due_by": "2026-12-05",
-   "link": "/markets/eurobonds"
-  },
-  {
-   "area": "Eurobond yields",
-   "name": "Nigeria",
-   "status": "late",
-   "detail": "latest prices 17 Dec",
-   "latest": "2026-12-17",
-   "due_by": "2026-12-21",
    "link": "/markets/eurobonds"
   },
   {
@@ -184,9 +175,9 @@
    "area": "Bond auctions",
    "name": "Morocco",
    "status": "ok",
-   "detail": "latest result 16 Dec (auctions weekly)",
-   "latest": "2026-12-16",
-   "due_by": "2026-12-28",
+   "detail": "latest result 22 Dec (auctions weekly)",
+   "latest": "2026-12-22",
+   "due_by": "2027-01-03",
    "link": "/markets/bonds/morocco"
   },
   {
@@ -206,6 +197,15 @@
    "latest": "2026-12-18",
    "due_by": "2027-02-08",
    "link": "/markets/bonds/zambia"
+  },
+  {
+   "area": "Eurobond yields",
+   "name": "Nigeria",
+   "status": "ok",
+   "detail": "latest prices 21 Dec",
+   "latest": "2026-12-21",
+   "due_by": "2026-12-25",
+   "link": "/markets/eurobonds"
   },
   {
    "area": "Money market funds",
@@ -328,9 +328,9 @@
    "area": "T-bill auctions",
    "name": "Malawi",
    "status": "ok",
-   "detail": "latest auction 15 Dec (auctions weekly)",
-   "latest": "2026-12-15",
-   "due_by": "2026-12-25",
+   "detail": "latest auction 22 Dec (auctions weekly)",
+   "latest": "2026-12-22",
+   "due_by": "2027-01-02",
    "link": "/markets/tbills/malawi"
   },
   {
@@ -383,7 +383,7 @@
   {
    "name": "African auctions",
    "result": "success",
-   "day": "2026-12-21",
+   "day": "2026-12-22",
    "failures_in_row": 0
   },
   {
@@ -401,7 +401,7 @@
   {
    "name": "Forecast ledger",
    "result": "success",
-   "day": "2026-12-21",
+   "day": "2026-12-22",
    "failures_in_row": 0
   },
   {
@@ -413,7 +413,7 @@
   {
    "name": "IndexNow",
    "result": "success",
-   "day": "2026-12-21",
+   "day": "2026-12-22",
    "failures_in_row": 0
   },
   {

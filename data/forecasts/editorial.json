@@ -1209,6 +1209,42 @@
    "unit": "% of gross loans",
    "check_source": "Central Bank of Kenya, MPC press release after the February 2027 meeting (centralbank.go.ke)",
    "check_date": "2027-03-15"
+  },
+  {
+   "id": "RC-2026-12-23-paye-line-left-behind-1",
+   "receipt": "2026-12-23-paye-line-left-behind",
+   "written_at": "2026-12-23T00:41:41Z",
+   "statement": "KNBS's overall consumer price index for December 2026 is at least 158.30, so the 2020 tax-free line, kept level with prices, is at least KES 35,017",
+   "measure": "Kenya overall CPI (February 2019 = 100), December 2026, as KNBS first publishes it",
+   "comparator": ">=",
+   "threshold": 158.3,
+   "unit": "index points",
+   "check_source": "KNBS, The Kenya Consumer Price Index and Inflation Report, December 2026 (knbs.or.ke)",
+   "check_date": "2027-01-05"
+  },
+  {
+   "id": "RC-2026-12-23-paye-line-left-behind-2",
+   "receipt": "2026-12-23-paye-line-left-behind",
+   "written_at": "2026-12-23T00:41:41Z",
+   "statement": "For July 2027 payroll, the monthly taxable pay below which no PAYE is due is still under KES 35,017",
+   "measure": "Highest monthly taxable pay on which PAYE after personal relief is nil, under the bands and relief KRA publishes for July 2027 payroll, in KES",
+   "comparator": "<",
+   "threshold": 35017,
+   "unit": "KES a month",
+   "check_source": "KRA, PAYE rates (kra.go.ke, Individual, PAYE) and KRA public notices in force for July 2027 payroll",
+   "check_date": "2027-08-09"
+  },
+  {
+   "id": "RC-2026-12-23-paye-line-left-behind-3",
+   "receipt": "2026-12-23-paye-line-left-behind",
+   "written_at": "2026-12-23T00:41:41Z",
+   "statement": "KNBS's overall consumer price index for June 2027 is at least 160.00",
+   "measure": "Kenya overall CPI (February 2019 = 100), June 2027, as KNBS first publishes it",
+   "comparator": ">=",
+   "threshold": 160.0,
+   "unit": "index points",
+   "check_source": "KNBS, The Kenya Consumer Price Index and Inflation Report, June 2027 (knbs.or.ke)",
+   "check_date": "2027-07-05"
   }
  ],
  "outcomes": [],

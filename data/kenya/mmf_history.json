@@ -5,6 +5,14 @@
 "rows": [
 {
 "date": "2026-12-23",
+"name": "Madison Money Market Fund",
+"manager": "Madison Investment Managers",
+"source": "https://www.madison.co.ke/investmentmanagers/madison-money-market-fund/",
+"daily_yield": 9.89,
+"effective_annual_yield": 10.39
+},
+{
+"date": "2026-12-23",
 "name": "Kasha Money Market Fund",
 "manager": "Orient Asset Managers",
 "source": "https://www.orientasset.co.ke/",

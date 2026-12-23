@@ -24,7 +24,7 @@
  },
  "overall": {
   "timed": 50,
-  "results": 131,
+  "results": 132,
   "p50_h": 5.7,
   "p90_h": 16.7
  },
@@ -44,7 +44,7 @@
    "kind": "bills",
    "market": "nigeria",
    "name": "Nigeria",
-   "results": 8,
+   "results": 9,
    "timed": 0,
    "p50_h": null,
    "p90_h": null,
@@ -218,6 +218,15 @@
   }
  ],
  "results": [
+  {
+   "key": "bills:nigeria:2026-12-23",
+   "kind": "bills",
+   "market": "nigeria",
+   "date": "2026-12-23",
+   "first_seen_at": "2026-12-23T18:57:55+00:00",
+   "published_at": null,
+   "published_how": null
+  },
   {
    "key": "bonds:morocco:2026-12-22",
    "kind": "bonds",
@@ -1448,5 +1457,5 @@
    "published_how": null
   }
  ],
- "updated_at": "2026-12-23T11:36:29+00:00"
+ "updated_at": "2026-12-23T19:09:14+00:00"
 }

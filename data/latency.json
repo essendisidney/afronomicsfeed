@@ -24,7 +24,7 @@
  },
  "overall": {
   "timed": 50,
-  "results": 128,
+  "results": 131,
   "p50_h": 5.7,
   "p90_h": 16.7
  },
@@ -132,7 +132,7 @@
    "kind": "bills",
    "market": "mozambique",
    "name": "Mozambique",
-   "results": 11,
+   "results": 14,
    "timed": 4,
    "p50_h": null,
    "p90_h": null,
@@ -238,6 +238,15 @@
    "published_how": null
   },
   {
+   "key": "bills:mozambique:2026-12-22",
+   "kind": "bills",
+   "market": "mozambique",
+   "date": "2026-12-22",
+   "first_seen_at": "2026-12-23T11:26:25+00:00",
+   "published_at": null,
+   "published_how": null
+  },
+  {
    "key": "bills:malawi:2026-12-22",
    "kind": "bills",
    "market": "malawi",
@@ -261,6 +270,15 @@
    "market": "southafrica",
    "date": "2026-12-21",
    "first_seen_at": "2026-12-22T11:29:54+00:00",
+   "published_at": null,
+   "published_how": null
+  },
+  {
+   "key": "bills:mozambique:2026-12-21",
+   "kind": "bills",
+   "market": "mozambique",
+   "date": "2026-12-21",
+   "first_seen_at": "2026-12-23T11:26:25+00:00",
    "published_at": null,
    "published_how": null
   },
@@ -319,6 +337,15 @@
    "market": "nigeria",
    "date": "2026-12-16",
    "first_seen_at": "2026-12-16T23:01:19+00:00",
+   "published_at": null,
+   "published_how": null
+  },
+  {
+   "key": "bills:mozambique:2026-12-16",
+   "kind": "bills",
+   "market": "mozambique",
+   "date": "2026-12-16",
+   "first_seen_at": "2026-12-23T11:26:25+00:00",
    "published_at": null,
    "published_how": null
   },
@@ -1421,5 +1448,5 @@
    "published_how": null
   }
  ],
- "updated_at": "2026-12-22T19:25:00+00:00"
+ "updated_at": "2026-12-23T11:36:29+00:00"
 }

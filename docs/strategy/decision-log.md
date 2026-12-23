@@ -439,3 +439,22 @@ what we changed. Newest at the bottom. Read this first every week.
   migration. No price, product, Paystack or email change.
 - **How we will know:** next Wednesday, `pricing_cta_click` rows ending `,pack` or `,pack_sample` and `/pack` visitor-days
   against this week's 0.
+
+### D-039 · 23 Dec 2026 · The pilot offer on every dated T-bill auction page (money sprint)
+- **Found (VERIFIED, read-only SQL, 23 Dec, counts only):** 0 real payments (1 test row ever); deals 90 `prospect`,
+  35 `contacted`, 3 `pilot`, 1 `lost`, none touched since 8 Dec; 0 leads since 16 Dec (4 ever); no key issued since
+  30 Oct, 0 key calls in the last 7 days; `survey_answers` 0 rows; 0 `checkout_start`, 0 `pricing_cta_click`, 0
+  pilot-form events and 0 downloads 16–22 Dec. Page visitor-days 223 against 254 (US 132, Kenya 15, UK 10, Nigeria 7);
+  google.com 22, bing.com 9, chatgpt 7. D-038 check: 0 `,pack` or `,pack_sample` clicks, `/pack` 0 visitor-days,
+  Kenya bill and bond pages 7 visitor-days (15 the week before), while the Kenya T-bill file is still stuck at 7 Dec
+  behind CBK's bot check (`data/health.json`; GitHub run of 22 Dec).
+- **The leak:** over 30 days the dated T-bill pages of the ten other markets drew 45 visitor-days, 25 from outside
+  the US and 10 from search or answer engines, as many as the main T-bill pages; they were the only auction pages
+  with no paid offer (main bill and bond pages carry `PilotOffer`, dated bond pages a pilot card, Kenya pages D-038).
+- **No build-list item was open:** 5 is blocked by D-034; 6 needs a first payment; 9 needs a pilot to ask; 10 needs
+  the D-004 result. 1–4, 7 and 8 have shipped.
+- **Shipped:** `PilotOffer` under the results on `/markets/tbills/[country]/[date]`; its link carries
+  `?from=tbills-<market>-<date>`, which `PilotForm` already sends as the lead's source. Same pilot, same copy, no price,
+  Paystack, email or migration change.
+- **How we will know:** next Wednesday, `pricing_cta_click` on `/markets/tbills/<market>/<date>` paths and any lead
+  whose source carries `from=tbills-`, against 0 this week. Small numbers: one click is a signal, zero is not a verdict.

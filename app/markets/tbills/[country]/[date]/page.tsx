@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { AuctionNav, StoryBody } from "@/components/data/AuctionStory";
 import { NewsletterBand } from "@/components/data/NewsletterBand";
 import { PageShell } from "@/components/data/PageShell";
+import { PilotOffer } from "@/components/data/PilotOffer";
 import { SectionTitle, SourceLine } from "@/components/data/parts";
 import { AlertButton } from "@/components/ui/AlertButton";
 import { CiteBlock } from "@/components/ui/CiteBlock";
@@ -110,6 +111,7 @@ export default async function MarketAuctionPage({ params }: Props) {
             Real yields and demand across Africa
           </Link>
         </div>
+        <PilotOffer next={`/markets/tbills/${market.slug}/${week.date}`} from={`tbills-${market.slug}-${week.date}`} />
       </section>
 
       <AuctionNav base={`/markets/tbills/${market.slug}`} newer={newer?.date ?? null} older={older?.date ?? null} />

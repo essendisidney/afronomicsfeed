@@ -133,6 +133,13 @@ global data pilot. `components/data/PackOffer.tsx` now offers the pack and its f
 `/markets/kenya-bonds` and every dated Kenya auction page, priced from the rate card. Clicks are told apart in
 `events_daily` as `pricing_cta_click` with `,pack`, `,pack_sample` or `,pilot` after the path (D-038).
 
+**Status, 23 Dec 2026 (money sprint).** Still no gate open (0 payments, no pilot asking, D-004 not met; 5 blocked by
+D-034). Leak fixed instead: **the dated T-bill auction pages for the ten non-Kenyan markets had no paid offer.** They drew
+45 visitor-days in 30 days (25 outside the US, 10 from search or answer engines), as many as the main T-bill pages,
+which carry `PilotOffer`; the dated bond pages already had one. `PilotOffer` now sits under the results on every
+`/markets/tbills/[country]/[date]` page, and its link carries `?from=tbills-<market>-<date>` so a pilot request made
+from it is attributed to that auction (D-039).
+
 Not on the list until a gate opens: new Edge markets (§3), MCP connector and Snowflake (after the first payer), the
 consumer tools (D-001, parked), tenders (D-002), and local payment accounts outside Kenya (D-014).
 

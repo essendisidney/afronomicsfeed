@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { eaDate, eaPct, eaTenor, type EaCountry } from "@/lib/data/east-africa";
+import { eaBankDate, eaDate, eaPct, eaTenor, type EaCountry } from "@/lib/data/east-africa";
 
 /** Source URLs as the publishers print them can carry spaces; encode only those, never an existing %-escape. */
 export const srcHref = (u: string) => u.replace(/ /g, "%20");
@@ -50,7 +50,7 @@ export function CountryRates({ c }: { c: EaCountry }) {
             </p>
             <p className="mt-0.5 text-[12px] text-muted">
               {c.policy.publisher}
-              {c.policy.dateAsPrinted ? <> · bank’s date “{c.policy.dateAsPrinted}”</> : null} · read {eaDate(c.policy.readAt)}
+              {c.policy.dateAsPrinted ? <> · bank’s date {eaBankDate(c.policy.dateAsPrinted)}</> : null} · read {eaDate(c.policy.readAt)}
             </p>
           </>
         ) : (

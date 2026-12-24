@@ -70,6 +70,15 @@ export type EaChange = { country: string; slug: EaSlug; text: string; source: st
 
 const dayFmt = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 export const eaDate = (iso: string) => dayFmt.format(new Date(`${iso.slice(0, 10)}T12:00:00Z`));
+/** A bank's own date in words: "07/10/2026" and "30-11-2026" are day-first, as every central bank on this page prints
+ * them, and "2026-10-05" is ISO; anything else ("3rd Quarter 2026") is shown as printed. A reader abroad cannot tell
+ * 7 October from 10 July in "07/10/2026". */
+export const eaBankDate = (printed: string) => {
+  const dmy = printed.trim().match(/^(\d{1,2})[/.-](\d{1,2})[/.-](\d{4})$/);
+  const iso = dmy ? `${dmy[3]}-${dmy[2].padStart(2, "0")}-${dmy[1].padStart(2, "0")}` : /^\d{4}-\d{2}-\d{2}$/.test(printed.trim()) ? printed.trim() : null;
+  if (!iso || Number(iso.slice(5, 7)) > 12 || Number(iso.slice(8, 10)) > 31) return printed;
+  return eaDate(iso);
+};
 export const eaPct = (v: number) => `${v.toFixed(2)}%`;
 /** Basis points, rounded to whole points. */
 export const eaBps = (pp: number) => Math.round(pp * 100);

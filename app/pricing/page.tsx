@@ -166,7 +166,8 @@ function cell(value: boolean | string) {
         <span className="sr-only">Not included</span>
       </>
     );
-  return <span className="text-xs text-ink-soft">{value}</span>;
+  // Wraps and hyphenates inside a narrow phone column ("By agree-ment") instead of running out of the table.
+  return <span lang="en" className="text-[11px] text-ink-soft [hyphens:auto] sm:text-xs">{value}</span>;
 }
 
 export default async function PricingPage({
@@ -385,12 +386,12 @@ export default async function PricingPage({
         <section className="mt-14">
           <SectionTitle kicker="Compare" title="What each plan includes" />
           <TableScroll label="What each plan includes" className="mt-4">
-            {/* On a phone all four plans fit beside the feature (short "Embeds" label, tight cells) instead of two of
-                them hiding off to the right; from sm the plan columns share the width equally. */}
-            <table className="data-table sm:min-w-[36rem] sm:table-fixed">
+            {/* On a phone all four plans fit beside the feature (short plan labels, tight cells) instead of two of them
+                hiding off to the right; at every width the plan columns share what the feature column leaves equally. */}
+            <table className="data-table table-fixed sm:min-w-[36rem]">
               <thead>
                 <tr>
-                  <th scope="col" className="sm:w-[44%]">Feature</th>
+                  <th scope="col" className="w-[34%] sm:w-[44%]">Feature</th>
                   {tiers.map((tier) => {
                     const label = readerCopy[tier.name]?.label ?? tier.name;
                     const short = label.split(" ")[0];
@@ -414,7 +415,7 @@ export default async function PricingPage({
                       {label}
                     </th>
                     {values.map((value, index) => (
-                      <td key={index} className="px-1 text-center text-[12.5px] sm:px-2 sm:text-[0.9rem]">
+                      <td key={index} className="px-0.5 text-center text-[12.5px] sm:px-2 sm:text-[0.9rem]">
                         {cell(value)}
                       </td>
                     ))}

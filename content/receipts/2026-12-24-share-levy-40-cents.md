@@ -83,7 +83,7 @@ charts:
       - { label: "NSE levy", value: 1.2 }
       - { label: "CMA levy", value: 1.2 }
       - { label: "CDSC levy", value: 1.2 }
-      - { label: "Guarantee Fund", value: 0.1 }
+      - { label: "CDSC Guarantee Fund", value: 0.1 }
       - { label: "Investor Compensation Fund", value: 0.1 }
     highlight: ["CDSC levy"]
   - type: bar
@@ -126,7 +126,7 @@ The levy paid to the Central Depository and Settlement Corporation (CDSC) rises 
 
 (Facts) CDSC's own fees page, read on 24 December 2026, still shows the transaction levy at 0.08% of equity turnover.
 
-(Facts) The other charges on a trade of up to KES 100,000 do not change, Godwin Kirimi's newsletter, Serrari Group and BusinessDay (Nigeria) all report: a brokerage commission of 1.76%, an NSE levy of 0.12%, a CMA levy of 0.12%, 0.01% to the CDSC Guarantee Fund and 0.01% to the Investor Compensation Fund. The three put total fees at 2.10% before the change and 2.14% after, excluding stamp duty.
+(Facts) The other charges on a trade of up to KES 100,000 do not change, Godwin Kirimi's newsletter, Serrari Group and BusinessDay (Nigeria) all report. They are a brokerage commission of 1.76%, an NSE levy of 0.12%, a CMA levy of 0.12%, 0.01% to the CDSC Guarantee Fund and 0.01% to the Investor Compensation Fund. The three put total fees at 2.10% before the change and 2.14% after, excluding stamp duty.
 
 ## What the numbers show
 

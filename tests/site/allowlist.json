@@ -42,6 +42,12 @@
       "page": "/weekly/listed-bank-results-week-checklist",
       "match": "guaranteed",
       "reason": "Lists the words this series will not use (\"Words we will not use in this series: buy, sell, hold, overweight, price target, guaranteed\"); it is the opposite of a claim. The example in docs/qa.md, missing from this file."
+    },
+    {
+      "check": "copy",
+      "page": "*",
+      "match": "cdsc guarantee fund",
+      "reason": "The name of the CDSC Guarantee Fund, a 0.01% charge on NSE equity trades, listed in the NSE share-levy Receipt's fee table; a charge, not a promise."
     }
   ]
 }

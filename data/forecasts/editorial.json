@@ -1245,6 +1245,30 @@
    "unit": "index points",
    "check_source": "KNBS, The Kenya Consumer Price Index and Inflation Report, June 2027 (knbs.or.ke)",
    "check_date": "2027-07-05"
+  },
+  {
+   "id": "RC-2026-12-24-share-levy-40-cents-1",
+   "receipt": "2026-12-24-share-levy-40-cents",
+   "written_at": "2026-12-24T00:58:01Z",
+   "statement": "By 31 January 2027, CDSC's own fees page shows the equity transaction levy at 0.12% of turnover or more",
+   "measure": "CDSC transaction levy on equities as shown on cdsckenya.com/cdsc-fees, % of equity turnover, read on 31 January 2027",
+   "comparator": ">=",
+   "threshold": 0.12,
+   "unit": "% of value traded",
+   "check_source": "CDSC, CDSC Fees page (cdsckenya.com/cdsc-fees)",
+   "check_date": "2027-01-31"
+  },
+  {
+   "id": "RC-2026-12-24-share-levy-40-cents-2",
+   "receipt": "2026-12-24-share-levy-40-cents",
+   "written_at": "2026-12-24T00:58:01Z",
+   "statement": "No cut to the 1.76% brokerage commission on equity trades of up to KES 100,000 takes effect by 30 June 2027",
+   "measure": "Maximum brokerage commission on equity trades of up to KES 100,000 in the Capital Markets regulations or a CMA notice in force on 30 June 2027, in percent",
+   "comparator": ">=",
+   "threshold": 1.76,
+   "unit": "% of value traded",
+   "check_source": "Capital Markets Authority (cma.or.ke, regulatory framework and notices) and Kenya Law (Legal Notice 197 of 2025 and any amendment)",
+   "check_date": "2027-07-15"
   }
  ],
  "outcomes": [],

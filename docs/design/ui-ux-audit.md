@@ -920,3 +920,26 @@ Screenshots: session scratchpad, `…/scratchpad/uiux-w52/` (`before-<page>-<wid
 Checks: `npx tsc --noEmit -p .`, `npx eslint` on changed files, `python3 -m pytest -q tests/site` (311 passed, 13
 skipped), `next build` (2,021 pages), `scripts/site-qa.mjs` PASS on the usual list (84 × 4) and on this pass's 64 pages
 (64 × 4), all with `--skip-links '^/api/data/'`.
+
+## Follow-up, same day (24 Dec): the items left above
+
+- **Phone pricing grid** (`/pricing` "What each plan includes"): the four plan columns were sized by their content at
+  390px (Open, Pro and Team bunched, the last column wide). The table is now fixed-layout at every width (feature
+  column 34% on phones), text cells 11px on phones and hyphenated, so "Summaries" and "By agreement" fit unbroken.
+- **Today's Companies & IPOs row**: Markets-desk Receipts about the share market (NSE, shares, listings, CDSC) were filed
+  under "Borrowing" with the bills and the shilling, so the row got nothing new after October (the 24 Dec NSE share
+  levy Receipt sat under Borrowing). They now go to Companies & IPOs (`receiptTopic`, `lib/front-page.ts`), and a row
+  whose newest story is over 30 days old is placed below the fresh rows. On 24 Dec the levy Receipt is the lead story,
+  so the row still shows October items, now last.
+- **Central banks' own dates** ("07/10/2026", "30-11-2026", "2026-10-05") read "7 Oct 2026" on `/east-africa` and the
+  `/rates/policy` board (`eaBankDate`; day-first, as every bank on the board prints them; anything else, e.g. "4th
+  Quarter 2026", as printed). A reader abroad could not tell 7 October from 10 July.
+- **`/pack` checkout on production**: both Paystack buttons ("Subscribe the committee", "Subscribe with alerts") render on
+  the live deployment; sandbox only.
+- **Kenya figures late**: not a reader bug. Since early December centralbank.go.ke answers automated requests, GitHub's
+  included, with a Sucuri firewall JavaScript challenge (status 307, "Javascript is required", read with the Probe
+  workflow on 24 Dec), so the bill and bond readers and the CBK policy-rate read get no page. Getting around a
+  publisher's bot check is not something the site does; the routes are CBK allowlisting `AfronomicsBot`, or the desk
+  entering results from the published notices. For the founder.
+- Still left: the 2026 launch-rate line (the founder will handle it); `/east-africa`'s alert box and Morning band
+  (different products, kept).

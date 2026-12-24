@@ -93,6 +93,12 @@ export function briefFigure(a: Article): StoryCard["figure"] {
 
 const briefKind = (a: Article): StoryKind => (/^(How to|Anatomy of|When the)\b/i.test(a.title) ? "Explainer" : "Data");
 
+/** A Markets-desk Receipt about the share market (trading costs, listings, an offer) belongs in "Companies & IPOs", not
+ * with the bills and the shilling under "Borrowing". */
+const EQUITY_RX = /\b(NSE|Nairobi Securities Exchange|stock exchange|shares?|equit(?:y|ies)|IPO|listed|listing|CDSC)\b/i;
+const receiptTopic = (r: Receipt): TopicId =>
+  r.sector === "markets" && EQUITY_RX.test(`${r.title} ${(r.entities ?? []).join(" ")}`) ? "companies" : (sectorTopic[r.sector] ?? "money");
+
 export function receiptCard(r: Receipt): StoryCard {
   const desk = deskSlug(r.desk) ?? (r.sector as DeskSlug);
   const tile = r.tiles[0];
@@ -104,7 +110,7 @@ export function receiptCard(r: Receipt): StoryCard {
     kind: r.type === "verdict" ? "Verdict" : "Data",
     desk,
     deskLabel: sectorNames[desk] ?? desk,
-    topic: sectorTopic[r.sector] ?? "money",
+    topic: receiptTopic(r),
     figure: tile ? { value: tile.value, label: tile.label } : null,
     order: 0,
   };
@@ -154,7 +160,12 @@ export function frontPageRows(leadSlug: string | null, receipts: Receipt[] = vis
       const shown = now == null ? items.slice(0, PER_ROW) : rotateRow(items, PER_ROW, now, i).sort(byDateDesc);
       return { ...row, items: shown, more: top ? `/receipts?sector=${top}` : "/stories" };
     })
-    .filter((row) => row.items.length > 0);
+    .filter((row) => row.items.length > 0)
+    // A row whose newest story is over a month old goes below the fresh rows, so Today never opens a section with
+    // October news in December; the order is otherwise unchanged (a stable sort).
+    .map((row, i) => ({ row, i, stale: Date.parse(`${row.items[0].date}T00:00:00Z`) < (now ?? Date.now()) - 30 * DAY }))
+    .sort((a, b) => Number(a.stale) - Number(b.stale) || a.i - b.i)
+    .map(({ row }) => row);
 }
 
 const DAY = 86_400_000;

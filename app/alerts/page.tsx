@@ -9,6 +9,7 @@ import { auctionCalendar } from "@/lib/data/bill-measures";
 import { latestByTenor, loadTbills } from "@/lib/data/kenya-tbills";
 import { renderTime } from "@/lib/data/fetcher";
 import { billMarkets, latestBills, loadBillMarket } from "@/lib/data/sovereign-bills";
+import { formatDate } from "@/lib/format";
 import { site } from "@/lib/site";
 import { fitDescription } from "@/lib/seo";
 
@@ -36,7 +37,7 @@ export default function AlertsPage() {
       lede={
         <p>
           Pick the markets you watch. When the central bank publishes an auction result, Afronomics reads it, checks it and sends one notification
-          with the rates and the change — usually within minutes, always with the source. Free; no app store; works on Android, desktop, and on
+          with the rates and the change, always with the source. Free; no app store; works on Android, desktop, and on
           iPhone once the site is added to the home screen.
         </p>
       }
@@ -49,7 +50,7 @@ export default function AlertsPage() {
           </div>
           <p className="mt-5 text-[14px] font-semibold text-ink">Prefer WhatsApp or email?</p>
           <p className="mt-1 leading-6">
-            The Kenya result on WhatsApp within minutes is KES 300 a month on the{" "}
+            The Kenya result on WhatsApp is KES 300 a month on the{" "}
             <Link href="/prices#readers" className="underline underline-offset-2">
               price guide
             </Link>
@@ -98,7 +99,7 @@ export default function AlertsPage() {
                     {[k91 ? `91-day ${k91.weighted_avg_rate.toFixed(3)}%` : null, k364 ? `364-day ${k364.weighted_avg_rate.toFixed(3)}%` : null]
                       .filter(Boolean)
                       .join(", ")}{" "}
-                    (value date {(k364 ?? k91)!.value_date}).
+                    (value date {formatDate((k364 ?? k91)!.value_date)}).
                   </span>
                 ) : null}
               </li>
@@ -141,12 +142,12 @@ export default function AlertsPage() {
                       <Link href={m.href} className="-my-3 inline-flex min-h-11 items-center text-[15px] font-semibold text-ink hover:text-accent sm:my-0 sm:min-h-0">
                         {m.country}
                       </Link>
-                      <span className="text-[12px] text-muted">{next.get(m.slug) ? `next expected ${next.get(m.slug)}` : ""}</span>
+                      <span className="text-[12px] text-muted">{next.get(m.slug) ? `next expected ${formatDate(next.get(m.slug)!)}` : ""}</span>
                     </div>
                     <p className="mt-1 text-sm text-ink-soft">
                       {y ? (
                         <>
-                          Latest {y.tenor}-day <strong className="text-ink">{y.rate.toFixed(2)}%</strong> on {y.date} · {m.publisher}
+                          Latest {y.tenor}-day <strong className="text-ink">{y.rate.toFixed(2)}%</strong> on {formatDate(y.date)} · {m.publisher}
                         </>
                       ) : (
                         m.publisher

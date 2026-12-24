@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 };
 
 const dateFmt = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
-const kes = (m: number | null | undefined) => (m == null ? "—" : `KES ${(m / 1000).toFixed(1)}bn`);
+const kes = (m: number | null | undefined) => (m == null ? "—" : `KES ${(m / 1000).toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}bn`);
 const pct = (v: number | null | undefined, d = 3) => (v == null ? "—" : `${v.toFixed(d)}%`);
 
 export default function KenyaBondsPage() {

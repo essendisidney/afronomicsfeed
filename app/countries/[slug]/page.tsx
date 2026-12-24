@@ -42,6 +42,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   };
 }
 
+const KENYA_STORY = /\b(Kenya|Kenyan|Kenyans|KES|Ksh|NSE|CBK|Nairobi)\b/;
+
 const deskOrder: Desk[] = ["economy", "debt", "capital", "trade", "technology", "climate"];
 
 export default async function CountryPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -73,7 +75,9 @@ export default async function CountryPage({ params }: { params: Promise<{ slug: 
   const rate = fx?.rates[country.currency];
   const official = officialSources(country);
   const peers = countries.filter((item) => item.region === country.region && item.slug !== country.slug);
-  const analysis = country.iso === "KE" ? getAllArticles().slice(0, 4) : [];
+  // The Kenya desk lists Kenya stories only: the newest four whose title or summary is about Kenya (not simply the
+  // newest four briefs, which put Tanzania, Uganda and Nigeria pieces under a "Kenya desk" heading).
+  const analysis = country.iso === "KE" ? getAllArticles().filter((a) => KENYA_STORY.test(`${a.title} ${a.summary}`) && !(a.expires && a.expires < new Date(now).toISOString().slice(0, 10))).slice(0, 4) : [];
   // This country's Treasury bill and bond auction pages, where Afronomics holds the data.
   const debtLinks = countryDebtLinks(country.name);
 

@@ -208,7 +208,7 @@ export const rateCard: RateGroup[] = [
       { id: "pro", name: "Pro", amount: 1500, currency: "KES", unit: "a month", what: "Every brief in full, auction alerts as each market reports, and the web tools and CSV downloads. One seat. KES 15,000 a year.", checkout: "pro", href: "/pricing" },
       { id: "team", name: "Team", amount: 6000, currency: "KES", usd: 49, unit: "a month", what: "Five Pro seats on one invoice and priority requests for new datasets. KES 60,000 a year.", checkout: "professional", href: "/pricing" },
       { id: "trial", name: "Kenya desk trial", amount: 200, currency: "KES", unit: "for 14 days", what: "Fourteen days of Pro, paid by M-Pesa, so a desk can try it before the finance department is involved.", checkout: "trial", href: "/pricing" },
-      { id: "whatsapp", name: "Auction alerts on WhatsApp", amount: 300, currency: "KES", unit: "a month", what: "The Kenya auction result on WhatsApp within minutes of the CBK posting it, with the 91-, 182- and 364-day rates and the change. Reply to the receipt with your number.", checkout: "alerts_whatsapp" },
+      { id: "whatsapp", name: "Auction alerts on WhatsApp", amount: 300, currency: "KES", unit: "a month", what: "The Kenya auction result on WhatsApp once the site has read and checked the CBK release, with the 91-, 182- and 364-day rates and the change. Reply to the receipt with your number.", checkout: "alerts_whatsapp" },
       { id: "sms", name: "The Sunday rates SMS", amount: 100, currency: "KES", unit: "a month", what: "One text a week: the latest bill rates, the best money-market yield after tax and the shilling. Joining list open.", enquiry: "access", status: "soon" },
     ],
   },
@@ -274,10 +274,10 @@ export function priceText(i: RateItem) {
 export function aboutText(i: RateItem) {
   if (!i.amount) return "";
   if (i.currency === "USD") return `about KES ${new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 }).format(Math.round((i.amount * KES_PER_USD) / 1000) * 1000)}`;
-  if (i.usd) return `about $${i.usd}`;
+  if (i.usd) return `about $${i.usd.toLocaleString("en-US")}`;
   const usd = i.amount / KES_PER_USD;
   const rounded = usd >= 100 ? Math.round(usd / 10) * 10 : usd >= 20 ? Math.round(usd / 5) * 5 : Math.round(usd);
-  return `about $${rounded}`;
+  return `about $${rounded.toLocaleString("en-US")}`;
 }
 
 /** What a comparable costs elsewhere, so the shilling prices can be judged against the world. */

@@ -10,6 +10,7 @@ import { EnquiryForm } from "@/components/ui/EnquiryForm";
 import { paystackConfigured } from "@/lib/billing/paystack";
 import { priceText, rateItem } from "@/lib/billing/ratecard";
 import { rateOptions } from "@/lib/data/kenya-rates";
+import { formatDate } from "@/lib/format";
 import { site } from "@/lib/site";
 import { fitDescription, fitTitle } from "@/lib/seo";
 
@@ -112,7 +113,7 @@ export default async function BenchmarkingPage({ searchParams }: { searchParams:
                   </td>
                   <td data-num className="text-right text-sm">{pct(o.gross)}</td>
                   <td data-num className="text-right text-sm">{pct(o.net)}</td>
-                  <td data-num className="text-right text-sm">{o.asOf}</td>
+                  <td data-num className="text-right text-sm">{/^\d{4}-\d{2}-\d{2}$/.test(o.asOf) ? formatDate(o.asOf) : o.asOf}</td>
                 </tr>
               ))}
             </tbody>

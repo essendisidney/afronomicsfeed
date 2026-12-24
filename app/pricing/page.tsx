@@ -385,15 +385,26 @@ export default async function PricingPage({
         <section className="mt-14">
           <SectionTitle kicker="Compare" title="What each plan includes" />
           <TableScroll label="What each plan includes" className="mt-4">
-            <table className="data-table min-w-[36rem]">
+            {/* On a phone all four plans fit beside the feature (short "Embeds" label, tight cells) instead of two of
+                them hiding off to the right; from sm the plan columns share the width equally. */}
+            <table className="data-table sm:min-w-[36rem] sm:table-fixed">
               <thead>
                 <tr>
-                  <th scope="col">Feature</th>
-                  {tiers.map((tier) => (
-                    <th key={tier.name} scope="col" className="text-center">
-                      {readerCopy[tier.name]?.label ?? tier.name}
-                    </th>
-                  ))}
+                  <th scope="col" className="sm:w-[44%]">Feature</th>
+                  {tiers.map((tier) => {
+                    const label = readerCopy[tier.name]?.label ?? tier.name;
+                    const short = label.split(" ")[0];
+                    return (
+                      <th key={tier.name} scope="col" className="px-1 text-center sm:px-2">
+                        {short === label ? label : (
+                          <>
+                            <span className="sm:hidden" aria-hidden="true">{short}</span>
+                            <span className="sr-only sm:not-sr-only">{label}</span>
+                          </>
+                        )}
+                      </th>
+                    );
+                  })}
                 </tr>
               </thead>
               <tbody>
@@ -403,7 +414,7 @@ export default async function PricingPage({
                       {label}
                     </th>
                     {values.map((value, index) => (
-                      <td key={index} className="text-center">
+                      <td key={index} className="px-1 text-center text-[12.5px] sm:px-2 sm:text-[0.9rem]">
                         {cell(value)}
                       </td>
                     ))}

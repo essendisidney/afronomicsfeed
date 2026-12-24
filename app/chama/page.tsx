@@ -8,6 +8,7 @@ import { FollowUp } from "@/components/ui/FollowUp";
 import { loadHealth } from "@/lib/data/health";
 import { fundLeague, loadKenyaRates } from "@/lib/data/kenya-rates";
 import { loadTbills, type Tenor } from "@/lib/data/kenya-tbills";
+import { formatDate } from "@/lib/format";
 import { site } from "@/lib/site";
 import { fitDescription, fitTitle, withSocial } from "@/lib/seo";
 
@@ -22,6 +23,14 @@ export const metadata: Metadata = withSocial(
   "/chama",
 );
 
+/** "7 Dec 2026" for a date, "Oct 2026" for a month, as the rest of the site writes them (never ISO). */
+function when(iso: string | undefined) {
+  if (!iso) return "";
+  if (/^\d{4}-\d{2}-\d{2}$/.test(iso)) return formatDate(iso);
+  if (/^\d{4}-\d{2}$/.test(iso)) return new Intl.DateTimeFormat("en-GB", { month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(`${iso}-01T00:00:00Z`));
+  return iso;
+}
+
 export default function ChamaPage() {
   const bills = loadTbills().rows;
   const latest = (t: Tenor) => bills.find((r) => r.tenor === t);
@@ -31,18 +40,18 @@ export default function ChamaPage() {
 
   const options: ChamaOption[] = [
     ...(fund
-      ? [{ id: "mmf", label: `Money market fund (${fund.name})`, rate: fund.gross, source: `highest yield we can confirm, read ${fund.readOn}`, access: "withdraw in a few days, yield changes daily", href: "/rates/kenya/money-market-funds" }]
+      ? [{ id: "mmf", label: `Money market fund (${fund.name})`, rate: fund.gross, source: `highest yield we can confirm, read ${when(fund.readOn)}`, access: "withdraw in a few days, yield changes daily", href: "/rates/kenya/money-market-funds" }]
       : []),
     ...([91, 182, 364] as Tenor[]).flatMap((t) => {
       const r = latest(t);
       return r
-        ? [{ id: `bill${t}`, label: `${t}-day Treasury bill`, rate: r.weighted_avg_rate, source: `CBK auction of ${r.value_date}`, access: `locked ${t} days`, href: "/markets/kenya-tbills/auction", tenorDays: t, minAmount: 50000 }]
+        ? [{ id: `bill${t}`, label: `${t}-day Treasury bill`, rate: r.weighted_avg_rate, source: `CBK auction of ${when(r.value_date)}`, access: `locked ${t} days`, href: "/markets/kenya-tbills/auction", tenorDays: t, minAmount: 50000 }]
         : [];
     }),
     ...(bank
       ? [
-          { id: "deposit", label: "Bank deposit, industry average", rate: bank.deposit, source: `CBK, ${bank.month}`, access: "fixed term, ask the bank", href: "/rates/kenya" },
-          { id: "savings", label: "Bank savings account, industry average", rate: bank.savings, source: `CBK, ${bank.month}`, access: "any time", href: "/rates/kenya" },
+          { id: "deposit", label: "Bank deposit, industry average", rate: bank.deposit, source: `CBK, ${when(bank.month)}`, access: "fixed term, ask the bank", href: "/rates/kenya" },
+          { id: "savings", label: "Bank savings account, industry average", rate: bank.savings, source: `CBK, ${when(bank.month)}`, access: "any time", href: "/rates/kenya" },
         ]
       : []),
   ];

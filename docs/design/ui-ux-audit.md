@@ -795,3 +795,128 @@ Screenshots: session scratchpad, `…/scratchpad/uiux-w51/` (`before-<page>-<wid
 Checks: `npx tsc --noEmit -p .`, `npx eslint` on changed files, `python3 -m pytest -q tests/site` (308 passed, 13
 skipped), `next build` (1,988 pages), `scripts/site-qa.mjs` PASS on the usual list (84 × 4) and on this pass's 53
 pages except the two sandbox-only `/widgets` console errors (52 × 4 PASS), all with `--skip-links '^/api/data/'`.
+
+# Weekly pass 8: 24 December 2026 (ISO week 52, slice a–f)
+
+**Scope.** (a) Header, phone menu and tab bar, footer, Today, `/pricing` (with the pilot form), the pilot path
+(`/data/frontier-local-debt#pilot`, `/thank-you`), `/data/frontier-local-debt`, `/markets/bonds`, `/for-institutions`,
+`/pack`. (b) Pages changed in the last 7 days. `main` was squashed again on 19 Dec (`19b8982`, 1,344 files), so the week
+was read from the later commits and the merged pull requests (REST API): the pilot offer on every dated T-bill auction
+page (`PilotOffer` with `?from=tbills-<market>-<date>`, D-039, #397), seven new Receipts (18–24 Dec), five Pulses
+(`/pulse/*`), the Tanzania and Uganda briefs, `/morning`, `/weekly`, the ASBI release (`/markets/bill-index/release`)
+and the refreshed sample PDFs. The /about, /advertise, /advisory, /alerts and homepage files appear in the 7-day log only
+because of the squash; they are in the slice or the shared list anyway. (c) Slice a–f (week 52 mod 4 = 0): every
+sitemap page whose first segment starts a–f — `/about`, `/advertise`, `/advisory`, `/alerts`, `/archive`,
+`/benchmarking`, `/brief` and its 37 briefs (4 checked), `/buying`, `/chama`, `/compare`, `/contact`, `/corrections`,
+`/countries` and its 54 files (5 checked), `/data`, `/data-api`, the 25 `/data/*` pages (every template: indicator,
+frontier local debt and its monitor, poverty premium), `/developers`, `/diaspora`, `/east-africa`,
+`/editorial-standards`, `/explainers` and its 11 (2 checked), `/for-institutions`. 64 pages in the pass list (slice
+and this week's pages), at 390px and 1280px, light and dark, on a production build (`SUPABASE_URL` pointed at a dead
+port, `NODE_USE_ENV_PROXY=1`). (d) The latest Site QA runs on `main` (51512884619 on `ba88d0a`, 51477890725 on
+`9fa1272`, both 24 Dec) **passed** (84 pages × 4, then 56 config tests). The artifact list is readable but the download
+(`productionresultssa2.blob.core.windows.net`) still answers 403 from this sandbox; the job log says PASS with no
+failures, so there was nothing to fix from CI.
+
+Screenshots: session scratchpad, `…/scratchpad/uiux-w52/` (`before-<page>-<width>[-dark].png` and the matching
+`after-…`; `before-menu-*`).
+
+## Baseline
+
+| Check | Before | After |
+| --- | --- | --- |
+| Site QA on `main` (CI, two runs) | PASS | (unchanged) |
+| Site QA, usual list (84 pages × 4 variants, 1,120 links) | PASS | PASS |
+| Site QA, slice and this week's pages (64 × 4, 676 links) | PASS | PASS |
+| Data-table cells marked `text-right` / `text-center` that actually rendered so (own scan, 1280px) | 0 of 20 on a dated T-bill page, 0 of 72 on `/status`, 0 on any page | all |
+| Plans visible beside the feature list on `/pricing` "What each plan includes" at 390px | 2 of 4 (Team and Embeds off-screen) | 4 of 4 |
+| Timing promises the site's own latency data contradicts (`/alerts`, WhatsApp tier) | 3 ("usually within minutes", twice "within minutes"; Kenya bills median 5.7h, p90 25.6h in `data/latency.json`) | 0 |
+| Stories under "Kenya desk" on `/countries/kenya` that are about Kenya | 0 of 4 (Tanzania, Uganda, Mozambique, Nigeria) | 4 of 4 |
+| ISO dates in reader copy on `/alerts`, `/chama`, `/benchmarking`, `/for-institutions` | 21, 6, 8, 10 | 0 |
+| Pulse pages with a next step (another story, a sign-up) after the sources | 0 of 19 | 19 of 19 |
+
+## Findings, ranked (trust and conversion first)
+
+1. **Every figure column on the site was set flush left.** `.data-table th, td { text-align: left }` sat outside any
+   CSS layer in `app/globals.css`, and in Tailwind 4 an unlayered rule beats every utility, so each `text-right` on a
+   number column (the `DataTable` kit's `numeric` columns, the auction tables, `/status`, the coverage tables) and the
+   `text-center` on the `/pricing` plan grid did nothing. At 1280px a dated T-bill page spread six columns of figures
+   with ragged left edges under right-aligned intent; a treasury reader compares rates down a column. *Fixed:* the
+   `.data-table` rules moved into `@layer components`, so cell utilities win; nothing else in the rules changed.
+2. **Alert timing promises the site's own numbers contradict.** `/alerts` said "usually within minutes" and the
+   WhatsApp tier "within minutes of the CBK posting it" (on `/alerts` and in the rate card) while `data/latency.json`
+   measures Kenya bill results a median 5.7 hours after the CBK publishes (p90 25.6h, 8 timed). Left for the founder in
+   passes 4 and 6; removing an overclaim is within this pass's rules. *Fixed:* the sentences say what happens (read,
+   checked, sent with the source) and no longer promise a time; the WhatsApp line reads "once the site has read and
+   checked the CBK release". The price is unchanged.
+3. **The dated T-bill pages (this week's D-039 pages) contradicted this week's Receipt and brief.** The 16 Dec
+   Tanzania page said bids were "TZS 147.5bn against TZS 438.8bn on offer, 34% of the amount sought"; the Receipt and the
+   Wednesday brief say TZS 162.5bn of TZS 488.7bn, 33.25%. Both are right: the Bank of Tanzania also sold a 35-day bill
+   (TZS 49.9bn offered, TZS 15bn bid) that the bill dataset does not carry (`billTenors`). *Fixed* in words, no figure
+   changed (`lib/data/market-stories.ts`): "on the 91-, 182- and 364-day bills, bids totalled …", so the page says what
+   it adds up. The pilot offer itself is untouched.
+4. **`/pricing`'s plan comparison hid half the plans on a phone.** The table was 36rem wide, so at 390px Team and
+   "Embeds and research" sat off-screen behind a scroll shadow; a reader saw Open and Pro only. *Fixed:* on phones the
+   four plans fit beside the feature (header "Embeds", the full name kept for screen readers; tighter cells); from
+   `sm` the plan columns share the width equally (`table-fixed`, feature column 44%) instead of crowding left under a
+   wide feature column.
+5. **"Kenya desk" on `/countries/kenya` listed other countries' stories.** It took the newest four articles of any
+   kind, so this week it showed Tanzania's bill auction, Uganda's diesel price, Mozambique's bills and Nigeria's bill.
+   *Fixed:* the newest four whose title or summary is about Kenya, without briefs past their `expires` date (the
+   Quickmart offer that closed on 30 Oct).
+6. **Pulse pages were dead ends.** Five new Pulses this week, each ending at its sources: no other story, no sign-up,
+   no way to get the next one, on pages LinkedIn sends readers to every day. *Fixed* (`app/pulse/[slug]/page.tsx`):
+   "More Pulse" (three, the same country first, 44px rows) and the Morning band used on the auction pages.
+7. **ISO dates in reader copy.** `/alerts` ("next expected 2026-12-28", "on 2026-12-07" on every market card),
+   `/chama` ("CBK auction of 2026-12-07", "read 2026-12-23", "CBK, 2026-10"), the `/benchmarking` yardstick table and
+   the `/for-institutions` coverage table. Pass 7 fixed the same on the dated auction pages. *Fixed:* "28 Dec 2026",
+   "Oct 2026".
+8. **Prose tables had no styling.** `/about` "Who publishes Afronomics" and `/method` "Sources" are direct children of
+   `.article-body`, which the prose table rule (`.article-body :not(.table-box) > table`) never matched, so the row
+   labels were centred browser defaults and "Published from" ran into "Nairobi, Kenya" at 390px. *Fixed:* the rule
+   also matches `.article-body > table`.
+9. **Smaller consistency fixes:** dollar approximations without thousands separators ("about $1160", "about $5810" on
+   `/advertise`, `/for-institutions`, `/prices`) now "about $1,160"; `/for-institutions` labelled its bill-only count
+   (16,125) "auction results in one history" beside pages that say 19,997 results with bonds, now "Treasury bill
+   results in one history"; "KES 1325.1bn" on `/markets/kenya-bonds` now "KES 1,325.1bn"; `/buying` "About Afronomics :"
+   (space before each colon); the footer pilot button reads its day count from the rate card.
+
+## Left, and why
+
+- **"Launch rates hold for twelve months for anyone who signs during 2026"** (`/prices`) and "sponsors who sign during
+  launch" (`/advertise`): true for seven more days and wrong from 1 January. It is a pricing promise, so the founder
+  decides before 31 Dec whether to extend it (e.g. "during the launch, to 31 March 2027") or drop it.
+- **Kenya bill and bond figures are late across the shared pages.** Today's first tile, `/alerts`, `/chama`,
+  `/benchmarking` and `/east-africa` all show the 7 Dec bill auction (two weekly results missing) and the Kenya bond card
+  on `/data/frontier-local-debt` the 23 Nov sale. Each figure carries its date, and `/status` lists them; the CBK reader
+  is a data fix, not a UI one.
+- **The two offers above the Kenya rates on a phone** (#353 pack line, then the PilotOffer line) and the PilotOffer on
+  the dated T-bill pages (D-039, #397) stay where they are: measured money-sprint experiments. On the dated pages the
+  offer sits under a row whose AlertButton shows "Notifications are blocked…" in a headless browser (sandbox only).
+- **The bill dataset drops non-standard tenors** (Tanzania's 35-day bill), so dated pages and the T-bill monitor
+  understate an auction's size against the Receipts. Adding a tenor touches the index, the API and the CSVs; for the
+  data desk.
+- **`/pack` shows no checkout button** under its Committee prices in this sandbox (`paystackConfigured` false); the
+  invoice form is there. Check on production that a buyer can pay from the page.
+- **Today's Companies & IPOs row** is still led by October items (20 Oct, 15 Oct, 5 Sept); the rotation is deliberate
+  (pass 6), but the row reads stale beside today's Receipt.
+- **`/east-africa` repeats a sign-up** (the Kenya rate-alert form, then the Morning band) and prints the CBK's own date
+  string ("bank's date \"07/10/2026\""). Cosmetic.
+- **Country files in this sandbox** show "Could not be read just now" for every World Bank series and "—" on
+  `/advertise` "Publishers on the Wire": the upstreams are unreachable here; CI renders them.
+- Carried over: `/data/frontier-local-debt` repeats "Full history: free 30-day pilot" on every card; `/pricing` hero
+  lede length and the pack only in the small print; Today's "KES 16,000" against the pack's KES 12,000; Receipt chart
+  actions wrapping "Share"; 36px topic chips; Nigeria's two "5y" and Egypt's two "1.5y" rows without issue codes; USD
+  approximations from two sources; breadcrumb height; welcome email "every weekday at 7:00"; personal-email pilot label;
+  "five minutes on 54 economies"; JPMorgan "new" index; `/developers` webhooks "within minutes of the result reaching
+  the site" (true of the webhook, kept).
+
+## Changed in code
+
+`app/globals.css`, `app/pricing/page.tsx`, `app/alerts/page.tsx`, `lib/billing/ratecard.ts`,
+`lib/data/market-stories.ts`, `app/countries/[slug]/page.tsx`, `app/pulse/[slug]/page.tsx`, `app/chama/page.tsx`,
+`app/benchmarking/page.tsx`, `app/for-institutions/page.tsx`, `app/buying/page.tsx`, `app/markets/kenya-bonds/page.tsx`,
+`components/layout/Footer.tsx`. No prices or figures changed; two timing claims removed.
+
+Checks: `npx tsc --noEmit -p .`, `npx eslint` on changed files, `python3 -m pytest -q tests/site` (311 passed, 13
+skipped), `next build` (2,021 pages), `scripts/site-qa.mjs` PASS on the usual list (84 × 4) and on this pass's 64 pages
+(64 × 4), all with `--skip-links '^/api/data/'`.

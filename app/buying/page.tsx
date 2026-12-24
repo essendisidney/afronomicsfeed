@@ -214,19 +214,19 @@ export default function BuyingPage() {
             <li>
               <Link href="/about" className="font-medium text-forest underline underline-offset-2">
                 About Afronomics
-              </Link>{" "}
+              </Link>
               <span className="text-ink-soft">: who publishes it and how it is funded</span>
             </li>
             <li>
               <Link href="/editorial-standards" className="font-medium text-forest underline underline-offset-2">
                 Editorial standards
-              </Link>{" "}
+              </Link>
               <span className="text-ink-soft">: independence, sourcing, corrections and AI use</span>
             </li>
             <li>
               <Link href="/trust" className="font-medium text-forest underline underline-offset-2">
                 Trust and data security
-              </Link>{" "}
+              </Link>
               <span className="text-ink-soft">: where each dataset comes from and how it is secured</span>
             </li>
             <li>

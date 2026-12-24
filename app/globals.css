@@ -457,6 +457,8 @@ body {
   margin: 1.5rem 0;
 }
 
+.article-body > table th,
+.article-body > table td,
 .article-body :not(.table-box) > table th,
 .article-body :not(.table-box) > table td {
   border: 1px solid var(--rule);
@@ -465,6 +467,7 @@ body {
   vertical-align: top;
 }
 
+.article-body > table th,
 .article-body :not(.table-box) > table th {
   background: var(--paper-2);
   font-size: 0.8rem;
@@ -472,50 +475,57 @@ body {
   color: var(--muted);
 }
 
-.data-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.9rem;
-}
+/*
+ * Data tables, in the components layer so a utility on a cell wins: `text-right` on a figure column, `text-center` on
+ * a plan grid. Unlayered, `text-align: left` here beat every utility and set every figure column on the site flush
+ * left under a right-aligned intent (UI/UX pass 8).
+ */
+@layer components {
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
 
-.data-table th,
-.data-table td {
-  border-bottom: 1px solid var(--rule);
-  padding: 0.65rem 0.55rem;
-  text-align: left;
-  vertical-align: top;
-}
+  .data-table th,
+  .data-table td {
+    border-bottom: 1px solid var(--rule);
+    padding: 0.65rem 0.55rem;
+    text-align: left;
+    vertical-align: top;
+  }
 
-.data-table th {
-  font-size: 0.78rem;
-  color: var(--muted);
-  font-weight: 600;
-  white-space: nowrap;
-}
+  .data-table th {
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-weight: 600;
+    white-space: nowrap;
+  }
 
-.data-table td {
-  font-variant-numeric: tabular-nums;
-}
+  .data-table td {
+    font-variant-numeric: tabular-nums;
+  }
 
-/* A figure never breaks across lines ("KES 75.27 / bn" on a phone); the table scrolls sideways instead. */
-.data-table td[data-num] {
-  white-space: nowrap;
-}
+  /* A figure never breaks across lines ("KES 75.27 / bn" on a phone); the table scrolls sideways instead. */
+  .data-table td[data-num] {
+    white-space: nowrap;
+  }
 
-/* Row headers (th scope="row") wrap like body cells; only column headers stay on one line. */
-.data-table tbody th {
-  white-space: normal;
-}
+  /* Row headers (th scope="row") wrap like body cells; only column headers stay on one line. */
+  .data-table tbody th {
+    white-space: normal;
+  }
 
-/* A row label (the first cell of a row) reads as body text, not as a small muted column header. */
-.data-table tbody th.row-label {
-  font-size: inherit;
-  font-weight: 500;
-  color: var(--ink);
-}
+  /* A row label (the first cell of a row) reads as body text, not as a small muted column header. */
+  .data-table tbody th.row-label {
+    font-size: inherit;
+    font-weight: 500;
+    color: var(--ink);
+  }
 
-.data-table tbody tr:hover {
-  background: color-mix(in srgb, var(--paper-2) 70%, transparent);
+  .data-table tbody tr:hover {
+    background: color-mix(in srgb, var(--paper-2) 70%, transparent);
+  }
 }
 
 @media print {

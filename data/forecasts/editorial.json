@@ -1269,6 +1269,42 @@
    "unit": "% of value traded",
    "check_source": "Capital Markets Authority (cma.or.ke, regulatory framework and notices) and Kenya Law (Legal Notice 197 of 2025 and any amendment)",
    "check_date": "2027-07-15"
+  },
+  {
+   "id": "RC-2026-12-25-nigeria-savings-floor-behind-prices-1",
+   "receipt": "2026-12-25-nigeria-savings-floor-behind-prices",
+   "written_at": "2026-12-25T01:14:42Z",
+   "statement": "Nigeria's average savings deposit rate for February 2027 is still below headline inflation for February 2027",
+   "measure": "CBN Money Market Indicators savings deposit rate for February 2027 minus NBS headline inflation (year on year) for February 2027, in percentage points",
+   "comparator": "<",
+   "threshold": 0,
+   "unit": "percentage points",
+   "check_source": "Central Bank of Nigeria, Money Market Indicators (cbn.gov.ng/rates/mnymktind.html), and the National Bureau of Statistics CPI report for February 2027",
+   "check_date": "2027-04-30"
+  },
+  {
+   "id": "RC-2026-12-25-nigeria-savings-floor-behind-prices-2",
+   "receipt": "2026-12-25-nigeria-savings-floor-behind-prices",
+   "written_at": "2026-12-25T01:14:42Z",
+   "statement": "Nigeria's average savings deposit rate for February 2027 is 7.50% or lower",
+   "measure": "Savings deposit rate for February 2027 in the CBN Money Market Indicators, % a year",
+   "comparator": "<=",
+   "threshold": 7.5,
+   "unit": "% a year",
+   "check_source": "Central Bank of Nigeria, Money Market Indicators (cbn.gov.ng/rates/mnymktind.html)",
+   "check_date": "2027-04-30"
+  },
+  {
+   "id": "RC-2026-12-25-nigeria-savings-floor-behind-prices-3",
+   "receipt": "2026-12-25-nigeria-savings-floor-behind-prices",
+   "written_at": "2026-12-25T01:14:42Z",
+   "statement": "Nigeria's maximum lending rate for February 2027 is 30.00% or higher",
+   "measure": "Maximum lending rate for February 2027 in the CBN Money Market Indicators, % a year",
+   "comparator": ">=",
+   "threshold": 30,
+   "unit": "% a year",
+   "check_source": "Central Bank of Nigeria, Money Market Indicators (cbn.gov.ng/rates/mnymktind.html)",
+   "check_date": "2027-04-30"
   }
  ],
  "outcomes": [],

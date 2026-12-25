@@ -383,7 +383,7 @@
   {
    "name": "African auctions",
    "result": "success",
-   "day": "2026-12-24",
+   "day": "2026-12-25",
    "failures_in_row": 0
   },
   {
@@ -395,13 +395,13 @@
   {
    "name": "Forecast ledger",
    "result": "success",
-   "day": "2026-12-24",
+   "day": "2026-12-25",
    "failures_in_row": 0
   },
   {
    "name": "IndexNow",
    "result": "success",
-   "day": "2026-12-24",
+   "day": "2026-12-25",
    "failures_in_row": 0
   },
   {

@@ -54,6 +54,10 @@ def parse_notice(text: str) -> dict[int, dict]:
             offered, received, accepted = amounts[0], amounts[1], amounts[2]
         else:
             continue
+        # Allotment cannot exceed bids. A misread digit in the notice (tender 26/2026, 364 days: K2,585.13 Mn allotted
+        # against K2,285.13 Mn bid) is dropped rather than guessed, as the Nigeria and Tanzania readers do.
+        if accepted is not None and received and accepted > received * 1.01:
+            accepted = None
         out[int(m.group(1))] = {"offered": offered, "received": received, "accepted": accepted, "price": price, "rate": rate}
     return out
 

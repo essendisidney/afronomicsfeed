@@ -20,7 +20,7 @@
    "weighted_avg_rate": 10.0,
    "offered_zmw_m": 730.0,
    "received_zmw_m": 2285.13,
-   "accepted_zmw_m": 2585.13,
+   "accepted_zmw_m": null,
    "source": "https://www.boz.zm/sites/default/files/2026-12/Treasury-Bills-Results-Tender-No-26-2026-24-12-2026.pdf"
   },
   {
@@ -16857,7 +16857,7 @@
     "364": {
      "offered": 730.0,
      "received": 2285.13,
-     "accepted": 2585.13,
+     "accepted": null,
      "price": 90.9317,
      "rate": 10.0
     }

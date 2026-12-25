@@ -233,21 +233,19 @@ All rates in % a year. CBN Money Market Indicators read from the CBN's own data 
 
 ### Monthly rates, November 2025 to November 2026 (CBN)
 
-| Month | MPR | Savings | 3-month deposit | 12-month deposit | Prime lending | Maximum lending |
-| --- | --- | --- | --- | --- | --- | --- |
-| Nov 2025 | 27.00 | 7.43 | 10.82 | 11.79 | 18.89 | 29.69 |
-| Dec 2025 | 27.00 | 7.42 | 11.82 | 11.34 | 18.02 | 29.32 |
-| Jan 2026 | 27.00 | 7.29 | 12.01 | 12.05 | 19.54 | 32.68 |
-| Feb 2026 | 26.50 | 7.36 | 11.77 | 12.38 | 19.29 | 35.17 |
-| Mar 2026 | 26.50 | 7.17 | 11.36 | 10.92 | 19.29 | 35.17 |
-| Apr 2026 | 26.50 | 7.34 | 9.17 | 10.44 | 18.87 | 35.17 |
-| May 2026 | 26.50 | 7.24 | 9.89 | 10.88 | 19.10 | 34.78 |
-| Jun 2026 | 26.50 | 7.32 | 10.05 | 10.32 | 19.06 | 33.16 |
-| Jul 2026 | 26.50 | 7.36 | 10.07 | 9.74 | 19.06 | 33.16 |
-| Aug 2026 | 26.50 | 7.46 | 10.34 | 10.30 | 17.86 | 29.20 |
-| Sep 2026 | 23.00 | 5.36 | 10.33 | 10.50 | 19.04 | 32.62 |
-| Oct 2026 | 23.00 | 5.36 | 10.33 | 10.50 | 19.04 | 32.62 |
-| Nov 2026 | 23.00 | 6.99 | 10.98 | 9.31 | 19.04 | 32.62 |
+- **Nov 2025:** MPR 27.00 · savings 7.43 · 3-month 10.82 · 12-month 11.79 · prime 18.89 · maximum 29.69
+- **Dec 2025:** MPR 27.00 · savings 7.42 · 3-month 11.82 · 12-month 11.34 · prime 18.02 · maximum 29.32
+- **Jan 2026:** MPR 27.00 · savings 7.29 · 3-month 12.01 · 12-month 12.05 · prime 19.54 · maximum 32.68
+- **Feb 2026:** MPR 26.50 · savings 7.36 · 3-month 11.77 · 12-month 12.38 · prime 19.29 · maximum 35.17
+- **Mar 2026:** MPR 26.50 · savings 7.17 · 3-month 11.36 · 12-month 10.92 · prime 19.29 · maximum 35.17
+- **Apr 2026:** MPR 26.50 · savings 7.34 · 3-month 9.17 · 12-month 10.44 · prime 18.87 · maximum 35.17
+- **May 2026:** MPR 26.50 · savings 7.24 · 3-month 9.89 · 12-month 10.88 · prime 19.10 · maximum 34.78
+- **Jun 2026:** MPR 26.50 · savings 7.32 · 3-month 10.05 · 12-month 10.32 · prime 19.06 · maximum 33.16
+- **Jul 2026:** MPR 26.50 · savings 7.36 · 3-month 10.07 · 12-month 9.74 · prime 19.06 · maximum 33.16
+- **Aug 2026:** MPR 26.50 · savings 7.46 · 3-month 10.34 · 12-month 10.30 · prime 17.86 · maximum 29.20
+- **Sep 2026:** MPR 23.00 · savings 5.36 · 3-month 10.33 · 12-month 10.50 · prime 19.04 · maximum 32.62
+- **Oct 2026:** MPR 23.00 · savings 5.36 · 3-month 10.33 · 12-month 10.50 · prime 19.04 · maximum 32.62
+- **Nov 2026:** MPR 23.00 · savings 6.99 · 3-month 10.98 · 12-month 9.31 · prime 19.04 · maximum 32.62
 
 *Source: Central Bank of Nigeria, Money Market Indicators. September and October 2026 carry identical deposit and lending figures in the CBN's table; we show them as published.*
 

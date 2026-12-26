@@ -23,7 +23,7 @@ import sys
 import time
 import warnings
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import unquote
 
@@ -82,6 +82,50 @@ def list_notices(session: requests.Session) -> list[dict]:
             continue
         seen[signature(url)] = {"url": url.replace(" ", "%20"), "name": name}
     return list(seen.values())
+
+
+MEDIA = "https://centralbank.go.ke/wp-content/uploads/media/"
+
+
+def guessed_notices(session: requests.Session, rows: list[dict], weeks: int = 8) -> list[dict]:
+    """When CBK's pages answer GitHub with their bot check (Dec 2026), the PDFs themselves still download. Each week's
+    notice is filed as RESULTS-<91 issue>-091-<182 issue>-182-<364 issue>-364-DATED-<dd-mm-yyyy>.pdf, the issue numbers
+    rising by one a week and the value date a Monday: walk forward from the newest auction on file. Only a file that
+    really is a PDF is returned, so a miss never marks a notice as read."""
+    latest = max((r.get("value_date") or "" for r in rows if r.get("issue")), default="")
+    if not latest:
+        return []
+    base = {r["tenor"]: int(r["issue"]) for r in rows if r.get("value_date") == latest and str(r.get("issue") or "").isdigit()}
+    if set(base) != {91, 182, 364}:
+        return []
+    start = datetime.strptime(latest, "%Y-%m-%d")
+    found: list[dict] = []
+    misses = 0
+    for week in range(1, weeks + 1):
+        hit = None
+        # Holidays move a value date by a day or two either way.
+        for shift in (0, 1, -1, 2, -2):
+            day = start + timedelta(days=7 * week + shift)
+            if day > datetime.now() + timedelta(days=7):
+                break
+            name = (f"RESULTS-{base[91] + week}-091-{base[182] + week}-182-{base[364] + week}-364-"
+                    f"DATED-{day:%d-%m-%Y}.pdf")
+            try:
+                response = session.get(MEDIA + name, headers=UA, timeout=45)
+            except Exception:
+                continue
+            if response.status_code == 200 and response.content.startswith(b"%PDF"):
+                hit = {"url": MEDIA + name, "name": name}
+                break
+        if hit:
+            found.append(hit)
+            misses = 0
+        else:
+            misses += 1
+            if misses >= 2:
+                break
+    print(f"  CBK media folder: {len(found)} notices found by their file names")
+    return found
 
 
 def value_date_from_name(name: str) -> str | None:
@@ -256,6 +300,8 @@ def main() -> int:
 
     session = requests.Session()
     notices = [n for n in list_notices(session) if signature(n["url"]) not in done]
+    if not notices and not args.full:
+        notices = [n for n in guessed_notices(session, existing.get("rows", [])) if signature(n["url"]) not in done]
     if args.limit:
         notices = notices[: args.limit]
     print(f"{len(notices)} new notices to read", flush=True)

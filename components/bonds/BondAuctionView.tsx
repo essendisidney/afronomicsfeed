@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageShell } from "@/components/data/PageShell";
+import { NewsletterBand } from "@/components/data/NewsletterBand";
 import { SectionTitle } from "@/components/data/parts";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ButtonLink } from "@/components/ui/Button";
@@ -439,6 +440,11 @@ export function BondAuctionView({
             <a href={api} className={`mt-3 inline-block break-all font-mono text-[12px] ${link}`}>
               {decodeURIComponent(api)}
             </a>
+            <p className="mt-2 text-[13px]">
+              <a href="/developers#key" className={link}>
+                Free developer key: 24 months, 500 rows a call
+              </a>
+            </p>
           </Card>
           <Card tone="emphasis">
             <p className="font-serif text-xl text-ink">For investment teams</p>
@@ -458,7 +464,9 @@ export function BondAuctionView({
           csv={csv}
         />
       </div>
-      {after}
+      {after ?? (
+        <NewsletterBand lede="The Morning every weekday, and every Monday the Weekly: each week's bond and bill auctions across Africa, from the central banks' own notices. Free." />
+      )}
     </PageShell>
   );
 }

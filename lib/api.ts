@@ -20,6 +20,10 @@ import { site } from "@/lib/site";
  */
 export const FREE_MONTHS = 12;
 export const FREE_ROWS = 100;
+/** A free developer key (migration 0052, /developers#key): a wider free window, still not full history. */
+export const DEV_MONTHS = 24;
+export const DEV_ROWS = 500;
+export const DEV_KEY_URL = `${site.url}/developers#key`;
 export const UPGRADE_URL = `${site.url}/pricing#pilot`;
 export const TERMS_URL = `${site.url}/developers#terms`;
 const KEYED_DEFAULT_ROWS = 500;
@@ -45,7 +49,7 @@ export const DOWNLOADS_URL = `${site.url}/downloads`;
  */
 export type ApiAccess = {
   plan: string | null;
-  key: "none" | "valid" | "not_recognised" | "downloads_only" | "session_expired";
+  key: "none" | "valid" | "developer" | "not_recognised" | "downloads_only" | "session_expired";
   via?: "header" | "session";
   personal?: boolean;
 };
@@ -72,12 +76,15 @@ export function apiAccess(request: Request, path: string, opts: { csv?: boolean 
         const result = key === "invalid" ? null : await rpc("af_api_key_use", { p_secret: process.env.AF_CRON_SECRET ?? "", p_key: key, p_path: path });
         const plan = result?.ok ? ((result.value as string | null) ?? null) : null;
         if (plan && DOWNLOAD_ONLY_PLANS.has(plan) && !opts.csv) return { plan: null, key: "downloads_only", via: "header", personal };
+        // A developer key is its own access level, never a plan: every `access.plan` check keeps serving the free slice.
+        if (plan === "developer") return { plan: null, key: "developer", via: "header", personal: true };
         return plan ? { plan, key: "valid", via: "header", personal } : { plan: null, key: "not_recognised", via: "header", personal };
       }
       if (token) {
         const session = verifySession(token);
         if (!session) return { plan: null, key: "session_expired", via: "session", personal };
         const plan = await checkSession(session, path);
+        if (plan === "developer") return { plan: null, key: "not_recognised", via: "session", personal };
         return plan ? { plan, key: "valid", via: "session", personal } : { plan: null, key: "not_recognised", via: "session", personal };
       }
       return { plan: null, key: "none", personal };
@@ -88,8 +95,8 @@ export function apiAccess(request: Request, path: string, opts: { csv?: boolean 
 }
 
 /** The first day of the free window: the same calendar day twelve months ago (UTC). Rows dated on or after it are free. */
-export function freeWindowFrom(now = new Date()) {
-  return new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - FREE_MONTHS, now.getUTCDate())).toISOString().slice(0, 10);
+export function freeWindowFrom(now = new Date(), months = FREE_MONTHS) {
+  return new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - months, now.getUTCDate())).toISOString().slice(0, 10);
 }
 
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
@@ -135,16 +142,18 @@ export function sliceRows<T>(
   const full = rows.filter((row) => within(row, range.from)).slice(0, keyedLimit);
   if (access.plan) return { rows: full, free: null };
 
-  const windowFrom = freeWindowFrom();
+  const dev = access.key === "developer";
+  const maxRows = dev ? DEV_ROWS : FREE_ROWS;
+  const windowFrom = dev ? freeWindowFrom(new Date(), DEV_MONTHS) : freeWindowFrom();
   const from = range.from && range.from > windowFrom ? range.from : windowFrom;
-  const limit = Math.min(FREE_ROWS, range.limit ?? FREE_ROWS);
+  const limit = Math.min(maxRows, range.limit ?? maxRows);
   const inWindow = rows.filter((row) => within(row, from)).sort((a, b) => dateOf(b).localeCompare(dateOf(a)));
   let picked = inWindow.slice(0, limit);
   let next: string | null = null;
   if (inWindow.length > picked.length && picked.length) {
     const last = dateOf(picked[picked.length - 1]);
     const firstLeft = dateOf(inWindow[picked.length]);
-    const capped = range.limit == null || range.limit > FREE_ROWS; // cut by the free cap, not by the caller's own limit
+    const capped = range.limit == null || range.limit > maxRows; // cut by the free cap, not by the caller's own limit
     if (firstLeft === last && capped) {
       // The cut splits a date: end this page before that date, so the next page starts with all of its rows.
       const whole = picked.filter((row) => dateOf(row) !== last);
@@ -166,18 +175,23 @@ export function sliceRows<T>(
   if (inWindow.length > picked.length && (range.limit == null || range.limit > picked.length)) reasons.push("rows");
   return {
     rows: picked,
-    free: { window_from: windowFrom, max_rows: FREE_ROWS, truncated: picked.length < full.length, reasons, next },
+    free: { window_from: windowFrom, max_rows: maxRows, truncated: picked.length < full.length, reasons, next },
   };
 }
 
 function freeNote(free: FreeTier) {
+  const dev = free.max_rows === DEV_ROWS;
+  const months = dev ? DEV_MONTHS : FREE_MONTHS;
   const why = [
-    free.reasons.includes("history") ? `rows dated before ${free.window_from} need a key` : "",
-    free.reasons.includes("rows") ? `more than ${FREE_ROWS} rows in one call needs a key` : "",
+    free.reasons.includes("history") ? `rows dated before ${free.window_from} need a ${dev ? "pilot or paid " : ""}key` : "",
+    free.reasons.includes("rows") ? `more than ${free.max_rows} rows in one call needs a ${dev ? "pilot or paid " : ""}key` : "",
   ].filter(Boolean);
-  return `Free tier: the latest ${FREE_MONTHS} months (rows dated ${free.window_from} or later), up to ${FREE_ROWS} rows a call.${
+  const next = dev
+    ? `Full history and larger calls: a pilot or paid key (${UPGRADE_URL}).`
+    : `A free developer key, sent to any email address at once, widens this to ${DEV_MONTHS} months and ${DEV_ROWS} rows a call: ${DEV_KEY_URL}. Full history: a pilot or paid key (${UPGRADE_URL}).`;
+  return `${dev ? "Developer key" : "Free tier"}: the latest ${months} months (rows dated ${free.window_from} or later), up to ${free.max_rows} rows a call.${
     why.length ? ` This response was shortened: ${why.join("; ")}.` : ""
-  } Full history and larger calls: a pilot or paid key (${UPGRADE_URL}).`;
+  } ${next}`;
 }
 
 const KEY_NOT_RECOGNISED =
@@ -223,6 +237,7 @@ function accessHeaders(access: ApiAccess, free: FreeTier | null): Record<string,
       ? { "X-Afronomics-Plan": access.plan, "Cache-Control": "private, no-store" }
       : {
           "X-Afronomics-Free-Tier": "true",
+          ...(access.key === "developer" ? { "X-Afronomics-Key": "developer" } : access.key === "none" ? { "X-Afronomics-Free-Key": DEV_KEY_URL } : {}),
           ...(free?.truncated ? { "X-Afronomics-Truncated": "true" } : {}),
           ...(keyHeader ? { "X-Afronomics-Key": keyHeader, "Cache-Control": "no-store" } : {}),
           // A visitor's own download (session cookie or ?full=1) is never stored by the CDN, so a key holder is never
@@ -257,6 +272,7 @@ export async function apiJson(request: Request, path: string, data: unknown, sta
         ...(data as object),
         ...(status < 400 ? freeFields(free) : {}),
         ...(keyNote(access) ? { key_status: access.key, key_note: keyNote(access) } : {}),
+        ...(access.key === "none" && status < 400 ? { free_key: DEV_KEY_URL } : {}),
         attribution: `Source: Afronomics (${site.url.replace("https://", "")}), compiled from central-bank publications. Credit Afronomics with a link.`,
         licence: access.plan ? `Licensed under your ${access.plan} plan. Terms: ${TERMS_URL}` : `${LICENCE_LINE} Terms: ${TERMS_URL}`,
       },
@@ -268,7 +284,7 @@ export async function apiJson(request: Request, path: string, data: unknown, sta
       headers: {
         "Content-Type": "application/json; charset=utf-8",
         "Access-Control-Allow-Origin": "*",
-        "Access-Control-Expose-Headers": "X-Afronomics-Free-Tier, X-Afronomics-Truncated, X-Afronomics-Key, X-Afronomics-Plan",
+        "Access-Control-Expose-Headers": "X-Afronomics-Free-Tier, X-Afronomics-Truncated, X-Afronomics-Key, X-Afronomics-Plan, X-Afronomics-Free-Key",
         "Cache-Control": "public, s-maxage=300, stale-while-revalidate=3600",
         ...accessHeaders(access, free),
       },
@@ -292,7 +308,7 @@ export async function apiCsv(body: string, filename: string, access: ApiAccess, 
       ];
   const headers = {
     "Access-Control-Allow-Origin": "*",
-    "Access-Control-Expose-Headers": "X-Afronomics-Free-Tier, X-Afronomics-Truncated, X-Afronomics-Key, X-Afronomics-Plan",
+    "Access-Control-Expose-Headers": "X-Afronomics-Free-Tier, X-Afronomics-Truncated, X-Afronomics-Key, X-Afronomics-Plan, X-Afronomics-Free-Key",
     "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400",
     ...accessHeaders(access, free),
   };

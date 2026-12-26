@@ -10,7 +10,8 @@ import { track, trackPilotForm } from "@/lib/track";
 const day = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
 
 /**
- * The self-serve 30-day pilot: five questions, then the key (or when it arrives) on screen. Posts to /api/pilot.
+ * The self-serve 30-day pilot: five questions (plus an optional firm website and use, so the desk can judge a
+ * request from a personal address), then the key (or when it arrives) on screen. Posts to /api/pilot.
  * With `localPricing` it also asks for the country, for a local-institution price after the pilot (D-014).
  */
 export function PilotForm({ siteUrl, localPricing = false }: { siteUrl: string; localPricing?: boolean }) {
@@ -36,6 +37,8 @@ export function PilotForm({ siteUrl, localPricing = false }: { siteUrl: string; 
           name: form.get("name"),
           email: form.get("email"),
           organisation: form.get("organisation"),
+          firm_url: form.get("firm_url"),
+          use: form.get("use"),
           markets,
           next: form.get("next"),
           country: form.get("country"),
@@ -74,6 +77,14 @@ export function PilotForm({ siteUrl, localPricing = false }: { siteUrl: string; 
       <label className="block sm:col-span-2">
         <span className={label}>Organisation *</span>
         <input required name="organisation" autoComplete="organization" minLength={2} maxLength={160} className={field} />
+      </label>
+      <label className="block sm:col-span-2">
+        <span className={label}>Firm website (optional)</span>
+        <input name="firm_url" inputMode="url" autoComplete="url" maxLength={200} className={field} placeholder="yourfirm.com" />
+      </label>
+      <label className="block sm:col-span-2">
+        <span className={label}>What will you use the data for? (optional)</span>
+        <textarea name="use" rows={2} maxLength={300} className={field} placeholder="e.g. yield curve for a Kenya bond fund, client research notes" />
       </label>
       {localPricing ? (
         <label className="block sm:col-span-2">

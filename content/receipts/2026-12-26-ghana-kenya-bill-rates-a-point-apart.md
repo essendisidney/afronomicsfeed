@@ -18,7 +18,7 @@ summary: "Ghana sold one-year bills at a 9.07% discount rate on 24 December; Ken
 desk: "Afronomics Markets Desk"
 disclosure: "Afronomics and its founder have no financial interest in this matter."
 sources:
-  - name: "Bank of Ghana, Notice to Banks and Public No. BG/FMD/2026/64: results of tender 2039, held 24 December 2026 (read via our Probe workflow)"
+  - name: "Bank of Ghana, tender 2039 results (24 Dec 2026)"
     url: "https://www.bog.gov.gh/wp-content/uploads/2026/12/Auctresult2039_N.pdf"
     date: "2026-12-24"
   - name: "Central Bank of Kenya, results of Treasury bill issues 2713/091, 2687/182 and 2643/364 dated 21 December 2026 (read via our Probe workflow)"
@@ -68,7 +68,7 @@ tiles:
   - label: "What GHS 1,000 paid for Ghana's one-year bill earns over its 364 days"
     value: "GHS 99.76"
     note: "Discount rate 9.07%; on the money paid, 9.98%"
-    source: "Bank of Ghana, Notice to Banks and Public No. BG/FMD/2026/64: results of tender 2039, held 24 December 2026 (read via our Probe workflow)"
+    source: "Bank of Ghana, tender 2039 results (24 Dec 2026)"
   - label: "What KES 1,000 paid for Kenya's one-year bill earns over its 364 days"
     value: "KES 89.74"
     note: "Rate 9.00%, already measured on the money paid; price KES 91.7650 per 100"
@@ -77,7 +77,7 @@ charts:
   - type: bar
     title: "On the money a lender pays, Ghana's one-year bill beats Kenya's by almost a point"
     unit: "One-year (364-day) bill rate on the money paid, % a year, latest auction to 24 December 2026 (Uganda, Zambia, Ghana, Kenya central bank results; Tanzania from our file)"
-    source: "Bank of Ghana, Notice to Banks and Public No. BG/FMD/2026/64: results of tender 2039, held 24 December 2026 (read via our Probe workflow)"
+    source: "Bank of Ghana, tender 2039 results (24 Dec 2026)"
     data:
       - { label: "Uganda", value: 14.7 }
       - { label: "Zambia", value: 10 }
@@ -98,7 +98,7 @@ charts:
 keyNumbers:
   - value: "9.98%"
     label: "Ghana's one-year bill on the money paid, 24 December 2026; the Bank of Ghana's face-value (discount) figure for the same bill is 9.07%"
-    source: "Bank of Ghana, Notice to Banks and Public No. BG/FMD/2026/64: results of tender 2039, held 24 December 2026 (read via our Probe workflow)"
+    source: "Bank of Ghana, tender 2039 results (24 Dec 2026)"
   - value: "14.70%"
     label: "Uganda's one-year bill on the money paid, 16 December 2026; the Bank of Uganda's discount rate for the same bill is 12.82%"
     source: "Bank of Uganda, press release: results of Treasury bill auction no. 1240, 16 December 2026 (read via our Probe workflow)"
@@ -210,14 +210,12 @@ Every published rate is copied as printed. Our arithmetic is below, all in % or 
 
 ### The bills side by side
 
-| Bill | Auction | Offered | Accepted | Price per 100 | Printed rate(s) |
-| --- | --- | --- | --- | --- | --- |
-| Uganda 364-day | 16 Dec 2026, no. 1240 | UGX 375.0bn | UGX 120.05bn | 87.215 | 12.820 discount; 14.699 money-market; 14.702 effective |
-| Zambia 364-day | 24 Dec 2026, 26/2026 | ZMW 730.00m (at cost) | ZMW 2,077.91m (at cost) | 90.9317 | 10.0000 cut-off yield |
-| Ghana 364-day | 24 Dec 2026, tender 2039 | Target GHS 4,186.00m (all bills) | GHS 471.76m | not printed | 9.0709 discount; 9.9757 interest |
-| Kenya 364-day | 21 Dec 2026, 2643/364 | KES 10,000m | KES 6,434.24m | 91.7650 | 8.9987 weighted average of accepted bids |
-| Tanzania 364-day | 16 Dec 2026, no. 1212 | TZS 269.0bn | TZS 92.0bn | 93.3919 | 7.0951 weighted average yield |
-| Nigeria 364-day | 23 Dec 2026 | NGN 800bn | not used: the feed's unit for this row is unclear | not printed | 17.72 "Issue"; true yield 0.0000 |
+- **Uganda 364-day:** 16 Dec 2026, auction 1240 · offered UGX 375.0bn · accepted UGX 120.05bn · price 87.215 · 12.820 discount; 14.699 money-market; 14.702 effective
+- **Zambia 364-day:** 24 Dec 2026, tender 26/2026 · offered ZMW 730.00m (at cost) · allocated ZMW 2,077.91m (at cost) · price 90.9317 · 10.0000 cut-off yield
+- **Ghana 364-day:** 24 Dec 2026, tender 2039 · target GHS 4,186.00m (all bills) · accepted GHS 471.76m · price not printed · 9.0709 discount; 9.9757 interest
+- **Kenya 364-day:** 21 Dec 2026, issue 2643/364 · offered KES 10,000m · accepted KES 6,434.24m · price 91.7650 · 8.9987 weighted average of accepted bids
+- **Tanzania 364-day:** 16 Dec 2026, auction 1212 · offered TZS 269.0bn · accepted TZS 92.0bn · price 93.3919 · 7.0951 weighted average yield
+- **Nigeria 364-day:** 23 Dec 2026 · offered NGN 800bn · accepted amount not used (the feed's unit for this row is unclear) · price not printed · 17.72 "Issue"; true yield 0.0000
 
 *Source: the central banks' auction results listed in Sources; Tanzania from our file of Bank of Tanzania results.*
 

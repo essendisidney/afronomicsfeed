@@ -1305,6 +1305,42 @@
    "unit": "% a year",
    "check_source": "Central Bank of Nigeria, Money Market Indicators (cbn.gov.ng/rates/mnymktind.html)",
    "check_date": "2027-04-30"
+  },
+  {
+   "id": "RC-2026-12-26-ghana-kenya-bill-rates-a-point-apart-1",
+   "receipt": "2026-12-26-ghana-kenya-bill-rates-a-point-apart",
+   "written_at": "2026-12-26T01:40:36Z",
+   "statement": "At its last tender of January 2027, Ghana's 364-day interest rate equivalent is still above Kenya's 364-day weighted average rate at Kenya's last auction of January 2027",
+   "measure": "Bank of Ghana 364-day weighted average interest rate (last tender of January 2027) minus CBK 364-day weighted average interest rate of accepted bids (last auction of January 2027), in percentage points",
+   "comparator": ">",
+   "threshold": 0,
+   "unit": "percentage points",
+   "check_source": "Bank of Ghana tender results notices (bog.gov.gh) and Central Bank of Kenya Treasury bill results (centralbank.go.ke)",
+   "check_date": "2027-02-05"
+  },
+  {
+   "id": "RC-2026-12-26-ghana-kenya-bill-rates-a-point-apart-2",
+   "receipt": "2026-12-26-ghana-kenya-bill-rates-a-point-apart",
+   "written_at": "2026-12-26T01:40:36Z",
+   "statement": "Uganda's 364-day money-market yield at the Bank of Uganda's first auction of February 2027 is 14.00% or higher",
+   "measure": "Bank of Uganda 364-day money-market yield, first auction of February 2027, % a year",
+   "comparator": ">=",
+   "threshold": 14,
+   "unit": "% a year",
+   "check_source": "Bank of Uganda Treasury bill auction press releases (bou.or.ug)",
+   "check_date": "2027-02-12"
+  },
+  {
+   "id": "RC-2026-12-26-ghana-kenya-bill-rates-a-point-apart-3",
+   "receipt": "2026-12-26-ghana-kenya-bill-rates-a-point-apart",
+   "written_at": "2026-12-26T01:40:36Z",
+   "statement": "The Central Bank of Nigeria's data feed still shows a true yield of zero for the 364-day bill at its last auction of January 2027",
+   "measure": "trueYield field for the last 364-day Nigerian Treasury bill auction of January 2027 in the CBN Government Securities feed",
+   "comparator": "<=",
+   "threshold": 0,
+   "unit": "% a year",
+   "check_source": "Central Bank of Nigeria, Government Securities (cbn.gov.ng/rates/GovtSecurities.html)",
+   "check_date": "2027-02-05"
   }
  ],
  "outcomes": [],

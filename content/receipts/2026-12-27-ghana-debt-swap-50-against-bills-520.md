@@ -203,20 +203,18 @@ If the second round draws more than half of the GHS 15.98bn on offer, holders wo
 
 ### The new bonds per GHS 1,000 swapped
 
-| New bond | Coupon from year three (memorandum) | Bonds due after 2023 | Bonds due in 2023 |
-| --- | --- | --- | --- |
-| 2027 | 9.00% | GHS 90 | GHS 150 |
-| 2028 | 9.15% | GHS 90 | GHS 150 |
-| 2029 | 9.30% | GHS 90 | GHS 140 |
-| 2030 | 9.45% | GHS 90 | GHS 140 |
-| 2031 | 9.60% | GHS 80 | GHS 140 |
-| 2032 | 9.75% | GHS 80 | GHS 140 |
-| 2033 | 9.90% | GHS 80 | GHS 140 |
-| 2034 | 10.05% | GHS 80 | — |
-| 2035 | 10.20% | GHS 80 | — |
-| 2036 | 10.35% | GHS 80 | — |
-| 2037 | 10.50% | GHS 80 | — |
-| 2038 | 10.65% | GHS 80 | — |
+- **2027 bond:** coupon 9.00% from year three · bonds due after 2023: GHS 90 · bonds due in 2023: GHS 150
+- **2028 bond:** coupon 9.15% from year three · bonds due after 2023: GHS 90 · bonds due in 2023: GHS 150
+- **2029 bond:** coupon 9.30% from year three · bonds due after 2023: GHS 90 · bonds due in 2023: GHS 140
+- **2030 bond:** coupon 9.45% from year three · bonds due after 2023: GHS 90 · bonds due in 2023: GHS 140
+- **2031 bond:** coupon 9.60% from year three · bonds due after 2023: GHS 80 · bonds due in 2023: GHS 140
+- **2032 bond:** coupon 9.75% from year three · bonds due after 2023: GHS 80 · bonds due in 2023: GHS 140
+- **2033 bond:** coupon 9.90% from year three · bonds due after 2023: GHS 80 · bonds due in 2023: GHS 140
+- **2034 bond:** coupon 10.05% from year three · bonds due after 2023: GHS 80 · bonds due in 2023: none
+- **2035 bond:** coupon 10.20% from year three · bonds due after 2023: GHS 80 · bonds due in 2023: none
+- **2036 bond:** coupon 10.35% from year three · bonds due after 2023: GHS 80 · bonds due in 2023: none
+- **2037 bond:** coupon 10.50% from year three · bonds due after 2023: GHS 80 · bonds due in 2023: none
+- **2038 bond:** coupon 10.65% from year three · bonds due after 2023: GHS 80 · bonds due in 2023: none
 
 *Source: Ministry of Finance (Ghana), Amended and Restated Exchange Memorandum, 30 December 2022: exchange ratios per unit of principal tendered, and coupons. Coupons 0% in year one and 5% in year two for every new bond. Bonds due in 2023 also received a 2% cash fee. Dates in the memorandum ran from 24 January; settlement moved to 21 February 2023, and the Bank of Ghana's notices give the 2027 bond's maturity as 16 February 2027.*
 

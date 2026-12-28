@@ -1,7 +1,7 @@
 {
  "dataset": "Afronomics data health",
  "note": "Whether each figure on the site is as fresh as its publisher's own release rhythm says it should be. Written by scripts/data_health.py at the end of each data run.",
- "checked_on": "2026-12-28",
+ "checked_on": "2026-12-29",
  "summary": {
   "failed": 1,
   "late": 10,
@@ -148,9 +148,9 @@
    "area": "Bond auctions",
    "name": "Egypt",
    "status": "ok",
-   "detail": "latest result 22 Dec (auctions weekly)",
-   "latest": "2026-12-22",
-   "due_by": "2027-01-03",
+   "detail": "latest result 29 Dec (auctions weekly)",
+   "latest": "2026-12-29",
+   "due_by": "2027-01-10",
    "link": "/markets/bonds/egypt"
   },
   {
@@ -193,8 +193,8 @@
    "area": "Money market funds",
    "name": "Madison Money Market Fund",
    "status": "ok",
-   "detail": "10.39% read 28 Dec",
-   "latest": "2026-12-28",
+   "detail": "10.39% read 29 Dec",
+   "latest": "2026-12-29",
    "due_by": null,
    "link": "/rates/kenya/money-market-funds"
   },
@@ -389,7 +389,7 @@
   {
    "name": "African auctions",
    "result": "success",
-   "day": "2026-12-27",
+   "day": "2026-12-28",
    "failures_in_row": 0
   },
   {
@@ -399,15 +399,27 @@
    "failures_in_row": 0
   },
   {
+   "name": "Documents",
+   "result": "success",
+   "day": "2026-12-28",
+   "failures_in_row": 0
+  },
+  {
    "name": "Forecast ledger",
    "result": "success",
-   "day": "2026-12-27",
+   "day": "2026-12-28",
+   "failures_in_row": 0
+  },
+  {
+   "name": "Index release",
+   "result": "success",
+   "day": "2026-12-28",
    "failures_in_row": 0
   },
   {
    "name": "IndexNow",
    "result": "success",
-   "day": "2026-12-27",
+   "day": "2026-12-28",
    "failures_in_row": 0
   },
   {

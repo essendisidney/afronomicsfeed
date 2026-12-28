@@ -449,6 +449,32 @@ body {
   white-space: normal;
 }
 
+/* A table inside a night panel (a Receipt's "How we worked this out") keeps the panel's light text, so its box takes
+ * the night surface too: on the paper surface that text was 1.44:1 (axe color-contrast, Site QA 28 Dec 2026). */
+.on-night .article-body .table-box {
+  --table-bg: var(--night-2);
+  background-color: var(--night-2);
+  border-color: var(--night-line);
+}
+
+.on-night .article-body .table-box th,
+.on-night .article-body .table-box td {
+  border-bottom-color: var(--night-line);
+}
+
+.on-night .article-body .table-box thead th {
+  background: var(--night);
+  color: var(--night-muted);
+}
+
+.on-night .article-body .table-box tbody th.row-label {
+  color: inherit;
+}
+
+.on-night .article-body .table-box tbody tr:hover {
+  background: color-mix(in srgb, var(--night) 60%, transparent);
+}
+
 /* Tables outside the box (prose pages that write their own markup) keep the simple grid. */
 .article-body table {
   width: 100%;

@@ -1377,6 +1377,42 @@
    "unit": null,
    "check_source": "Ministry of Finance (mofep.gov.gh) and Bank of Ghana (bog.gov.gh) statements",
    "check_date": "2027-02-26"
+  },
+  {
+   "id": "RC-2026-12-28-kenya-christmas-bills-52-percent-1",
+   "receipt": "2026-12-28-kenya-christmas-bills-52-percent",
+   "written_at": "2026-12-28T00:44:11Z",
+   "statement": "The holiday auction dated 4 January 2027, with bids closing on 31 December, draws less than its KES 28bn offer",
+   "measure": "Total performance rate (bids received ÷ amount offered) of Treasury bill issues dated 4 January 2027, in %",
+   "comparator": "<",
+   "threshold": 100,
+   "unit": "%",
+   "check_source": "Central Bank of Kenya, Treasury bill results dated 4 January 2027 (centralbank.go.ke)",
+   "check_date": "2027-01-04"
+  },
+  {
+   "id": "RC-2026-12-28-kenya-christmas-bills-52-percent-2",
+   "receipt": "2026-12-28-kenya-christmas-bills-52-percent",
+   "written_at": "2026-12-28T00:44:11Z",
+   "statement": "The auction dated 11 January 2027 draws more than its offer",
+   "measure": "Total performance rate (bids received ÷ amount offered) of Treasury bill issues dated 11 January 2027, in %",
+   "comparator": ">",
+   "threshold": 100,
+   "unit": "%",
+   "check_source": "Central Bank of Kenya, Treasury bill results dated 11 January 2027 (centralbank.go.ke)",
+   "check_date": "2027-01-11"
+  },
+  {
+   "id": "RC-2026-12-28-kenya-christmas-bills-52-percent-3",
+   "receipt": "2026-12-28-kenya-christmas-bills-52-percent",
+   "written_at": "2026-12-28T00:44:11Z",
+   "statement": "The one-year bill still clears below 9.00% at the auction dated 11 January 2027",
+   "measure": "Weighted average interest rate of accepted bids, 364-day bill, issue dated 11 January 2027, % a year",
+   "comparator": "<",
+   "threshold": 9,
+   "unit": "% a year",
+   "check_source": "Central Bank of Kenya, Treasury bill results dated 11 January 2027 (centralbank.go.ke)",
+   "check_date": "2027-01-11"
   }
  ],
  "outcomes": [],

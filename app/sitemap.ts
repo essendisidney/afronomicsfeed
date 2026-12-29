@@ -41,6 +41,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/numbers", "daily", 0.9),
     page("/stories", "daily", 0.9),
     page("/tools", "weekly", 0.9),
+    page("/reports/what-africa-paid-to-borrow-2026", "yearly", 0.9, new Date("2026-12-30T00:00:00Z")),
     page("/", "hourly", 1),
     page("/news", "hourly", 0.9),
     page("/markets", "hourly", 0.9),

@@ -1,5 +1,5 @@
 ---
-title: "Morocco pays 2.36% to borrow for a year, and left MAD 7.62bn of December bids untaken"
+title: "Morocco borrows for a year at 2.36%, and left three-quarters of the money bid untaken"
 date: "2026-12-21"
 type: verdict
 status: published

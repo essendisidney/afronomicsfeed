@@ -1,5 +1,5 @@
 ---
-title: "Bill rates: Ghana's 9.07% and Kenya's 9.00% are a point apart, not 0.07"
+title: "Ghana's and Kenya's bill rates look level; Ghana's pays almost a point more"
 date: "2026-12-26"
 type: data
 status: published
@@ -21,13 +21,13 @@ sources:
   - name: "Bank of Ghana, tender 2039 results (24 Dec 2026)"
     url: "https://www.bog.gov.gh/wp-content/uploads/2026/12/Auctresult2039_N.pdf"
     date: "2026-12-24"
-  - name: "Central Bank of Kenya, results of Treasury bill issues 2713/091, 2687/182 and 2643/364 dated 21 December 2026 (read via our Probe workflow)"
+  - name: "Central Bank of Kenya, results of Treasury bill issues 2713/091, 2687/182 and 2643/364 dated 21 December 2026"
     url: "https://centralbank.go.ke/wp-content/uploads/media/RESULTS-2713-091-2687-182-2643-364-DATED-21-12-2026.pdf"
     date: "2026-12-21"
-  - name: "Bank of Uganda, press release: results of Treasury bill auction no. 1240, 16 December 2026 (read via our Probe workflow)"
+  - name: "Bank of Uganda, press release: results of Treasury bill auction no. 1240, 16 December 2026"
     url: "https://bou.or.ug/uploads/Press_Release_Report_for_the_91_Days_182_Days_364_Days_T_Bills_Auction_16_Dec_2026_59e2c6489c.pdf"
     date: "2026-12-16"
-  - name: "Bank of Zambia, Treasury bill auction results, tender 26/2026, 24 December 2026 (read via our Probe workflow)"
+  - name: "Bank of Zambia, Treasury bill auction results, tender 26/2026, 24 December 2026"
     url: "https://www.boz.zm/sites/default/files/2026-12/Treasury-Bills-Results-Tender-No-26-2026-24-12-2026.pdf"
     date: "2026-12-24"
   - name: "Central Bank of Nigeria, Government Securities (Nigerian Treasury bills), 364-day auction of 23 December 2026 (read via its data feed on 26 December 2026)"
@@ -72,7 +72,7 @@ tiles:
   - label: "What KES 1,000 paid for Kenya's one-year bill earns over its 364 days"
     value: "KES 89.74"
     note: "Rate 9.00%, already measured on the money paid; price KES 91.7650 per 100"
-    source: "Central Bank of Kenya, results of Treasury bill issues 2713/091, 2687/182 and 2643/364 dated 21 December 2026 (read via our Probe workflow)"
+    source: "Central Bank of Kenya, results of Treasury bill issues 2713/091, 2687/182 and 2643/364 dated 21 December 2026"
 charts:
   - type: bar
     title: "On the money a lender pays, Ghana's one-year bill beats Kenya's by almost a point"
@@ -88,7 +88,7 @@ charts:
   - type: bar
     title: "One bill, two numbers: the face-value rate is always the lower one"
     unit: "Rates printed for the same one-year bill, % a year (Uganda: 16 December 2026; Ghana: 24 December 2026)"
-    source: "Bank of Uganda, press release: results of Treasury bill auction no. 1240, 16 December 2026 (read via our Probe workflow)"
+    source: "Bank of Uganda, press release: results of Treasury bill auction no. 1240, 16 December 2026"
     data:
       - { label: "Uganda, on money paid", value: 14.7 }
       - { label: "Uganda, on face value", value: 12.82 }
@@ -101,7 +101,7 @@ keyNumbers:
     source: "Bank of Ghana, tender 2039 results (24 Dec 2026)"
   - value: "14.70%"
     label: "Uganda's one-year bill on the money paid, 16 December 2026; the Bank of Uganda's discount rate for the same bill is 12.82%"
-    source: "Bank of Uganda, press release: results of Treasury bill auction no. 1240, 16 December 2026 (read via our Probe workflow)"
+    source: "Bank of Uganda, press release: results of Treasury bill auction no. 1240, 16 December 2026"
   - value: "17.72%"
     label: "Nigeria's one-year 'issue' rate, 23 December 2026, printed with no price and a true yield of zero"
     source: "Central Bank of Nigeria, Government Securities (Nigerian Treasury bills), 364-day auction of 23 December 2026 (read via its data feed on 26 December 2026)"

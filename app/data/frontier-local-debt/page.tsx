@@ -104,7 +104,7 @@ export default function FrontierLocalDebtPage() {
       bondNote: u.country === "Côte d’Ivoire" ? "next (with Senegal)" : "planned",
     })),
   ];
-  const EDGE_ORDER: BondMarket["slug"][] = ["egypt", "morocco", "nigeria", "kenya", "uganda", "zambia", "waemu"];
+  const EDGE_ORDER: BondMarket["slug"][] = ["egypt", "morocco", "nigeria", "kenya", "uganda", "zambia", "southafrica", "waemu"];
   const snaps = EDGE_ORDER.map((slug) => bondSnapshot(slug)).filter((x): x is NonNullable<typeof x> => Boolean(x));
   const total = rows.reduce((n, r) => n + r.results, 0) + bondTotal;
 
@@ -149,7 +149,7 @@ export default function FrontierLocalDebtPage() {
         <SectionTitle
           kicker="Coverage today"
           title="What we hold, market by market"
-          note={`Counted from our datasets on this page’s last build. Bond auctions today: ${bondCountries.join(", ")}. Tunisia, Ghana and South Africa are next.`}
+          note={`Counted from our datasets on this page’s last build. Bond auctions today: ${bondCountries.join(", ")}. Ghana, Tunisia and Angola are next.`}
         />
         <DataTable
           label="Coverage by market"
@@ -266,8 +266,8 @@ export default function FrontierLocalDebtPage() {
               <strong className="text-ink">Alerts:</strong> Treasury-bill results by browser push in ten markets and by email for Kenya. Pilot and API key holders also get an email for each new bond auction result, by market, with the source link.
             </li>
             <li>
-              <strong className="text-ink">Honest gaps:</strong> bond auctions are covered for {bondCountries.join(", ")} only so far; South Africa, Ghana, Tunisia and
-              Angola are not covered yet. We do not sell secondary-market prices: those come from dealers and exchanges. Pilot institutions shape the order.
+              <strong className="text-ink">Honest gaps:</strong> bond auctions are covered for {bondCountries.join(", ")} only so far; Ghana, Tunisia and
+              Angola are not covered yet, and South Africa’s newest auctions arrive weeks late because its Treasury updates the workbook then. We do not sell secondary-market prices: those come from dealers and exchanges. Pilot institutions shape the order.
             </li>
           </ul>
           <div className="mt-4 divide-y divide-rule border-y border-rule">

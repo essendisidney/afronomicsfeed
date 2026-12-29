@@ -2,6 +2,7 @@ import type { Evidence } from "@/components/evidence/EvidenceTag";
 import { fundLeague, WHT_INTEREST } from "@/lib/data/kenya-rates";
 import { latestByTenor, loadTbills, type Tenor } from "@/lib/data/kenya-tbills";
 import { loadPolicyRates } from "@/lib/data/policy-rates";
+import { type BillTenor, getBillMarket, latestBills, loadBillMarket } from "@/lib/data/sovereign-bills";
 
 /**
  * "Numbers that moved" on Today (RECEIPTS.md, "One site, one journey"): four live figures from our own data files,
@@ -85,6 +86,69 @@ function topFund(): BoardTile | null {
     evidence: { source: top.manager, href: top.source, asOf: top.readOn },
     href: "/rates/kenya/money-market-funds",
   };
+}
+
+/** The five markets on Today's board, dearest one-year money first when drawn. */
+const BOARD_MARKETS = ["egypt", "nigeria", "ghana", "kenya", "southafrica"] as const;
+type BoardMarket = (typeof BOARD_MARKETS)[number];
+
+const TENOR_NAME: Record<BillTenor, string> = { 91: "91-day bill", 182: "182-day bill", 364: "one-year bill" };
+
+/** One market's latest bill at a tenor, as its own publisher prints it. */
+function marketBill(slug: BoardMarket, tenor: BillTenor): BoardTile | null {
+  const market = getBillMarket(slug);
+  const { rows } = loadBillMarket(slug);
+  const now = latestBills(rows).get(tenor);
+  if (!market || !now) return null;
+  const bps = now.previous ? Math.round((now.latest.rate - now.previous.rate) * 100) : null;
+  return {
+    id: `${slug}-${tenor}`,
+    label: `${market.country} ${TENOR_NAME[tenor]}`,
+    value: pct(now.latest.rate),
+    change: bps == null ? undefined : bps === 0 ? "unchanged on the last sale" : `${bps > 0 ? "+" : "−"}${Math.abs(bps)} bps on the last sale`,
+    direction: bps == null || bps === 0 ? "flat" : bps > 0 ? "up" : "down",
+    evidence: { source: market.publisher, href: now.latest.source || market.sourcePage, asOf: now.latest.date, dateKind: "value" },
+    href: market.href,
+  };
+}
+
+function policy(slug: BoardMarket): BoardTile | null {
+  const row = (loadPolicyRates().rows ?? []).find((r) => r.market === slug);
+  const market = getBillMarket(slug);
+  if (!row || !market) return null;
+  return {
+    id: `${slug}-policy`,
+    label: `${market.country} policy rate`,
+    value: pct(row.rate),
+    change: row.label,
+    direction: "flat",
+    evidence: { source: row.publisher, href: row.source, asOf: row.read_at.slice(0, 10) },
+    href: "/rates/policy",
+  };
+}
+
+const present = (tiles: (BoardTile | null)[]) => tiles.filter((t): t is BoardTile => t != null);
+
+/** What five governments pay to borrow for a year, dearest first: the view every reader opens on. */
+export function africaBoard(): BoardTile[] {
+  return present(BOARD_MARKETS.map((m) => marketBill(m, 364))).sort((a, b) => Number.parseFloat(b.value) - Number.parseFloat(a.value));
+}
+
+/** The board's views: Africa first, then one per country. Kenya keeps its own four figures, with its savings rate. */
+export function boardViews(): { id: string; label: string; tiles: BoardTile[] }[] {
+  return [
+    { id: "africa", label: "Africa", tiles: africaBoard() },
+    ...BOARD_MARKETS.map((m) => ({
+      id: m,
+      label: getBillMarket(m)?.country ?? m,
+      tiles: m === "kenya" ? numbersThatMoved() : present([marketBill(m, 91), marketBill(m, 182), marketBill(m, 364), policy(m)]),
+    })),
+  ].filter((v) => v.tiles.length);
+}
+
+/** Any figure on the board by its id, for share cards. */
+export function boardTile(id: string): BoardTile | null {
+  return boardViews().flatMap((v) => v.tiles).find((t) => t.id === id) ?? null;
 }
 
 export function numbersThatMoved(): BoardTile[] {

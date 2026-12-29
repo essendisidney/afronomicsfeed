@@ -24,7 +24,7 @@ import type { ShareSpec } from "@/lib/share";
 import { getSeries } from "@/lib/data/rate-series";
 import { changePeriod, formatValue, pointDate, seriesChange } from "@/lib/rate-series-core";
 import { quoteBill } from "@/lib/tbill-calc";
-import { numbersThatMoved } from "@/lib/today-board";
+import { boardTile } from "@/lib/today-board";
 import { toolDefaults as D } from "@/lib/tool-defaults";
 import { tools } from "@/lib/tools";
 
@@ -261,7 +261,7 @@ export function numberSignature(spec: Extract<ShareSpec, { kind: "number" }>): {
     };
     return { card, title: `${tile.label}: ${tile.value}`, description: `From the Afronomics Receipt "${r.title}". ${card.source}.` };
   }
-  const tile = numbersThatMoved().find((t) => t.id === spec.tile);
+  const tile = boardTile(spec.tile);
   if (!tile) return null;
   const card: SignatureCard = {
     accent: accentFor(null),
@@ -297,7 +297,7 @@ export function recordSignature(): SignatureCard {
 
 /** A rates page led by one of the Today figures: the latest rate, its change, its source and date. */
 export function rateSignature(tileId: string, kicker: string, headline: string): SignatureCard {
-  const tile = numbersThatMoved().find((t) => t.id === tileId);
+  const tile = boardTile(tileId);
   if (!tile) return sectionSignature(kicker, headline, null);
   return {
     accent: accentFor("markets"),

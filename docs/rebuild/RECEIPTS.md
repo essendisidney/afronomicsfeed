@@ -178,6 +178,10 @@ agent is a step with its own instructions file in `agents/`, and each writes its
       Receipt in the last 90 days is rejected, even if the event is new.
     - **Same words:** the draft is checked against the last 60 Receipts for repeated headlines, ledes, verdict lines,
       jokes and stock phrases. Any sentence too close to an earlier one is sent back to the Writer to rewrite.
+    - **Country mix** (founder, 29 Dec 2026: compete globally): over any ten Receipts, about five compare several African
+      countries or cover the continent, three cover one country, and two are everyday money. At most four of the ten are
+      about Kenya alone. Formats that carry it: one question across several countries; "Africa risk, checked" (a common
+      belief about African debt tested against the record); and "We called it" (our own calls, graded, misses included).
     - **Same mix:** no sector leads more than twice in a row, and no desk byline more than three days running, unless a
       big event demands it.
     - **LinkedIn:** the same check runs on the post text before the Distributor sends it, so the page never repeats a

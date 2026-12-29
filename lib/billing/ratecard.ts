@@ -34,7 +34,7 @@ export type RateGroup = { id: string; title: string; who: string; items: RateIte
 
 /**
  * The institutional data-product ladder: African local-currency government debt auction data
- * (bond auctions for Nigeria, Egypt, Kenya, Uganda, Zambia, Morocco and the eight WAEMU markets; bills in ten markets).
+ * (bond auctions for Nigeria, Egypt, Kenya, Uganda, Zambia, Morocco, South Africa and the eight WAEMU markets; bills in ten markets).
  * The one source of truth for these prices. Priced in US dollars. Analyst and Team and API can be bought by Paystack checkout
  * (checkout plans `analyst` and `data_team` in plans.ts) or invoiced; Enterprise is always invoiced.
  */

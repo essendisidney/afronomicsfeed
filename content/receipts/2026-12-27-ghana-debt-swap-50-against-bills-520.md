@@ -1,5 +1,5 @@
 ---
-title: "Ghana's debt swap: GHS 50 on GHS 1,000 in two years, when bills paid GHS 520.98"
+title: "Ghana's debt swap paid bondholders less than a tenth of what Treasury bills did"
 date: "2026-12-27"
 type: verdict
 status: published
@@ -27,10 +27,10 @@ sources:
   - name: "Bank of Ghana, Notice BG/FMD/2026/56: February 2027 bond (ISIN GHGGOG069915) voluntary buyback auction announcement (18 November 2026)"
     url: "https://www.bog.gov.gh/wp-content/uploads/2026/11/Notice-No.56-BG-FMD-2026-NOTICE-FEBRUARY-2027-BOND-ISIN-GHGGOGO69915-VOLUNTARY-BYBACK-AUCTION-ANNOUNCEMENT.pdf"
     date: "2026-11-18"
-  - name: "Ministry of Finance (Ghana), Government successfully completes first round of DDEP bond buyback, pays bondholders in full and in cash (read via our Probe workflow)"
+  - name: "Ministry of Finance (Ghana), Government successfully completes first round of DDEP bond buyback, pays bondholders in full and in cash"
     url: "https://www.mofep.gov.gh/news-and-events/2026-11-27/government-successfully-completes-first-round-of-ddep-bond-buyback-pays-bondholders-in-full-and-in-cash"
     date: "2026-11-27"
-  - name: "Ministry of Finance (Ghana), February 2027 bond (ISIN GHGGOG069915) voluntary buyback auction announcement, second reverse auction (read via our Probe workflow)"
+  - name: "Ministry of Finance (Ghana), February 2027 bond (ISIN GHGGOG069915) voluntary buyback auction announcement, second reverse auction"
     url: "https://www.mofep.gov.gh/news-and-events/2026-12-23/2nd-reverse-auction-announcement"
     date: "2026-12-23"
   - name: "Bank of Ghana, Notice BG/FMD/2026/65: February 2027 bond voluntary buyback, second auction (24 December 2026)"
@@ -106,7 +106,7 @@ keyNumbers:
     source: "Afronomics Ghana Treasury bill file (Bank of Ghana auction results, 91-day bills, February 2023 to December 2026)"
   - value: "44.1%"
     label: "Share of the February 2027 bond the government bought back early in November 2026"
-    source: "Ministry of Finance (Ghana), Government successfully completes first round of DDEP bond buyback, pays bondholders in full and in cash (read via our Probe workflow)"
+    source: "Ministry of Finance (Ghana), Government successfully completes first round of DDEP bond buyback, pays bondholders in full and in cash"
 forYou:
   - "A debt swap's cost is in the years of low interest, not only in the face value: on GHS 1,000, GHS 50 in two years against GHS 520.98 in bills."
   - "The second buyback closes at 3pm on 29 December and pays on 30 December; holders who stay are due to be repaid on 16 February 2027."

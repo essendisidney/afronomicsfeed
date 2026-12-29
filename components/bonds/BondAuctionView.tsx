@@ -51,8 +51,8 @@ function issueText(slug: string, issue: string | null) {
 /** A maturity as "9 Sep 2047"; a date the publisher printed malformed (CBK: "2047-23-09") is shown as printed. */
 const maturityText = (iso: string) => (/^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(iso) ? shortDate(iso) : iso);
 
-/** Markets where "the same tenor" is the same bond line: Kenya (original tenor), Morocco (time left to maturity). */
-const byBond = (slug: string) => slug === "kenya" || slug === "morocco";
+/** Markets where "the same tenor" is the same bond line: Kenya (original tenor), Morocco and South Africa (time left to maturity). */
+const byBond = (slug: string) => slug === "kenya" || slug === "morocco" || slug === "southafrica";
 
 function names(a: BondAuction) {
   const title = auctionTitle(a);

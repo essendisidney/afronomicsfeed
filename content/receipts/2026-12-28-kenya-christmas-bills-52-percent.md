@@ -1,5 +1,5 @@
 ---
-title: "Kenya's Christmas bills: 52.11% of the ask, after 20.28% and 22.55% the last two years"
+title: "Kenya's Christmas bill auction drew 52.11% of its target, over twice the last two years"
 date: "2026-12-28"
 type: verdict
 status: published
@@ -18,10 +18,10 @@ summary: "Kenya offered KES 28bn of Treasury bills on Christmas Eve and drew KES
 desk: "Afronomics Public Money Desk"
 disclosure: "Afronomics and its founder have no financial interest in this matter."
 sources:
-  - name: "Central Bank of Kenya, results of Treasury bill issues 2714/091, 2688/182 and 2644/364 dated 28 December 2026 (24 December 2026; read via our Probe workflow)"
+  - name: "Central Bank of Kenya, results of Treasury bill issues 2714/091, 2688/182 and 2644/364 dated 28 December 2026 (24 December 2026)"
     url: "https://centralbank.go.ke/wp-content/uploads/media/RESULTS-2714-091-2688-182-2644-364-DATED-28-12-2026.pdf"
     date: "2026-12-24"
-  - name: "Central Bank of Kenya, results of Treasury bill issues 2713/091, 2687/182 and 2643/364 dated 21 December 2026 (read via our Probe workflow)"
+  - name: "Central Bank of Kenya, results of Treasury bill issues 2713/091, 2687/182 and 2643/364 dated 21 December 2026"
     url: "https://centralbank.go.ke/wp-content/uploads/media/RESULTS-2713-091-2687-182-2643-364-DATED-21-12-2026.pdf"
     date: "2026-12-21"
   - name: "Afronomics Kenya Treasury bill file (Central Bank of Kenya auction results, 711 weekly auctions, June 2011 to December 2026)"
@@ -68,7 +68,7 @@ tiles:
   - label: "Bids for Kenya's Christmas Eve Treasury bill auction, as a share of the KES 28bn offered"
     value: "52.11%"
     note: "KES 14.59bn bid; KES 14.10bn taken"
-    source: "Central Bank of Kenya, results of Treasury bill issues 2714/091, 2688/182 and 2644/364 dated 28 December 2026 (24 December 2026; read via our Probe workflow)"
+    source: "Central Bank of Kenya, results of Treasury bill issues 2714/091, 2688/182 and 2644/364 dated 28 December 2026 (24 December 2026)"
   - label: "The same holiday auction in the last two years"
     value: "20.28% and 22.55%"
     note: "Issues dated 30 December 2024 and 29 December 2025"
@@ -90,7 +90,7 @@ charts:
   - type: bar
     title: "Lenders who turned up wanted three months: 136% of the ask, against under a fifth for the rest"
     unit: "Bids as % of the amount offered, by bill, auction dated 28 December 2026"
-    source: "Central Bank of Kenya, results of Treasury bill issues 2714/091, 2688/182 and 2644/364 dated 28 December 2026 (24 December 2026; read via our Probe workflow)"
+    source: "Central Bank of Kenya, results of Treasury bill issues 2714/091, 2688/182 and 2644/364 dated 28 December 2026 (24 December 2026)"
     data:
       - { label: "91-day", value: 136.49 }
       - { label: "364-day", value: 20.12 }
@@ -99,10 +99,10 @@ charts:
 keyNumbers:
   - value: "52.11%"
     label: "Bids for the Christmas Eve auction as a share of the KES 28bn offered: KES 14.59bn"
-    source: "Central Bank of Kenya, results of Treasury bill issues 2714/091, 2688/182 and 2644/364 dated 28 December 2026 (24 December 2026; read via our Probe workflow)"
+    source: "Central Bank of Kenya, results of Treasury bill issues 2714/091, 2688/182 and 2644/364 dated 28 December 2026 (24 December 2026)"
   - value: "KES 6.07bn"
     label: "What the government repaid to bill holders this week beyond what it raised: KES 20.18bn due, KES 14.10bn taken"
-    source: "Central Bank of Kenya, results of Treasury bill issues 2714/091, 2688/182 and 2644/364 dated 28 December 2026 (24 December 2026; read via our Probe workflow)"
+    source: "Central Bank of Kenya, results of Treasury bill issues 2714/091, 2688/182 and 2644/364 dated 28 December 2026 (24 December 2026)"
   - value: "17.94%"
     label: "The weakest holiday auction of the last six seasons, dated 2 January 2023"
     source: "Afronomics Kenya Treasury bill file (Central Bank of Kenya auction results, 711 weekly auctions, June 2011 to December 2026)"

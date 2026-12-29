@@ -1413,6 +1413,42 @@
    "unit": "% a year",
    "check_source": "Central Bank of Kenya, Treasury bill results dated 11 January 2027 (centralbank.go.ke)",
    "check_date": "2027-01-11"
+  },
+  {
+   "id": "RC-2026-12-29-egypt-dollar-bill-4-80-pound-bill-26-52-1",
+   "receipt": "2026-12-29-egypt-dollar-bill-4-80-pound-bill-26-52",
+   "written_at": "2026-12-29T00:55:53Z",
+   "statement": "The pound is still stronger than EGP 65.14 a dollar on 28 December 2027, the day both bills fall due, so the dollar bill turns out the cheaper loan",
+   "measure": "Central Bank of Egypt official US dollar sell rate for 28 December 2027, EGP per USD",
+   "comparator": "<",
+   "threshold": 65.14,
+   "unit": "EGP per USD",
+   "check_source": "Central Bank of Egypt, CBE official exchange rates (cbe.org.eg/en/economic-research/statistics/cbe-exchange-rates), rate for 28 December 2027",
+   "check_date": "2027-12-28"
+  },
+  {
+   "id": "RC-2026-12-29-egypt-dollar-bill-4-80-pound-bill-26-52-2",
+   "receipt": "2026-12-29-egypt-dollar-bill-4-80-pound-bill-26-52",
+   "written_at": "2026-12-29T00:55:53Z",
+   "statement": "Egypt's next one-year dollar bill sells at 4.80% or more",
+   "measure": "Weighted average yield of accepted bids at the first Central Bank of Egypt USD Treasury bill auction held after 28 December 2026, % a year",
+   "comparator": ">=",
+   "threshold": 4.8,
+   "unit": "% a year",
+   "check_source": "Central Bank of Egypt, USD T-Bills results (cbe.org.eg/en/auctions/usd-t-bills)",
+   "check_date": "2027-01-31"
+  },
+  {
+   "id": "RC-2026-12-29-egypt-dollar-bill-4-80-pound-bill-26-52-3",
+   "receipt": "2026-12-29-egypt-dollar-bill-4-80-pound-bill-26-52",
+   "written_at": "2026-12-29T00:55:53Z",
+   "statement": "The gap between Egypt's one-year pound bill and its one-year dollar bill stays above 20 points at the next dollar auction",
+   "measure": "364-day EGP bill weighted average accepted yield minus the USD bill weighted average accepted yield, for the bills issued on the issue date of the first USD bill auction after 28 December 2026, in points",
+   "comparator": ">",
+   "threshold": 20,
+   "unit": "points",
+   "check_source": "Central Bank of Egypt, EGP T-Bills and USD T-Bills results (cbe.org.eg/en/auctions)",
+   "check_date": "2027-01-31"
   }
  ],
  "outcomes": [],

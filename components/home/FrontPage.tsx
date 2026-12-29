@@ -42,13 +42,13 @@ export function SectionHead({ id, title, blurb, more, moreLabel }: { id: string;
 /** "Today in 30 seconds": one board of the figures that moved, split by hairlines; a sideways row on a phone. */
 export function TodayStrip({ tiles }: { tiles: BoardTile[] }) {
   return (
-    <ul className="af-board swipe-row -mx-4 mt-3 flex overflow-x-auto border-y border-rule bg-surface sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:rounded-2xl sm:border lg:grid-cols-4">
+    <ul className={`af-board swipe-row -mx-4 mt-3 flex overflow-x-auto border-y border-rule bg-surface sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:rounded-2xl sm:border ${tiles.length === 5 ? "lg:grid-cols-5" : "lg:grid-cols-4"}`}>
       {tiles.map((t) => {
         const tone = t.direction === "up" ? "text-up" : t.direction === "down" ? "text-down" : "text-muted";
         return (
           <li key={t.id} className="af-board-cell w-[46%] min-w-[10.5rem] shrink-0 sm:w-auto sm:min-w-0">
             <div className="relative flex h-full flex-col px-4 py-3.5 sm:px-5 sm:py-4">
-              {(todayTileIds as readonly string[]).includes(t.id) ? (
+              {todayTileIds.includes(t.id) ? (
                 <ShareNumberButton
                   url={shareLink({ kind: "number", receipt: null, tile: t.id })}
                   text={`${t.label}: ${t.value}${t.change ? ` (${t.change})` : ""}. ${t.evidence.source}.`}

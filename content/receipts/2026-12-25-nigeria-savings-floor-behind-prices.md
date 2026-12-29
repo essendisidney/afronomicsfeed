@@ -219,7 +219,7 @@ Two things: inflation falling to the 6.99% savings average or close to it, which
 
 ### How we worked this out
 
-All rates in % a year. CBN Money Market Indicators read from the CBN's own data feed (cbn.gov.ng/api/GetAllMoneyMarketIndicators, the feed behind the Money Market Indicators page) on 25 December 2026 through our Probe workflow, and matching our Nigeria bank rates file (read 24 December 2026).
+All rates in % a year. CBN Money Market Indicators read from the CBN's own data feed (cbn.gov.ng/api/GetAllMoneyMarketIndicators, the feed behind the Money Market Indicators page) on 25 December 2026, and matching our Nigeria bank rates file (read 24 December 2026).
 
 - Interest on NGN 1,000 for a year: 1,000 × rate. Savings 1,000 × 6.99% = 69.90; 12-month 93.10; 3-month 109.80; bill 1,000 × 17.72% = 177.20; prime 190.40; maximum 326.20.
 - Price rise on NGN 1,000: 1,000 × 13.92% = 139.20 (November 2026); 1,000 × 14.45% = 144.50 (November 2025).

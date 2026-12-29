@@ -145,3 +145,16 @@ def test_for_you_lines_add_no_figures_and_give_no_advice():
     assert any("forYou[1]: advice" in p for p in found)
     found = receipt_check.problems({**data, "forYou": data["forYou"][:1]}, body, QUICKMART.name)
     assert any("2 or 3" in p for p in found)
+
+
+def test_new_headlines_carry_at_most_two_figures_and_no_internal_tools():
+    import receipt_check as rc
+
+    path = sorted(rc.DIR.glob("2026-12-29-*.md"))[0]
+    data, body = rc.split(path.read_text(encoding="utf-8"))
+    assert not rc.problems(data, body, path.name)
+    late = {**data, "date": "2026-12-30", "title": "Egypt pays 4.80% and 26.52%, and can lose 17.17% by 2027"}
+    assert any("figures" in p for p in rc.problems(late, body, path.name))
+    late["title"] = "Egypt pays 4.80% in dollars and 26.52% in pounds until 2027"
+    assert not any("figures" in p for p in rc.problems(late, body, path.name))
+    assert any("tooling" in p for p in rc.problems(data, body + "\n(read via our Probe workflow)", path.name))

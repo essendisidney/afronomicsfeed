@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LeadStory, MoveRow, movesRule, SectionHead, StoryRow, TodayStrip, ToolTiles } from "@/components/home/FrontPage";
+import { CountrySwitch } from "@/components/home/CountrySwitch";
 import { SinceLastVisit } from "@/components/home/SinceLastVisit";
 import { FoundCounter } from "@/components/home/FoundCounter";
 import { SectionNav, type SectionLink } from "@/components/layout/SectionNav";
@@ -19,7 +20,7 @@ import { pickLead, rotate, slotOf } from "@/lib/rotation";
 import { fitDescription } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { whatChanged } from "@/lib/today";
-import { numbersThatMoved } from "@/lib/today-board";
+import { africaBoard, boardViews } from "@/lib/today-board";
 import { tools } from "@/lib/tools";
 
 export const revalidate = 900;
@@ -52,7 +53,7 @@ const todayFmt = new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numer
 export default async function TodayPage() {
   const now = renderTime();
   const moves = await whatChanged();
-  const tiles = numbersThatMoved();
+  const tiles = africaBoard();
   const receipts = visibleReceipts();
   const pulse = allPulses()[0];
   // Rotation (lib/rotation.ts): the lead, the rows and the tools take turns every 3 hours, Nairobi time.
@@ -69,8 +70,8 @@ export default async function TodayPage() {
   const nextGrade = ledger.rows.filter((r) => !r.outcome).map((r) => r.auction_value_date).sort()[0];
   const kenya = localInstitutionPrices.find((p) => p.id === "kenya");
   const today = new Date(now);
-  // "Since your last visit": the same four figures as numbers (percent), and the newest Receipts.
-  const marks = tiles.map((t) => ({ id: t.id, label: t.label.replace(/ by yield, after tax$/, ""), value: Number.parseFloat(t.value) })).filter((m) => Number.isFinite(m.value));
+  // "Since your last visit": the five one-year bill rates as numbers (percent), and the newest Receipts.
+  const marks = tiles.map((t) => ({ id: t.id, label: t.label.replace(/ one-year bill$/, ""), value: Number.parseFloat(t.value) })).filter((m) => Number.isFinite(m.value));
   const newest = [...receipts].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 8).map((r) => ({ slug: r.slug, title: r.title }));
 
   const sections: SectionLink[] = [
@@ -124,7 +125,26 @@ export default async function TodayPage() {
 
         <section id="today" aria-labelledby="today-h" className="mt-1 scroll-mt-28">
           <SectionHead id="today-h" title="Today in 30 seconds" more="/numbers" moreLabel="rates and data" />
-          <TodayStrip tiles={tiles} />
+          <CountrySwitch
+            views={boardViews().map((v) => ({
+              id: v.id,
+              label: v.label,
+              panel: (
+                <>
+                  <TodayStrip tiles={v.tiles} />
+                  {v.id === "africa" ? (
+                    <p className="mt-2 text-[12.5px] leading-5 text-muted">
+                      What each government pays to borrow for a year, as its own central bank prints it. Methods differ, so small gaps can mislead:{" "}
+                      <Link href="/receipts/2026-12-26-ghana-kenya-bill-rates-a-point-apart" className="underline underline-offset-2 hover:text-ink">
+                        see why
+                      </Link>
+                      .
+                    </p>
+                  ) : null}
+                </>
+              ),
+            }))}
+          />
           <SinceLastVisit marks={marks} stories={newest} now={today.toISOString()} />
           {changed && lead ? (
             <details className="mt-2 rounded-xl border border-rule bg-surface px-4 lg:hidden">

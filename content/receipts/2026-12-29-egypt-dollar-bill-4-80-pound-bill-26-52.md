@@ -1,5 +1,5 @@
 ---
-title: "Egypt borrows a year in dollars at 4.80% and in pounds at 26.52%: the pound can lose 17.17% first"
+title: "Egypt's cheap dollar loan has a catch: the pound must not lose more than 17.17%"
 date: "2026-12-29"
 type: verdict
 status: published
@@ -18,13 +18,13 @@ summary: "On 28 December 2026 Egypt sold USD 791.6m of one-year dollar bills at 
 desk: "Afronomics Africa Desk"
 disclosure: "Afronomics and its founder have no financial interest in this matter."
 sources:
-  - name: "Central Bank of Egypt, USD T-Bills: announcement and results of the USD Treasury bill auction of 28 December 2026, ISIN EGT9980SCR27 (read via our Probe workflow)"
+  - name: "Central Bank of Egypt, USD T-Bills: announcement and results of the USD Treasury bill auction of 28 December 2026, ISIN EGT9980SCR27"
     url: "https://www.cbe.org.eg/en/auctions/usd-t-bills"
     date: "2026-12-28"
-  - name: "Central Bank of Egypt, EGP T-Bills: results of the auctions of 24 and 27 December 2026, issue date 29 December 2026 (page updated 27 December 2026; read via our Probe workflow)"
+  - name: "Central Bank of Egypt, EGP T-Bills: results of the auctions of 24 and 27 December 2026, issue date 29 December 2026 (page updated 27 December 2026)"
     url: "https://www.cbe.org.eg/en/auctions/egp-t-bills"
     date: "2026-12-27"
-  - name: "Central Bank of Egypt, CBE official exchange rates for 28 December 2026 (read via our Probe workflow)"
+  - name: "Central Bank of Egypt, CBE official exchange rates for 28 December 2026"
     url: "https://www.cbe.org.eg/en/economic-research/statistics/cbe-exchange-rates"
     date: "2026-12-28"
   - name: "Afronomics Egypt T-bill file (Central Bank of Egypt, EGP T-bills historical data)"
@@ -71,11 +71,11 @@ tiles:
   - label: "Egypt's one-year dollar bill, auctioned 28 December 2026"
     value: "4.800%"
     note: "USD 791.6m taken; USD 750m offered"
-    source: "Central Bank of Egypt, USD T-Bills: announcement and results of the USD Treasury bill auction of 28 December 2026, ISIN EGT9980SCR27 (read via our Probe workflow)"
+    source: "Central Bank of Egypt, USD T-Bills: announcement and results of the USD Treasury bill auction of 28 December 2026, ISIN EGT9980SCR27"
   - label: "Egypt's one-year pound bill, same issue date and maturity"
     value: "26.517%"
     note: "EGP 202.37bn taken; EGP 80bn offered"
-    source: "Central Bank of Egypt, EGP T-Bills: results of the auctions of 24 and 27 December 2026, issue date 29 December 2026 (page updated 27 December 2026; read via our Probe workflow)"
+    source: "Central Bank of Egypt, EGP T-Bills: results of the auctions of 24 and 27 December 2026, issue date 29 December 2026 (page updated 27 December 2026)"
 charts:
   - type: bar
     title: "Three dollar auctions, three gaps over 21 points: lending pounds for a year costs Egypt far more"
@@ -89,7 +89,7 @@ charts:
   - type: bar
     title: "The pound bill took 2.53 times its offer; the dollar bill a little over its own"
     unit: "Amount accepted as % of the amount offered, one-year bills issued 29 December 2026"
-    source: "Central Bank of Egypt, EGP T-Bills: results of the auctions of 24 and 27 December 2026, issue date 29 December 2026 (page updated 27 December 2026; read via our Probe workflow)"
+    source: "Central Bank of Egypt, EGP T-Bills: results of the auctions of 24 and 27 December 2026, issue date 29 December 2026 (page updated 27 December 2026)"
     data:
       - { label: "Pound bill", value: 252.96 }
       - { label: "Dollar bill", value: 105.55 }
@@ -97,13 +97,13 @@ charts:
 keyNumbers:
   - value: "21.717 points"
     label: "How much more Egypt pays to borrow pounds for a year than dollars, on bills issued 29 December 2026"
-    source: "Central Bank of Egypt, EGP T-Bills: results of the auctions of 24 and 27 December 2026, issue date 29 December 2026 (page updated 27 December 2026; read via our Probe workflow)"
+    source: "Central Bank of Egypt, EGP T-Bills: results of the auctions of 24 and 27 December 2026, issue date 29 December 2026 (page updated 27 December 2026)"
   - value: "17.17%"
     label: "How far the pound can fall against the dollar by 28 December 2027 before the dollar bill stops being cheaper"
-    source: "Central Bank of Egypt, CBE official exchange rates for 28 December 2026 (read via our Probe workflow)"
+    source: "Central Bank of Egypt, CBE official exchange rates for 28 December 2026"
   - value: "EGP 65.14"
     label: "The break-even rate a dollar would cost on 28 December 2027, from EGP 53.9566 on 28 December 2026"
-    source: "Central Bank of Egypt, CBE official exchange rates for 28 December 2026 (read via our Probe workflow)"
+    source: "Central Bank of Egypt, CBE official exchange rates for 28 December 2026"
 forYou:
   - "A pound bill pays EGP 265.17 a year on EGP 1,000; a dollar bill USD 48.00 on USD 1,000. The difference is the price of holding pounds."
   - "For the government the cheap rate has a catch: the dollar loan is repaid in dollars, at whatever the pound is worth on 28 December 2027."

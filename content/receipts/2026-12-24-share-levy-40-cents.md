@@ -1,5 +1,5 @@
 ---
-title: "NSE share levy up 50% from 1 January: 40 cents more per KES 1,000 on a KES 21.40 bill"
+title: "Kenya's share levy rises 50% on 1 January: 40 cents more per KES 1,000 traded"
 date: "2026-12-24"
 type: verdict
 status: published

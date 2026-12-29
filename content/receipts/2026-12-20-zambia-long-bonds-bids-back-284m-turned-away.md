@@ -1,5 +1,5 @@
 ---
-title: "Zambia's long bonds: bids up 7.6 times to ZMW 1,547m, and ZMW 284m turned away"
+title: "Lenders came back for Zambia's long bonds, and ZMW 284m was turned away"
 date: "2026-12-20"
 type: verdict
 status: published

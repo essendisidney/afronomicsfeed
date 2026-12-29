@@ -144,7 +144,7 @@ The half-year report showing approvals for July to December 2026 well under twic
 
 ### What we could not confirm
 
-- **The report itself.** The Controller of Budget's website did not load for us, directly or through our Probe workflow. Every first-quarter figure here is from two newspapers that agree on it, not from the document.
+- **The report itself.** The Controller of Budget's website did not load for us. Every first-quarter figure here is from two newspapers that agree on it, not from the document.
 - **What each item was for.** The Star lists the quarter's items one by one. No second publication we found carries the same list, so we leave the items out.
 - **The size of the 10% limit.** Reports give the sum Parliament appropriated differently, so we do not work out how much room is left under the ceiling.
 

@@ -68,7 +68,7 @@ const readerCopy: Record<string, { label?: string; detail?: string }> = {
   },
 };
 
-const bondMarkets = "Nigeria, Egypt, Kenya, Uganda, Zambia, Morocco and the eight WAEMU markets";
+const bondMarkets = "Nigeria, Egypt, Kenya, Uganda, Zambia, Morocco, South Africa and the eight WAEMU markets";
 
 const institutionalFaq: Array<{ q: string; a: React.ReactNode }> = [
   {

@@ -94,6 +94,22 @@ export default function RecordPage() {
         <p className="tabular mt-3 text-[14px] text-ink-soft">When a result fell outside, it missed the range by {live.meanMissBps.toFixed(1)} basis points on average.</p>
       ) : null}
 
+      {live.share != null && bt.share != null && bt.share < TARGET && bt.afterHeld != null && bt.afterMissed != null ? (
+        <section aria-labelledby="why-lower" className="mt-8 max-w-3xl">
+          <h2 id="why-lower" className="t-h2 text-ink">
+            Why the backtest is lower than the target
+          </h2>
+          <p className="tabular mt-2 text-[15px] leading-7 text-ink-soft">
+            Because misses come in runs. In the backtest, the range after one that held was right {share(bt.afterHeld)} of the time; the range after a miss, only{" "}
+            {share(bt.afterMissed)}. The method looks at the last 26 weekly moves, so when rates turn it is slow to widen, and it keeps missing until it catches up. That
+            takes the long-run record to {share(bt.share)}, short of the {Math.round(TARGET * 100)}% it aims for.
+          </p>
+          <p className="tabular mt-2 text-[15px] leading-7 text-ink-soft">
+            The live record is {live.graded} results. {live.graded < 100 ? "That is too few to show the method does better than its backtest, so judge it by the longer one." : "Read it beside the longer one."}
+          </p>
+        </section>
+      ) : null}
+
       <section aria-labelledby="ledger" className="mt-10">
         <div className="flex flex-wrap items-baseline justify-between gap-3">
           <h2 id="ledger" className="t-h2 text-ink">

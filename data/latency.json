@@ -23,20 +23,20 @@
   "bonds:zambia": "2026-10-13"
  },
  "overall": {
-  "timed": 51,
-  "results": 133,
-  "p50_h": 5.8,
-  "p90_h": 16.4
+  "timed": 55,
+  "results": 138,
+  "p50_h": 6.3,
+  "p90_h": 20.9
  },
  "summary": [
   {
    "kind": "bills",
    "market": "kenya",
    "name": "Kenya",
-   "results": 8,
-   "timed": 8,
-   "p50_h": 5.7,
-   "p90_h": 25.6,
+   "results": 11,
+   "timed": 11,
+   "p50_h": 7.3,
+   "p90_h": 207.4,
    "publisher_time": "Last-Modified of the result's own document",
    "status": "measured"
   },
@@ -55,10 +55,10 @@
    "kind": "bills",
    "market": "ghana",
    "name": "Ghana",
-   "results": 9,
-   "timed": 9,
-   "p50_h": 3.0,
-   "p90_h": 12.3,
+   "results": 10,
+   "timed": 10,
+   "p50_h": 4.9,
+   "p90_h": 12.8,
    "publisher_time": "upload time in the Bank of Ghana's media index",
    "status": "measured"
   },
@@ -165,7 +165,7 @@
    "kind": "bonds",
    "market": "egypt",
    "name": "Egypt",
-   "results": 10,
+   "results": 11,
    "timed": 0,
    "p50_h": null,
    "p90_h": null,
@@ -219,6 +219,25 @@
  ],
  "results": [
   {
+   "key": "bonds:egypt:2026-12-29",
+   "kind": "bonds",
+   "market": "egypt",
+   "date": "2026-12-29",
+   "first_seen_at": "2026-12-28T23:53:04+00:00",
+   "published_at": null,
+   "published_how": null
+  },
+  {
+   "key": "bills:kenya:2026-12-28",
+   "kind": "bills",
+   "market": "kenya",
+   "date": "2026-12-28",
+   "first_seen_at": "2026-12-26T05:03:39+00:00",
+   "published_at": "2026-12-24T10:19:50+00:00",
+   "published_how": "Last-Modified of the result's own document",
+   "delay_h": 42.73
+  },
+  {
    "key": "bills:zambia:2026-12-24",
    "kind": "bills",
    "market": "zambia",
@@ -227,6 +246,16 @@
    "published_at": "2026-12-24T12:58:44+00:00",
    "published_how": "last-changed time of the auction entry in the Bank of Zambia's JSON:API",
    "delay_h": 5.76
+  },
+  {
+   "key": "bills:ghana:2026-12-24",
+   "kind": "bills",
+   "market": "ghana",
+   "date": "2026-12-24",
+   "first_seen_at": "2026-12-25T11:29:20+00:00",
+   "published_at": "2026-12-24T23:03:13+00:00",
+   "published_how": "upload time in the Bank of Ghana's media index",
+   "delay_h": 12.44
   },
   {
    "key": "bills:nigeria:2026-12-23",
@@ -300,6 +329,16 @@
    "first_seen_at": "2026-12-23T11:26:25+00:00",
    "published_at": null,
    "published_how": null
+  },
+  {
+   "key": "bills:kenya:2026-12-21",
+   "kind": "bills",
+   "market": "kenya",
+   "date": "2026-12-21",
+   "first_seen_at": "2026-12-26T05:03:39+00:00",
+   "published_at": "2026-12-17T13:39:36+00:00",
+   "published_how": "Last-Modified of the result's own document",
+   "delay_h": 207.4
   },
   {
    "key": "bonds:zambia:2026-12-18",
@@ -412,6 +451,16 @@
    "first_seen_at": "2026-12-16T00:19:03+00:00",
    "published_at": null,
    "published_how": null
+  },
+  {
+   "key": "bills:kenya:2026-12-14",
+   "kind": "bills",
+   "market": "kenya",
+   "date": "2026-12-14",
+   "first_seen_at": "2026-12-26T05:03:39+00:00",
+   "published_at": "2026-12-10T14:21:50+00:00",
+   "published_how": "Last-Modified of the result's own document",
+   "delay_h": 374.7
   },
   {
    "key": "bills:ghana:2026-12-11",
@@ -1467,5 +1516,5 @@
    "published_how": null
   }
  ],
- "updated_at": "2026-12-24T18:51:00+00:00"
+ "updated_at": "2026-12-28T23:56:45+00:00"
 }

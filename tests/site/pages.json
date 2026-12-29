@@ -4,6 +4,7 @@
     "/",
     "/receipts",
     { "discover": "/receipts", "match": "^/receipts/\\d{4}-\\d{2}-\\d{2}-[a-z0-9-]+$", "take": 1, "label": "Receipt page" },
+    "/reports/what-africa-paid-to-borrow-2026",
     "/for-institutions",
     "/benchmarking",
     "/pricing",

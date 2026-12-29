@@ -165,6 +165,15 @@ export default async function TodayPage() {
           <FoundCounter />
         </section>
 
+        <Link
+          href="/reports/what-africa-paid-to-borrow-2026"
+          className="group mt-4 flex min-h-11 items-baseline gap-3 rounded-xl border border-gold bg-surface px-4 py-2.5 text-[14px] leading-5 hover:border-ink"
+        >
+          <span className="t-label shrink-0 text-gold">Report</span>
+          <span className="min-w-0 font-semibold text-ink">What Africa paid to borrow in 2026: ten governments compared</span>
+          <span aria-hidden="true" className="ml-auto shrink-0 text-forest group-hover:text-ink">→</span>
+        </Link>
+
         {pulse ? (
           <Link
             href={`/pulse/${pulse.slug}`}

@@ -32,6 +32,8 @@ export const DOCUMENTS = [
   { name: "committee-pack-sample", path: "/pack/sample", main: true },
   { name: "index-release", path: "/markets/bill-index/release/document", main: true },
   { name: "watch-pack-sample", path: "/watch/sample", main: true },
+  // A finished report: its numbers never change, so it is printed only when asked for by name (--only).
+  { name: "what-africa-paid-to-borrow-2026", path: "/reports/what-africa-paid-to-borrow-2026/document", main: false, once: true },
   ...MARKETS.map((m) => ({ name: `committee-pack-${m}-sample`, path: `/pack/${m}/sample`, main: false })),
 ];
 
@@ -143,7 +145,7 @@ async function main() {
       made.push(file);
     } else {
       await mkdir(path.join(o.out, "archive"), { recursive: true });
-      for (const d of DOCUMENTS.filter((x) => !o.only || x.name === o.only)) {
+      for (const d of DOCUMENTS.filter((x) => (o.only ? x.name === o.only : !x.once))) {
         const { meta, a4, letter } = await render(page, `${o.base}${d.path}`);
         const files = [[`${d.name}.pdf`, a4], ...(d.main ? [[`${d.name}-letter.pdf`, letter], [`archive/${meta.number}.pdf`, a4]] : [])];
         for (const [rel, bytes] of files) {

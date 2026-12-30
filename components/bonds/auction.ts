@@ -41,10 +41,11 @@ export function tenorLabel(years: number | null) {
  * Rows that count as "the same tenor" for a comparison, as on /markets/auction-week: Kenya's tenor is a bond's
  * original term and most sales reopen old lines, so there it is the same bond; Egypt splits fixed, floating and
  * zero-coupon bonds; Morocco's tenor is the time left to maturity (2.6 years, then 2.5 on the next reopening), so
- * there it is the same ISIN; everywhere else it is the tenor in years.
+ * there it is the same ISIN, and South Africa's is too, so there it is the same bond (R2037); everywhere else it is the tenor in years.
  */
 export function seriesOf(market: BondMarket, r: BondRow) {
   if (market.slug === "kenya" && r.issue) return `bond:${r.issue}`;
+  if (market.slug === "southafrica" && r.issue) return `bond:${r.issue}`;
   if (market.slug === "morocco" && r.isin) return `isin:${r.isin}`;
   const kind = market.slug === "egypt" && r.issue ? r.issue : "";
   return `${kind}:${r.tenor_years ?? ""}`;

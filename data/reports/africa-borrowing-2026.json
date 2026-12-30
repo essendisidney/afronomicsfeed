@@ -1,0 +1,493 @@
+{
+ "report": "What Africa paid to borrow in 2026",
+ "cutoff": "2026-12-29",
+ "year": 2026,
+ "compiled_by": "Afronomics (afronomicsfeed.com)",
+ "markets": [
+  {
+   "slug": "egypt",
+   "country": "Egypt",
+   "currency": "EGP",
+   "publisher": "Central Bank of Egypt",
+   "measure": "weighted average",
+   "source": "https://www.cbe.org.eg/en/auctions/egp-t-bills/historical-data",
+   "end_before": {
+    "date": "2025-12-30",
+    "rate": 24.73
+   },
+   "end": {
+    "date": "2026-12-29",
+    "rate": 26.517
+   },
+   "change": 1.79,
+   "average_before": 25.4,
+   "average": 24.68,
+   "low": {
+    "date": "2026-02-24",
+    "rate": 22.777
+   },
+   "high": {
+    "date": "2026-12-22",
+    "rate": 26.543
+   },
+   "sales": 52,
+   "demand": {
+    "offered_m": 10425000.0,
+    "received_m": 24954564.3,
+    "cover_pct": 239.4,
+    "auctions": 52,
+    "short": 0
+   }
+  },
+  {
+   "slug": "nigeria",
+   "country": "Nigeria",
+   "currency": "NGN",
+   "publisher": "Central Bank of Nigeria",
+   "measure": "stop rate",
+   "source": "https://www.cbn.gov.ng/rates/GovtSecurities.html",
+   "end_before": {
+    "date": "2025-12-17",
+    "rate": 17.51
+   },
+   "end": {
+    "date": "2026-12-23",
+    "rate": 17.72
+   },
+   "change": 0.21,
+   "average_before": 18.3,
+   "average": 16.85,
+   "low": {
+    "date": "2026-10-28",
+    "rate": 15.8
+   },
+   "high": {
+    "date": "2026-01-07",
+    "rate": 18.47
+   },
+   "sales": 28,
+   "demand": {
+    "offered_m": 22026620.1,
+    "received_m": 65373857.2,
+    "cover_pct": 296.8,
+    "auctions": 28,
+    "short": 2
+   }
+  },
+  {
+   "slug": "malawi",
+   "country": "Malawi",
+   "currency": "MWK",
+   "publisher": "Reserve Bank of Malawi",
+   "measure": "average yield",
+   "source": "https://www.rbm.mw/Home/GetContentFile/?ContentID=63952",
+   "end_before": {
+    "date": "2025-12-23",
+    "rate": 26.0
+   },
+   "end": {
+    "date": "2026-12-22",
+    "rate": 16.0
+   },
+   "change": -10.0,
+   "average_before": 26.0,
+   "average": 18.29,
+   "low": {
+    "date": "2026-07-21",
+    "rate": 16.0
+   },
+   "high": {
+    "date": "2026-03-17",
+    "rate": 17.0
+   },
+   "sales": 37,
+   "demand": null
+  },
+  {
+   "slug": "uganda",
+   "country": "Uganda",
+   "currency": "UGX",
+   "publisher": "Bank of Uganda",
+   "measure": "cut-off yield",
+   "source": "https://bou.or.ug/uploads/Press_Release_Report_for_the_91_Days_182_Days_364_Days_T_Bills_Auction_16_Dec_2026_59e2c6489c.pdf",
+   "end_before": {
+    "date": "2025-12-18",
+    "rate": 14.9
+   },
+   "end": {
+    "date": "2026-12-17",
+    "rate": 14.699
+   },
+   "change": -0.2,
+   "average_before": 15.15,
+   "average": 12.69,
+   "low": {
+    "date": "2026-08-06",
+    "rate": 10.999
+   },
+   "high": {
+    "date": "2026-11-19",
+    "rate": 14.99
+   },
+   "sales": 18,
+   "demand": {
+    "offered_m": 6448800.0,
+    "received_m": 14972891.1,
+    "cover_pct": 232.2,
+    "auctions": 18,
+    "short": 0
+   }
+  },
+  {
+   "slug": "mozambique",
+   "country": "Mozambique",
+   "currency": "MZN",
+   "publisher": "Banco de Moçambique",
+   "measure": "weighted average",
+   "source": "https://www.bancomoc.mz/media/d00lvpan/s%C3%A9rie-leil%C3%B5es-bilhetes-de-tesouro.xlsx",
+   "end_before": {
+    "date": "2025-12-17",
+    "rate": 12.18
+   },
+   "end": {
+    "date": "2026-12-23",
+    "rate": 12.1
+   },
+   "change": -0.08,
+   "average_before": 12.86,
+   "average": 12.19,
+   "low": {
+    "date": "2026-09-09",
+    "rate": 12.09
+   },
+   "high": {
+    "date": "2026-07-22",
+    "rate": 12.27
+   },
+   "sales": 49,
+   "demand": {
+    "offered_m": 435941.0,
+    "received_m": 407888.0,
+    "cover_pct": 93.6,
+    "auctions": 67,
+    "short": 59
+   }
+  },
+  {
+   "slug": "zambia",
+   "country": "Zambia",
+   "currency": "ZMW",
+   "publisher": "Bank of Zambia",
+   "measure": "cut-off yield",
+   "source": "https://www.boz.zm/sites/default/files/2026-12/Treasury-Bills-Results-Tender-No-26-2026-24-12-2026.pdf",
+   "end_before": {
+    "date": "2025-12-24",
+    "rate": 14.5
+   },
+   "end": {
+    "date": "2026-12-24",
+    "rate": 10.0
+   },
+   "change": -4.5,
+   "average_before": 14.67,
+   "average": 12.18,
+   "low": {
+    "date": "2026-10-01",
+    "rate": 10.0
+   },
+   "high": {
+    "date": "2026-01-08",
+    "rate": 14.5
+   },
+   "sales": 26,
+   "demand": {
+    "offered_m": 57200.0,
+    "received_m": 90633.5,
+    "cover_pct": 158.5,
+    "auctions": 26,
+    "short": 3
+   }
+  },
+  {
+   "slug": "ghana",
+   "country": "Ghana",
+   "currency": "GHS",
+   "publisher": "Bank of Ghana",
+   "measure": "weighted average",
+   "source": "https://www.bog.gov.gh/wp-content/uploads/2026/12/Auctresult2039_N.pdf",
+   "end_before": {
+    "date": "2025-12-29",
+    "rate": 12.9407
+   },
+   "end": {
+    "date": "2026-12-28",
+    "rate": 9.9757
+   },
+   "change": -2.96,
+   "average_before": 17.67,
+   "average": 10.84,
+   "low": {
+    "date": "2026-03-09",
+    "rate": 9.3488
+   },
+   "high": {
+    "date": "2026-01-23",
+    "rate": 13.065
+   },
+   "sales": 51,
+   "demand": null
+  },
+  {
+   "slug": "kenya",
+   "country": "Kenya",
+   "currency": "KES",
+   "publisher": "Central Bank of Kenya",
+   "measure": "weighted average",
+   "source": "https://centralbank.go.ke/wp-content/uploads/media/RESULTS-2714-091-2688-182-2644-364-DATED-28-12-2026.pdf",
+   "end_before": {
+    "date": "2025-12-29",
+    "rate": 9.2109
+   },
+   "end": {
+    "date": "2026-12-28",
+    "rate": 8.9824
+   },
+   "change": -0.23,
+   "average_before": 9.98,
+   "average": 8.88,
+   "low": {
+    "date": "2026-04-13",
+    "rate": 8.27
+   },
+   "high": {
+    "date": "2026-01-05",
+    "rate": 9.2095
+   },
+   "sales": 52,
+   "demand": {
+    "offered_m": 1348000.0,
+    "received_m": 2220245.4,
+    "cover_pct": 164.7,
+    "auctions": 52,
+    "short": 9
+   }
+  },
+  {
+   "slug": "southafrica",
+   "country": "South Africa",
+   "currency": "ZAR",
+   "publisher": "South African Reserve Bank",
+   "measure": "average",
+   "source": "https://www.resbank.co.za/en/home/what-we-do/statistics/key-statistics/current-market-rates",
+   "end_before": {
+    "date": "2025-12-29",
+    "rate": 6.75
+   },
+   "end": {
+    "date": "2026-12-21",
+    "rate": 7.35
+   },
+   "change": 0.6,
+   "average_before": 7.23,
+   "average": 7.14,
+   "low": {
+    "date": "2026-02-23",
+    "rate": 6.49
+   },
+   "high": {
+    "date": "2026-10-05",
+    "rate": 7.54
+   },
+   "sales": 47,
+   "demand": null
+  },
+  {
+   "slug": "tanzania",
+   "country": "Tanzania",
+   "currency": "TZS",
+   "publisher": "Bank of Tanzania",
+   "measure": "weighted average",
+   "source": "https://www.bot.go.tz/TBills?lang=en",
+   "end_before": {
+    "date": "2025-12-03",
+    "rate": 6.2418
+   },
+   "end": {
+    "date": "2026-12-16",
+    "rate": 7.0951
+   },
+   "change": 0.85,
+   "average_before": 8.58,
+   "average": 6.33,
+   "low": {
+    "date": "2026-03-25",
+    "rate": 5.1958
+   },
+   "high": {
+    "date": "2026-07-02",
+    "rate": 7.1175
+   },
+   "sales": 23,
+   "demand": {
+    "offered_m": 6695400.0,
+    "received_m": 10927221.6,
+    "cover_pct": 163.2,
+    "auctions": 23,
+    "short": 4
+   }
+  }
+ ],
+ "waemu": [
+  {
+   "slug": "niger",
+   "country": "Niger",
+   "source": "https://www.umoatitres.org/fr/emission/emission-simultanee-dobligations-du-tresor-du-niger-du-01-10-2026/",
+   "end_before": {
+    "date": "2025-07-31",
+    "rate": 11.21
+   },
+   "end": {
+    "date": "2026-10-01",
+    "rate": 8.7
+   },
+   "change": -2.51,
+   "average_before": 10.82,
+   "average": 9.77,
+   "low": {
+    "date": "2026-10-01",
+    "rate": 8.7
+   },
+   "high": {
+    "date": "2026-02-05",
+    "rate": 10.82
+   },
+   "sales": 4
+  },
+  {
+   "slug": "senegal",
+   "country": "Senegal",
+   "source": "https://www.umoatitres.org/fr/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-senegal-du-06-11-2026/",
+   "end_before": {
+    "date": "2025-12-24",
+    "rate": 7.35
+   },
+   "end": {
+    "date": "2026-11-06",
+    "rate": 8.03
+   },
+   "change": 0.68,
+   "average_before": 7.25,
+   "average": 7.54,
+   "low": {
+    "date": "2026-03-27",
+    "rate": 6.62
+   },
+   "high": {
+    "date": "2026-08-06",
+    "rate": 8.2
+   },
+   "sales": 24
+  },
+  {
+   "slug": "togo",
+   "country": "Togo",
+   "source": "https://www.umoatitres.org/fr/emission/emission-simultanee-du-tresor-du-burkina-du-11-03-2026-2/",
+   "end_before": {
+    "date": "2025-11-13",
+    "rate": 5.96
+   },
+   "end": {
+    "date": "2026-03-20",
+    "rate": 5.44
+   },
+   "change": -0.52,
+   "average_before": 7.06,
+   "average": 5.55,
+   "low": {
+    "date": "2026-03-20",
+    "rate": 5.44
+   },
+   "high": {
+    "date": "2026-03-20",
+    "rate": 5.44
+   },
+   "sales": 1
+  },
+  {
+   "slug": "mali",
+   "country": "Mali",
+   "source": "https://www.umoatitres.org/fr/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-mali-du-11-11-2026/",
+   "end_before": {
+    "date": "2025-12-24",
+    "rate": 7.34
+   },
+   "end": {
+    "date": "2026-11-11",
+    "rate": 4.32
+   },
+   "change": -3.02,
+   "average_before": 8.84,
+   "average": 5.34,
+   "low": {
+    "date": "2026-11-11",
+    "rate": 4.32
+   },
+   "high": {
+    "date": "2026-01-07",
+    "rate": 7.24
+   },
+   "sales": 23
+  },
+  {
+   "slug": "cote-divoire",
+   "country": "Côte d’Ivoire",
+   "source": "https://www.umoatitres.org/fr/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-de-la-cote-divoire-du-03-11-2026/",
+   "end_before": {
+    "date": "2025-09-09",
+    "rate": 6.88
+   },
+   "end": {
+    "date": "2026-11-03",
+    "rate": 3.85
+   },
+   "change": -3.03,
+   "average_before": 7.03,
+   "average": 4.49,
+   "low": {
+    "date": "2026-07-07",
+    "rate": 3.46
+   },
+   "high": {
+    "date": "2026-01-06",
+    "rate": 6.53
+   },
+   "sales": 17
+  },
+  {
+   "slug": "burkina-faso",
+   "country": "Burkina Faso",
+   "source": "https://www.umoatitres.org/fr/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-burkina-du-04-11-2026/",
+   "end_before": {
+    "date": "2025-12-17",
+    "rate": 7.43
+   },
+   "end": {
+    "date": "2026-11-04",
+    "rate": 3.59
+   },
+   "change": -3.84,
+   "average_before": 8.73,
+   "average": 5.14,
+   "low": {
+    "date": "2026-11-04",
+    "rate": 3.59
+   },
+   "high": {
+    "date": "2026-01-14",
+    "rate": 7.39
+   },
+   "sales": 13
+  }
+ ],
+ "sales_read": 465
+}

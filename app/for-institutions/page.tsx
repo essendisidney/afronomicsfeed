@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { formatDate } from "@/lib/format";
 import { PageShell } from "@/components/data/PageShell";
 import { SectionTitle } from "@/components/data/parts";
 import { HubLinks } from "@/components/hub/HubSections";
@@ -98,7 +99,7 @@ export default function ForInstitutionsPage() {
       <section className="grid gap-px overflow-hidden rounded-2xl border border-rule bg-rule grid-cols-2 lg:grid-cols-4">
         {[
           { v: String(billMarkets.length), k: "markets' Treasury bill auctions" },
-          { v: results.toLocaleString("en-US"), k: "auction results in one history" },
+          { v: results.toLocaleString("en-US"), k: "Treasury bill results in one history" },
           { v: oldest ?? "—", k: "earliest year on record" },
           { v: String(policy), k: "central-bank policy rates read daily" },
         ].map((s) => (
@@ -293,7 +294,7 @@ export default function ForInstitutionsPage() {
                   <td className="text-sm">{m.country}</td>
                   <td className="text-right text-sm">{m.count.toLocaleString("en-US")}</td>
                   <td className="text-right text-sm">{m.from ?? "—"}</td>
-                  <td className="text-right text-sm">{m.last ?? "—"}</td>
+                  <td data-num className="text-right text-sm">{m.last ? (/^\d{4}-\d{2}-\d{2}$/.test(m.last) ? formatDate(m.last) : m.last) : "—"}</td>
                 </tr>
               ))}
             </tbody>

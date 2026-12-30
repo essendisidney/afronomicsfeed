@@ -17,7 +17,7 @@ export const revalidate = 3600;
 
 const title = "African government bond auctions, market by market";
 const description =
-  "Every local-currency government bond auction result Afronomics holds, by market: Kenya, Nigeria, Egypt, Uganda, Zambia, Morocco and the eight WAEMU treasuries. Rates, bid cover and amounts from the publishers, with CSV and API.";
+  "Every local-currency government bond auction result Afronomics holds, by market: Kenya, Nigeria, Egypt, Uganda, Zambia, Morocco, South Africa and the eight WAEMU treasuries. Rates, bid cover and amounts from the publishers, with CSV and API.";
 
 export const metadata: Metadata = {
   title: fitTitle(title),

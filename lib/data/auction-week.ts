@@ -398,13 +398,13 @@ export function loadAuctionResults(): { results: AuctionResult[]; markets: Marke
       const t = bondTenor(r.tenor_years);
       // Kenya's tenor is the bond's original term and most sales reopen old lines, so "the same tenor" is the same bond.
       const kind = m.slug === "egypt" && r.issue ? (EGYPT_KIND[r.issue] ?? r.issue) : null;
-      const detail = m.slug === "kenya" ? [r.issue, r.type === "switch" ? "switch" : null].filter(Boolean).join(", ") || null : kind;
+      const detail = m.slug === "kenya" ? [r.issue, r.type === "switch" ? "switch" : null].filter(Boolean).join(", ") || null : m.slug === "southafrica" ? r.issue : kind;
       results.push({
         market: key,
         instrument: "bond",
         date: r.date,
         dateKind: m.dateKind ?? "auction",
-        series: m.slug === "kenya" && r.issue ? r.issue : `${kind ?? ""}:${r.tenor_years ?? ""}`,
+        series: (m.slug === "kenya" || m.slug === "southafrica") && r.issue ? r.issue : `${kind ?? ""}:${r.tenor_years ?? ""}`,
         tenorDays: t.days,
         tenorLabel: t.label,
         detail,

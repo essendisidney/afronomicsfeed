@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { PaystackCheckout } from "@/components/billing/PaystackCheckout";
 import { BarChart } from "@/components/charts/BarChart";
 import { ChartFrame } from "@/components/charts/ChartFrame";
 import { ChartTools } from "@/components/charts/ChartTools";
@@ -253,16 +252,11 @@ export function ReceiptView({ r }: { r: Receipt }) {
         {r.full ? (
           <section aria-labelledby="go-deeper" className="on-night mt-6 rounded-2xl bg-night px-5 py-6 text-night-ink sm:px-6">
             <h2 id="go-deeper" className="t-h2">
-              Coming with Pro: the full file
+              The full working
             </h2>
-            {/* Until Pro sign-in and the full files are built (docs/rebuild/phase-7e-r3-plan.md, R3), this lists what the
-                full file will hold; nothing here is sold as already delivered. */}
-            <p className="mt-1 text-[14px] text-night-soft">Being built now. Pro readers get each part the day it is published.</p>
+            <p className="mt-1 text-[14px] text-night-soft">Every step behind the numbers above, so anyone can check them.</p>
             <div className="receipt-full mt-2 text-[15px] leading-6 text-night-soft">
               <ReceiptBody content={r.full.replace(/^##[^\n]*\n/, "")} />
-            </div>
-            <div className="mt-4 max-w-md">
-              <PaystackCheckout plan="pro" label="Get Pro, KES 1,500 a month" variant="accent" />
             </div>
           </section>
         ) : null}

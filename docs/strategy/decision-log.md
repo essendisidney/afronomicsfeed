@@ -458,3 +458,14 @@ what we changed. Newest at the bottom. Read this first every week.
   Paystack, email or migration change.
 - **How we will know:** next Wednesday, `pricing_cta_click` on `/markets/tbills/<market>/<date>` paths and any lead
   whose source carries `from=tbills-`, against 0 this week. Small numbers: one click is a signal, zero is not a verdict.
+
+### D-040 · 29 Dec 2026 · Compete globally: open on Africa, plainer headlines, full disclosure, South Africa's bonds
+- **Decided by the founder:** "we need to start competing globally", then "Fix all" on six proposed changes.
+- **Changed:** Today opens on five governments' one-year borrowing cost with a country switch; headlines carry at most
+  two figures (checked in CI from 30 Dec); our tooling is never named to readers; the "Coming with Pro" box on Receipts
+  is now "The full working", free, with no checkout beside it; /editorial-standards and /about say AI agents research,
+  write and check Receipts and that most go out without a person reading them first; /record explains why the backtest
+  is below its target; South Africa's fixed-rate bond auctions since 2010 are added.
+- **Exception to D-004** (no new markets before used pilots): South Africa was added at the founder's direct request.
+- **Not done:** Ghana's bonds. The Bank of Ghana's notices we found announce its 2026 bond sales but not their results.
+  A named editor or board on /about waits for the founder: add them in `lib/people.ts`.

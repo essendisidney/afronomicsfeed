@@ -4,6 +4,7 @@ import { ProsePage } from "@/components/data/ProsePage";
 import { fitDescription } from "@/lib/seo";
 import { billMarkets, loadBillMarket } from "@/lib/data/sovereign-bills";
 import { bondCoverageText, bondResultCount } from "@/lib/data/sovereign-bonds";
+import { people } from "@/lib/people";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -113,6 +114,27 @@ export default function AboutPage() {
           </tr>
         </tbody>
       </table>
+
+      {people.length ? (
+        <>
+          <h2 id="people">Who answers for it</h2>
+          <ul>
+            {people.map((p) => (
+              <li key={p.name}>
+                <strong>{p.href ? <a href={p.href} target="_blank" rel="noopener noreferrer">{p.name}</a> : p.name}</strong>, {p.role}. {p.bio}
+              </li>
+            ))}
+          </ul>
+        </>
+      ) : null}
+
+      <h2 id="how-made">How the stories are made</h2>
+      <p>
+        Our data is read by programs, one for each publisher. Our daily Receipts are researched, written and checked by AI agents, and most go out without a person
+        reading them first. We say so because you should know. {site.houseName} answers for every word: tell us what is wrong at{" "}
+        <a href={`mailto:${site.contactEmail}?subject=Correction`}>{site.contactEmail}</a>, and the correction goes on the <Link href="/corrections">public log</Link>. The
+        full rules are in our <Link href="/editorial-standards#ai">editorial standards</Link>.
+      </p>
 
       <h2 id="funding">How we are funded</h2>
       <p>

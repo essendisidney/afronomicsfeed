@@ -25,6 +25,8 @@ function sameLine(slug: BondMarket["slug"], a: BondRow, b: BondRow) {
   if (Math.round(a.tenor_years) !== Math.round(b.tenor_years)) return false;
   // Egypt: fixed, zero-coupon and floating bonds of one tenor price differently. WAEMU: the issue field is the country.
   if (slug === "egypt" || slug === "waemu") return a.issue === b.issue;
+  // South Africa reopens the same named bonds every few weeks.
+  if (slug === "southafrica") return a.issue === b.issue;
   return true;
 }
 

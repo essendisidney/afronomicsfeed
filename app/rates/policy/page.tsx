@@ -10,6 +10,7 @@ import { EmailAlertBox } from "@/components/ui/RateAlertForm";
 import { renderTime } from "@/lib/data/fetcher";
 import { loadMpc, nextDecisions } from "@/lib/data/mpc-calendar";
 import { policyBoard } from "@/lib/data/policy-rates";
+import { eaBankDate } from "@/lib/data/east-africa";
 import { policyAnswers } from "@/lib/seo/answers";
 import { site } from "@/lib/site";
 import { fitDescription, fitTitle } from "@/lib/seo";
@@ -85,7 +86,7 @@ export default function PolicyRatesPage() {
                       {r.upper != null ? <span className="block text-[11px] text-muted">corridor to {r.upper.toFixed(2)}% (lending)</span> : null}
                     </td>
                     <td className="text-right font-semibold">{r.rate.toFixed(2)}%</td>
-                    <td className="whitespace-nowrap text-xs">{r.date_as_printed ?? "not shown"}</td>
+                    <td className="whitespace-nowrap text-xs">{r.date_as_printed ? eaBankDate(r.date_as_printed) : "not shown"}</td>
                     <td className="text-right">
                       {r.bill ? (
                         <>

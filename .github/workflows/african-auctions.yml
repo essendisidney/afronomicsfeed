@@ -29,7 +29,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install pdfplumber requests openpyxl
+      - run: pip install pdfplumber requests openpyxl xlrd
       # Each market is independent: one publisher being down must not stop the others.
       # (A CBK timeout on 13 Oct used to abort every market, the rates and the commit.)
       - run: python scripts/kenya_tbills.py
@@ -71,6 +71,10 @@ jobs:
         timeout-minutes: 8
       # Morocco: the Treasury's weekly auction result PDFs (finances.gov.ma); only new PDFs are downloaded.
       - run: python scripts/morocco_bonds.py
+        continue-on-error: true
+        timeout-minutes: 8
+      # South Africa: the National Treasury's yearly fixed-rate auction workbooks, refreshed some weeks after the auctions.
+      - run: python scripts/southafrica_bonds.py
         continue-on-error: true
         timeout-minutes: 8
       # Nigeria: the DMO's monthly FGN bond auction summaries (PDF, from 2013); only new summaries are downloaded.

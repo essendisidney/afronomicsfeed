@@ -29,7 +29,7 @@ export default function EditorialStandardsPage() {
           A number appears only when a named publisher has printed it: a central bank, treasury, debt office, statistics office, regulator, exchange or
           international institution. If the publisher has no value, the cell is blank and says so.
         </li>
-        <li>We never estimate, interpolate or let a language model write a figure. Derived measures (an index, a real rate, a change) are computed from published figures by a stated method.</li>
+        <li>We never estimate or interpolate a figure in our data. Derived measures (an index, a real rate, a change) are computed from published figures by a stated method.</li>
         <li>Every auction result links to the publisher&rsquo;s own notice or document, and every data page shows the date of the figures and where they came from.</li>
         <li>
           Where publishers measure the same thing differently (a weighted average rate in one market, a stop rate in another), we show each as published and
@@ -95,7 +95,7 @@ export default function EditorialStandardsPage() {
       <ul>
         <li>Articles are labelled Facts, Analysis or Opinion, cite their primary documents with dates, and carry an as-of date.</li>
         <li>
-          Articles are published under the &ldquo;Afronomics Desk&rdquo; byline. The publisher, named in the <Link href="/imprint">publisher notice</Link>, is
+          Articles are published under a desk byline, such as &ldquo;Afronomics Africa Desk&rdquo;. A desk is a subject, not a person. The publisher, named in the <Link href="/imprint">publisher notice</Link>, is
           responsible for everything published under it.
         </li>
       </ul>
@@ -104,8 +104,14 @@ export default function EditorialStandardsPage() {
       <p>Afronomics is a small operation and uses AI models openly. This is where:</p>
       <ul>
         <li>
-          <strong>Not for figures.</strong> Data is read from publishers&rsquo; documents by deterministic programs, one per publisher, with automated tests. No
-          figure in any table, chart, file or API response is produced by a language model.
+          <strong>Not for our data.</strong> Our datasets are read from publishers&rsquo; documents by deterministic programs, one per publisher, with automated
+          tests. No figure in a data page, data file or API response is produced by a language model.
+        </li>
+        <li>
+          <strong>Researching and writing Receipts.</strong> Our daily verdicts are researched, written and checked by AI agents working to these standards. They
+          open the publisher&rsquo;s document, copy its figures, work out the comparisons, and state what they could not confirm. Automated checks then test each
+          Receipt&rsquo;s sources, labels, key numbers and wording. Most are published without a person reading them first. That is why every Receipt links its
+          sources, shows its working and can be corrected in public.
         </li>
         <li>
           <strong>Drafting articles.</strong> Short stories about a change in our own data are drafted with an AI model from a computed lead. Before publication an

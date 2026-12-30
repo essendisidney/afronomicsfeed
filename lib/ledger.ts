@@ -84,9 +84,16 @@ export function backtest() {
   const rows = outlook();
   const tested = rows.reduce((n, r) => n + r.trackRecord.tested, 0);
   const inside = rows.reduce((n, r) => n + r.trackRecord.inside, 0);
+  const pooled = (k: "held" | "missed") => {
+    const t = rows.reduce((n, r) => n + r.after[k].tested, 0);
+    return t ? rows.reduce((n, r) => n + r.after[k].inside, 0) / t : null;
+  };
   return {
     tested,
     inside,
+    /** The share that held right after a range that held, and right after one that missed. */
+    afterHeld: pooled("held"),
+    afterMissed: pooled("missed"),
     share: tested ? inside / tested : null,
     byTenor: rows.map((r) => ({ tenor: r.tenor, tested: r.trackRecord.tested, inside: r.trackRecord.inside })),
   };

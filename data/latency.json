@@ -18,25 +18,26 @@
   "bonds:kenya": "2026-10-13",
   "bonds:morocco": "2026-10-13",
   "bonds:nigeria": "2026-10-13",
+  "bonds:southafrica": "2026-12-30",
   "bonds:uganda": "2026-10-13",
   "bonds:waemu": "2026-10-13",
   "bonds:zambia": "2026-10-13"
  },
  "overall": {
-  "timed": 50,
-  "results": 132,
-  "p50_h": 5.7,
-  "p90_h": 16.7
+  "timed": 56,
+  "results": 143,
+  "p50_h": 6.1,
+  "p90_h": 20.8
  },
  "summary": [
   {
    "kind": "bills",
    "market": "kenya",
    "name": "Kenya",
-   "results": 8,
-   "timed": 8,
-   "p50_h": 5.7,
-   "p90_h": 25.6,
+   "results": 11,
+   "timed": 11,
+   "p50_h": 7.3,
+   "p90_h": 207.4,
    "publisher_time": "Last-Modified of the result's own document",
    "status": "measured"
   },
@@ -55,10 +56,10 @@
    "kind": "bills",
    "market": "ghana",
    "name": "Ghana",
-   "results": 9,
-   "timed": 9,
-   "p50_h": 3.0,
-   "p90_h": 12.3,
+   "results": 10,
+   "timed": 10,
+   "p50_h": 4.9,
+   "p90_h": 12.8,
    "publisher_time": "upload time in the Bank of Ghana's media index",
    "status": "measured"
   },
@@ -88,7 +89,7 @@
    "kind": "bills",
    "market": "egypt",
    "name": "Egypt",
-   "results": 10,
+   "results": 11,
    "timed": 0,
    "p50_h": null,
    "p90_h": null,
@@ -99,7 +100,7 @@
    "kind": "bills",
    "market": "southafrica",
    "name": "South Africa",
-   "results": 11,
+   "results": 12,
    "timed": 0,
    "p50_h": null,
    "p90_h": null,
@@ -110,10 +111,10 @@
    "kind": "bills",
    "market": "zambia",
    "name": "Zambia",
-   "results": 5,
-   "timed": 5,
-   "p50_h": 7.4,
-   "p90_h": 9.7,
+   "results": 6,
+   "timed": 6,
+   "p50_h": 6.6,
+   "p90_h": 9.5,
    "publisher_time": "last-changed time of the auction entry in the Bank of Zambia's JSON:API",
    "status": "measured"
   },
@@ -132,7 +133,7 @@
    "kind": "bills",
    "market": "mozambique",
    "name": "Mozambique",
-   "results": 14,
+   "results": 16,
    "timed": 4,
    "p50_h": null,
    "p90_h": null,
@@ -165,7 +166,7 @@
    "kind": "bonds",
    "market": "egypt",
    "name": "Egypt",
-   "results": 10,
+   "results": 11,
    "timed": 0,
    "p50_h": null,
    "p90_h": null,
@@ -198,12 +199,23 @@
    "kind": "bonds",
    "market": "morocco",
    "name": "Morocco",
-   "results": 11,
-   "timed": 11,
-   "p50_h": 3.3,
-   "p90_h": 14.9,
+   "results": 12,
+   "timed": 12,
+   "p50_h": 3.0,
+   "p90_h": 14.3,
    "publisher_time": "Last-Modified of the result's own document",
    "status": "measured"
+  },
+  {
+   "kind": "bonds",
+   "market": "southafrica",
+   "name": "South Africa",
+   "results": 0,
+   "timed": 0,
+   "p50_h": null,
+   "p90_h": null,
+   "publisher_time": null,
+   "status": "no new result since measuring began"
   },
   {
    "kind": "bonds",
@@ -219,11 +231,96 @@
  ],
  "results": [
   {
+   "key": "bonds:morocco:2026-12-29",
+   "kind": "bonds",
+   "market": "morocco",
+   "date": "2026-12-29",
+   "first_seen_at": "2026-12-29T21:17:59+00:00",
+   "published_at": "2026-12-29T18:34:35+00:00",
+   "published_how": "Last-Modified of the result's own document",
+   "delay_h": 2.72
+  },
+  {
+   "key": "bonds:egypt:2026-12-29",
+   "kind": "bonds",
+   "market": "egypt",
+   "date": "2026-12-29",
+   "first_seen_at": "2026-12-28T23:53:04+00:00",
+   "published_at": null,
+   "published_how": null
+  },
+  {
+   "key": "bills:egypt:2026-12-29",
+   "kind": "bills",
+   "market": "egypt",
+   "date": "2026-12-29",
+   "first_seen_at": "2026-12-29T12:26:44+00:00",
+   "published_at": null,
+   "published_how": null
+  },
+  {
+   "key": "bills:southafrica:2026-12-28",
+   "kind": "bills",
+   "market": "southafrica",
+   "date": "2026-12-28",
+   "first_seen_at": "2026-12-29T12:26:58+00:00",
+   "published_at": null,
+   "published_how": null
+  },
+  {
+   "key": "bills:mozambique:2026-12-28",
+   "kind": "bills",
+   "market": "mozambique",
+   "date": "2026-12-28",
+   "first_seen_at": "2026-12-29T12:27:05+00:00",
+   "published_at": null,
+   "published_how": null
+  },
+  {
+   "key": "bills:kenya:2026-12-28",
+   "kind": "bills",
+   "market": "kenya",
+   "date": "2026-12-28",
+   "first_seen_at": "2026-12-26T05:03:39+00:00",
+   "published_at": "2026-12-24T10:19:50+00:00",
+   "published_how": "Last-Modified of the result's own document",
+   "delay_h": 42.73
+  },
+  {
+   "key": "bills:zambia:2026-12-24",
+   "kind": "bills",
+   "market": "zambia",
+   "date": "2026-12-24",
+   "first_seen_at": "2026-12-24T18:44:14+00:00",
+   "published_at": "2026-12-24T12:58:44+00:00",
+   "published_how": "last-changed time of the auction entry in the Bank of Zambia's JSON:API",
+   "delay_h": 5.76
+  },
+  {
+   "key": "bills:ghana:2026-12-24",
+   "kind": "bills",
+   "market": "ghana",
+   "date": "2026-12-24",
+   "first_seen_at": "2026-12-25T11:29:20+00:00",
+   "published_at": "2026-12-24T23:03:13+00:00",
+   "published_how": "upload time in the Bank of Ghana's media index",
+   "delay_h": 12.44
+  },
+  {
    "key": "bills:nigeria:2026-12-23",
    "kind": "bills",
    "market": "nigeria",
    "date": "2026-12-23",
    "first_seen_at": "2026-12-23T18:57:55+00:00",
+   "published_at": null,
+   "published_how": null
+  },
+  {
+   "key": "bills:mozambique:2026-12-23",
+   "kind": "bills",
+   "market": "mozambique",
+   "date": "2026-12-23",
+   "first_seen_at": "2026-12-29T12:27:05+00:00",
    "published_at": null,
    "published_how": null
   },
@@ -290,6 +387,16 @@
    "first_seen_at": "2026-12-23T11:26:25+00:00",
    "published_at": null,
    "published_how": null
+  },
+  {
+   "key": "bills:kenya:2026-12-21",
+   "kind": "bills",
+   "market": "kenya",
+   "date": "2026-12-21",
+   "first_seen_at": "2026-12-26T05:03:39+00:00",
+   "published_at": "2026-12-17T13:39:36+00:00",
+   "published_how": "Last-Modified of the result's own document",
+   "delay_h": 207.4
   },
   {
    "key": "bonds:zambia:2026-12-18",
@@ -402,6 +509,16 @@
    "first_seen_at": "2026-12-16T00:19:03+00:00",
    "published_at": null,
    "published_how": null
+  },
+  {
+   "key": "bills:kenya:2026-12-14",
+   "kind": "bills",
+   "market": "kenya",
+   "date": "2026-12-14",
+   "first_seen_at": "2026-12-26T05:03:39+00:00",
+   "published_at": "2026-12-10T14:21:50+00:00",
+   "published_how": "Last-Modified of the result's own document",
+   "delay_h": 374.7
   },
   {
    "key": "bills:ghana:2026-12-11",
@@ -1457,5 +1574,5 @@
    "published_how": null
   }
  ],
- "updated_at": "2026-12-23T19:09:14+00:00"
+ "updated_at": "2026-12-29T21:21:37+00:00"
 }

@@ -1,5 +1,5 @@
 import { sendEmail } from "@/lib/mail";
-import { canonicalPersonalEmail, isWebmail } from "@/lib/billing/pilot";
+import { canonicalPersonalEmail, DOWNLOADS_PATH, isWebmail, PILOT_NO_CODE_LINE } from "@/lib/billing/pilot";
 import { institutionalPilot } from "@/lib/billing/ratecard";
 import { redactEmails } from "@/lib/security";
 import { rpc } from "@/lib/store";
@@ -41,7 +41,12 @@ export async function issuePilotKey(secret: string, email: string, organisation:
   return { status: "unavailable" };
 }
 
-/** The email that carries the key (its only copy). Returns whether the mail provider accepted it. */
+/**
+ * The no-code way in, first in the key email (D-041): the only pilot who ever used a key (30 Oct) used it in the
+ * browser on /downloads (a sign-in and 10 full-history CSVs), never with a header. Constants live in lib/billing/pilot
+ * so the client-side success screen says the same thing. Returns whether the mail provider accepted the email, which
+ * is the key's only copy.
+ */
 export async function emailPilotKey(p: { email: string; name: string; key: string; expiresAt: string; marketText: string }) {
   const lines = [
     `Hello ${p.name},`,
@@ -50,7 +55,10 @@ export async function emailPilotKey(p: { email: string; name: string; key: strin
     ``,
     p.key,
     ``,
-    `Send it as a header: Authorization: Bearer ${p.key.slice(0, 10)}…`,
+    PILOT_NO_CODE_LINE,
+    `Sign in: ${site.url}${DOWNLOADS_PATH}`,
+    ``,
+    `For code: send it as a header, Authorization: Bearer ${p.key.slice(0, 10)}…`,
     `Example: curl -H "Authorization: Bearer YOUR_KEY" "${site.url}/api/v1/bonds/egypt?from=2026-01-01"`,
     `Endpoints and terms: ${site.url}/data-api`,
     ``,

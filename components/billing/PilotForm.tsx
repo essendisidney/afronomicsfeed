@@ -3,7 +3,8 @@
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { buttonClass } from "@/components/ui/Button";
-import { pilotMarkets, pilotNextOptions, type PilotResult } from "@/lib/billing/pilot";
+import { DOWNLOADS_PATH, pilotMarkets, pilotNextOptions, type PilotResult } from "@/lib/billing/pilot";
+import { SESSION_HOURS } from "@/lib/downloads-core";
 import { localInstitutionPrices } from "@/lib/billing/ratecard";
 import { track, trackPilotForm } from "@/lib/track";
 
@@ -153,8 +154,16 @@ function PilotDone({ result, siteUrl }: { result: Extract<PilotResult, { ok: tru
         <p className="mt-3 font-semibold">Next steps</p>
         <ol className="mt-1 list-decimal space-y-1 pl-5 text-[13px] text-ink-soft">
           <li>
-            Call the API with the key as a header:
-            <code className="mt-1 block overflow-x-auto whitespace-pre bg-surface px-3 py-2 font-mono text-[12px] text-ink">{`curl -H "Authorization: Bearer ${result.prefix}…" \\\n  "${siteUrl}/api/v1/bonds/egypt?from=2026-01-01"`}</code>
+            <span className="font-semibold text-ink">No code needed:</span> open{" "}
+            <Link href={DOWNLOADS_PATH} className="font-semibold text-forest underline underline-offset-2">
+              full-history downloads
+            </Link>
+            , paste the key once, and every CSV link on the site gives the full auction history in that browser for {SESSION_HOURS} hours. The files open in
+            Excel.
+          </li>
+          <li>
+            For code, call the API with the key as a header:
+            <code className="mt-1 block whitespace-pre-wrap break-all bg-surface px-3 py-2 font-mono text-[12px] text-ink">{`curl -H "Authorization: Bearer ${result.prefix}…" \\\n  "${siteUrl}/api/v1/bonds/egypt?from=2026-01-01"`}</code>
           </li>
           <li>
             Endpoints and terms are on the{" "}
@@ -177,7 +186,7 @@ function PilotDone({ result, siteUrl }: { result: Extract<PilotResult, { ok: tru
   const copy: Record<typeof result.status, string> = {
     pending: `Received. Your 30-day pilot key arrives at ${result.email} within one working day, with the endpoints and terms.`,
     webmail: `Received, thank you. The desk will check the request and reply to ${result.email} within one working day. If you have a work address, send the form again with it to get the key now.`,
-    exists: `${result.email} already has a pilot key${result.expiresAt ? `, which works until ${day(result.expiresAt)}` : ""}. It was sent to that address when it was issued. Lost it? Reply to that email and the desk replaces it.`,
+    exists: `${result.email} already has a pilot key${result.expiresAt ? `, which works until ${day(result.expiresAt)}` : ""}. It was sent to that address when it was issued; no code is needed, paste it once on ${DOWNLOADS_PATH} for full-history CSVs. Lost it? Reply to that email and the desk replaces it.`,
     limited: `Received. This address or organisation has already had a pilot key, so the desk will reply to ${result.email} within one working day about access.`,
     duplicate: `We already have your request from ${result.email} today. The desk replies within one working day.`,
   };

@@ -121,6 +121,11 @@ Rules:
   (a table, three scenarios, the dates to watch).
 - Curiosity is fine; deception is not. A question headline is allowed only if the piece answers it.
 - No "shocking", "you won't believe", "here's why", "this changes everything", no all-caps, no emoji in headlines.
+- **At most two figures in a headline** (years not counted). Say what happened first; the other numbers go in the dek.
+  "Egypt's cheap dollar loan has a catch: the pound must not lose more than 17.17%", not "Egypt borrows a year in
+  dollars at 4.80% and in pounds at 26.52%: the pound can lose 17.17% first". `scripts/receipt_check.py` enforces it.
+- **Write for a reader outside Kenya too:** name the country, and avoid a local acronym in the headline.
+- Never name our own tools (the Probe workflow, readers, scripts) in a story or a source: cite the publisher.
 - Length: aim for under 90 characters; a colon split ("Africa's borrowing bill: ...") is house style.
 
 ## 7. What we never do

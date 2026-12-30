@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
+import { NewsletterBand } from "@/components/data/NewsletterBand";
 import { Kicker } from "@/components/data/parts";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { MarkdownBody } from "@/components/ui/MarkdownBody";
@@ -30,6 +32,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function PulsePage({ params }: { params: Promise<{ slug: string }> }) {
   const p = getPulse((await params).slug);
   if (!p) notFound();
+  // The page ended at its sources: no next read and no way to get the next one. Three more Pulses (the same country
+  // first) and the Morning sign-up, as on the auction pages.
+  const more = allPulses()
+    .filter((x) => x.slug !== p.slug)
+    .sort((a, b) => Number(b.country === p.country) - Number(a.country === p.country) || b.date.localeCompare(a.date))
+    .slice(0, 3);
   return (
     <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8">
       <Breadcrumbs items={[{ href: "/", label: "Today" }, { href: "/pulse", label: "Pulse" }, { label: p.title }]} />
@@ -72,7 +80,28 @@ export default async function PulsePage({ params }: { params: Promise<{ slug: st
             ))}
           </ul>
         </section>
+        {more.length ? (
+          <nav aria-labelledby="pulse-more" className="mt-8 border-t border-rule pt-4">
+            <h2 id="pulse-more" className="t-h3 text-ink">
+              More Pulse
+            </h2>
+            <ul className="mt-1 divide-y divide-rule">
+              {more.map((x) => (
+                <li key={x.slug}>
+                  <Link href={`/pulse/${x.slug}`} className="group flex min-h-11 items-baseline gap-3 py-2.5 text-[14.5px] leading-5">
+                    <span className="shrink-0 font-semibold text-ink tabular">{x.number}</span>
+                    <span className="min-w-0 text-ink-soft group-hover:text-ink">{x.title}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <Link href="/pulse" className="mt-1 inline-flex min-h-11 items-center text-[14px] font-semibold text-forest underline underline-offset-2 hover:text-ink">
+              Every Pulse →
+            </Link>
+          </nav>
+        ) : null}
       </article>
+      <NewsletterBand />
     </div>
   );
 }

@@ -3,12 +3,156 @@
  "publisher": "Central Bank of Kenya",
  "source_page": "https://www.centralbank.go.ke/bills-bonds/treasury-bills/",
  "compiled_by": "Afronomics (afronomicsfeed.com)",
- "updated_at": "2026-12-04T06:50:15+00:00",
+ "updated_at": "2026-12-26T05:03:39+00:00",
  "units": {
   "amounts": "KES millions",
   "rates": "percent per annum"
  },
  "rows": [
+  {
+   "tenor": 364,
+   "issue": "2644",
+   "maturity": "2027-12-27",
+   "offered_kes_m": 10000.0,
+   "received_kes_m": 2012.2,
+   "accepted_kes_m": 2012.2,
+   "competitive_kes_m": 1358.32,
+   "noncompetitive_kes_m": 653.88,
+   "weighted_avg_rate": 8.9824,
+   "market_weighted_avg_rate": 8.9824,
+   "price_per_100": 91.7787,
+   "value_date": "2026-12-28",
+   "subscription_pct": 20.12,
+   "source": "https://centralbank.go.ke/wp-content/uploads/media/RESULTS-2714-091-2688-182-2644-364-DATED-28-12-2026.pdf"
+  },
+  {
+   "tenor": 182,
+   "issue": "2688",
+   "maturity": "2027-06-28",
+   "offered_kes_m": 10000.0,
+   "received_kes_m": 1659.91,
+   "accepted_kes_m": 1659.91,
+   "competitive_kes_m": 878.81,
+   "noncompetitive_kes_m": 781.1,
+   "weighted_avg_rate": 8.794,
+   "market_weighted_avg_rate": 8.794,
+   "price_per_100": 95.7992,
+   "value_date": "2026-12-28",
+   "subscription_pct": 16.6,
+   "source": "https://centralbank.go.ke/wp-content/uploads/media/RESULTS-2714-091-2688-182-2644-364-DATED-28-12-2026.pdf"
+  },
+  {
+   "tenor": 91,
+   "issue": "2714",
+   "maturity": "2027-03-29",
+   "offered_kes_m": 8000.0,
+   "received_kes_m": 10919.32,
+   "accepted_kes_m": 10430.54,
+   "competitive_kes_m": 8585.52,
+   "noncompetitive_kes_m": 1845.01,
+   "weighted_avg_rate": 8.7471,
+   "market_weighted_avg_rate": 8.7715,
+   "price_per_100": 97.8658,
+   "value_date": "2026-12-28",
+   "subscription_pct": 136.49,
+   "source": "https://centralbank.go.ke/wp-content/uploads/media/RESULTS-2714-091-2688-182-2644-364-DATED-28-12-2026.pdf"
+  },
+  {
+   "tenor": 364,
+   "issue": "2643",
+   "maturity": "2027-12-20",
+   "offered_kes_m": 10000.0,
+   "received_kes_m": 6436.06,
+   "accepted_kes_m": 6434.24,
+   "competitive_kes_m": 4958.15,
+   "noncompetitive_kes_m": 1476.09,
+   "weighted_avg_rate": 8.9987,
+   "market_weighted_avg_rate": 8.9991,
+   "price_per_100": 91.765,
+   "value_date": "2026-12-21",
+   "subscription_pct": 64.36,
+   "source": "https://centralbank.go.ke/wp-content/uploads/media/RESULTS-2713-091-2687-182-2643-364-DATED-21-12-2026.pdf"
+  },
+  {
+   "tenor": 182,
+   "issue": "2687",
+   "maturity": "2027-06-21",
+   "offered_kes_m": 10000.0,
+   "received_kes_m": 4962.27,
+   "accepted_kes_m": 4938.34,
+   "competitive_kes_m": 1485.77,
+   "noncompetitive_kes_m": 3452.57,
+   "weighted_avg_rate": 8.8048,
+   "market_weighted_avg_rate": 8.8079,
+   "price_per_100": 95.7943,
+   "value_date": "2026-12-21",
+   "subscription_pct": 49.62,
+   "source": "https://centralbank.go.ke/wp-content/uploads/media/RESULTS-2713-091-2687-182-2643-364-DATED-21-12-2026.pdf"
+  },
+  {
+   "tenor": 91,
+   "issue": "2713",
+   "maturity": "2027-03-22",
+   "offered_kes_m": 8000.0,
+   "received_kes_m": 26249.22,
+   "accepted_kes_m": 26249.22,
+   "competitive_kes_m": 21059.14,
+   "noncompetitive_kes_m": 5190.09,
+   "weighted_avg_rate": 8.7493,
+   "market_weighted_avg_rate": 8.7493,
+   "price_per_100": 97.8652,
+   "value_date": "2026-12-21",
+   "subscription_pct": 328.12,
+   "source": "https://centralbank.go.ke/wp-content/uploads/media/RESULTS-2713-091-2687-182-2643-364-DATED-21-12-2026.pdf"
+  },
+  {
+   "tenor": 364,
+   "issue": "2642",
+   "maturity": "2027-12-13",
+   "offered_kes_m": 10000.0,
+   "received_kes_m": 15925.4,
+   "accepted_kes_m": 15925.4,
+   "competitive_kes_m": 14742.7,
+   "noncompetitive_kes_m": 1182.7,
+   "weighted_avg_rate": 8.9871,
+   "market_weighted_avg_rate": 8.9871,
+   "price_per_100": 91.7747,
+   "value_date": "2026-12-14",
+   "subscription_pct": 159.25,
+   "source": "https://centralbank.go.ke/wp-content/uploads/media/RESULTS-2712-091-2686-182-2642-364-DATED-14-12-2026.pdf"
+  },
+  {
+   "tenor": 182,
+   "issue": "2686",
+   "maturity": "2027-06-14",
+   "offered_kes_m": 10000.0,
+   "received_kes_m": 10085.59,
+   "accepted_kes_m": 10085.59,
+   "competitive_kes_m": 8144.3,
+   "noncompetitive_kes_m": 1941.29,
+   "weighted_avg_rate": 8.8082,
+   "market_weighted_avg_rate": 8.8082,
+   "price_per_100": 95.7927,
+   "value_date": "2026-12-14",
+   "subscription_pct": 100.86,
+   "source": "https://centralbank.go.ke/wp-content/uploads/media/RESULTS-2712-091-2686-182-2642-364-DATED-14-12-2026.pdf"
+  },
+  {
+   "tenor": 91,
+   "issue": "2712",
+   "maturity": "2027-03-15",
+   "offered_kes_m": 8000.0,
+   "received_kes_m": 26671.04,
+   "accepted_kes_m": 26671.04,
+   "competitive_kes_m": 21241.42,
+   "noncompetitive_kes_m": 5429.62,
+   "weighted_avg_rate": 8.749,
+   "market_weighted_avg_rate": 8.749,
+   "price_per_100": 97.8653,
+   "value_date": "2026-12-14",
+   "subscription_pct": 333.39,
+   "source": "https://centralbank.go.ke/wp-content/uploads/media/RESULTS-2712-091-2686-182-2642-364-DATED-14-12-2026.pdf"
+  },
   {
    "tenor": 364,
    "issue": "2641",
@@ -44869,6 +45013,30 @@
    ]
   },
   "https://www.centralbank.go.ke/uploads/91_day_historical_treasury_bill_results/949987500_RESULTS%202711-091%202685-182%202641-364%20DATED%2007-12-2026.pdf": {
+   "status": "parsed",
+   "tenors": [
+    91,
+    182,
+    364
+   ]
+  },
+  "https://centralbank.go.ke/wp-content/uploads/media/RESULTS-2712-091-2686-182-2642-364-DATED-14-12-2026.pdf": {
+   "status": "parsed",
+   "tenors": [
+    91,
+    182,
+    364
+   ]
+  },
+  "https://centralbank.go.ke/wp-content/uploads/media/RESULTS-2713-091-2687-182-2643-364-DATED-21-12-2026.pdf": {
+   "status": "parsed",
+   "tenors": [
+    91,
+    182,
+    364
+   ]
+  },
+  "https://centralbank.go.ke/wp-content/uploads/media/RESULTS-2714-091-2688-182-2644-364-DATED-28-12-2026.pdf": {
    "status": "parsed",
    "tenors": [
     91,

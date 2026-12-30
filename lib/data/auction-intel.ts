@@ -43,6 +43,8 @@ export type Outlook = {
   high: number;
   typicalMove: number; // median absolute weekly move, percentage points
   trackRecord: { tested: number; inside: number }; // how often the actual rate fell inside the range
+  /** The same record split by what the previous auction's range did: misses come in runs when rates turn. */
+  after: { held: { tested: number; inside: number }; missed: { tested: number; inside: number } };
 };
 
 export type NextAuction = { valueDate: string; bidsClose: string };
@@ -66,13 +68,22 @@ export function outlook(rows = loadTbills().rows): Outlook[] {
     const rates = s.map((r) => r.weighted_avg_rate);
     let tested = 0;
     let inside = 0;
+    const after = { held: { tested: 0, inside: 0 }, missed: { tested: 0, inside: 0 } };
+    let previous: boolean | null = null;
     for (let i = WINDOW + 1; i < rates.length; i++) {
       const b = band(rates, i);
+      const held = rates[i] >= b.low && rates[i] <= b.high;
       tested++;
-      if (rates[i] >= b.low && rates[i] <= b.high) inside++;
+      if (held) inside++;
+      if (previous != null) {
+        const run = previous ? after.held : after.missed;
+        run.tested++;
+        if (held) run.inside++;
+      }
+      previous = held;
     }
     const b = band(rates, rates.length);
-    return [{ tenor, last: s[s.length - 1], low: b.low, high: b.high, typicalMove: b.typical, trackRecord: { tested, inside } }];
+    return [{ tenor, last: s[s.length - 1], low: b.low, high: b.high, typicalMove: b.typical, trackRecord: { tested, inside }, after }];
   });
 }
 

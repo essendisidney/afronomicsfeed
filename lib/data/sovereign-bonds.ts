@@ -28,7 +28,7 @@ export type BondRow = {
 };
 
 export type BondMarket = {
-  slug: "kenya" | "zambia" | "egypt" | "nigeria" | "uganda" | "morocco" | "waemu";
+  slug: "kenya" | "zambia" | "egypt" | "nigeria" | "uganda" | "morocco" | "southafrica" | "waemu";
   country: string;
   currency: string;
   publisher: string;
@@ -88,6 +88,15 @@ export const bondMarkets: BondMarket[] = [
     publisher: "Direction du Trésor et des Finances Extérieures (Ministry of Economy and Finance)",
     sourcePage: "https://www.finances.gov.ma/fr/Pages/communiques.aspx",
     rateNote: "weighted average rate (TMP) of accepted bids, percent per annum; lines of 2 years or more where the Treasury accepted bids",
+  },
+  {
+    slug: "southafrica",
+    country: "South Africa",
+    currency: "ZAR",
+    publisher: "National Treasury, South Africa",
+    sourcePage: "https://investor.treasury.gov.za/Debt%20Operations%20and%20Data/Historical%20Results/Fixed-rate%20bonds/",
+    rateNote:
+      "clearing yield of the weekly fixed-rate auction, percent per annum; tenor is the years left to the maturity year; the Treasury updates its results workbook some weeks after the auctions, so the newest can be missing",
   },
   {
     slug: "waemu",
@@ -227,6 +236,33 @@ export const loadBondMarket = cache((slug: BondMarket["slug"]): { updatedAt: str
           rate,
           min_rate: null,
           max_rate: null,
+          coupon: n(r.coupon),
+          source: s(r.source) ?? "",
+        },
+      ];
+    });
+    return { updatedAt: updated, rows: out.sort((a, b) => b.date.localeCompare(a.date)) };
+  }
+  if (slug === "southafrica") {
+    const out: BondRow[] = rows.flatMap((r) => {
+      const rate = n(r.clearing_yield);
+      const date = s(r.auction_date);
+      if (rate === null || !date) return [];
+      return [
+        {
+          date,
+          isin: null,
+          issue: s(r.bond),
+          tenor_years: n(r.years_to_maturity),
+          maturity: null, // the workbooks give the year only
+          type: null,
+          offered_m: null,
+          received_m: n(r.received_zar_m),
+          accepted_m: n(r.allocated_zar_m),
+          bid_cover: n(r.bid_cover),
+          rate,
+          min_rate: n(r.best_bid),
+          max_rate: n(r.worst_bid),
           coupon: n(r.coupon),
           source: s(r.source) ?? "",
         },

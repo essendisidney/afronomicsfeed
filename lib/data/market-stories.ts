@@ -13,6 +13,12 @@ const bpsWords = (from: number, to: number) => {
   return d === 0 ? "unchanged" : `${d > 0 ? "up" : "down"} ${Math.abs(d)} basis point${Math.abs(d) === 1 ? "" : "s"}`;
 };
 const tenorWord = (t: number) => `${t}-day`;
+/** "91-, 182- and 364-day": the totals cover the tenors on this page, which can be fewer than the auction had (the
+ * Bank of Tanzania also sells a 35-day bill), so the sentence says which ones it adds up. */
+const tenorList = (ts: number[]) => {
+  const words = ts.map((t, i) => (i === ts.length - 1 ? `${t}-day` : `${t}-`));
+  return words.length > 1 ? `${words.slice(0, -1).join(", ")} and ${words[words.length - 1]}` : words[0];
+};
 
 export function marketDates(slug: BillMarket["slug"]) {
   return billWeeks(loadBillMarket(slug).rows, 100000);
@@ -57,7 +63,7 @@ export function marketStory(slug: string, date: string) {
       const sub = (week.received / week.offered) * 100;
       const tone = sub >= 150 ? "Demand was strong" : sub >= 100 ? "The auction was fully subscribed" : "The auction was undersubscribed";
       paragraphs.push(
-        `${tone}: bids totalled ${money(market, week.received)} against ${money(market, week.offered)} on offer, ${sub.toFixed(0)}% of the amount sought${week.accepted ? `, and ${money(market, week.accepted)} was accepted` : ""}.`,
+        `${tone}: on the ${tenorList(week.rows.map((r) => r.tenor))} bills, bids totalled ${money(market, week.received)} against ${money(market, week.offered)} on offer, ${sub.toFixed(0)}% of the amount sought${week.accepted ? `, and ${money(market, week.accepted)} was accepted` : ""}.`,
       );
     } else if (week.accepted) {
       paragraphs.push(`Bids totalled ${money(market, week.received)} and ${money(market, week.accepted)} was accepted, ${((week.accepted / week.received) * 100).toFixed(0)}% of what was bid.`);

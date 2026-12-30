@@ -1,19 +1,95 @@
 {
- "note": "Stories published from the story engine: which lead each was written from. scripts/story_finder.py skips these leads and weighs down a market written about in the last week.",
- "stories": [
-  {"date": "2026-10-12", "lead": "send_money:KEN:2025_1Q", "market": "kenya", "slug": "sending-200-dollars-to-kenya-what-it-costs"},
-  {"date": "2026-10-16", "lead": "send_money:NGA:2025_1Q", "market": "nigeria", "slug": "sending-200-dollars-to-nigeria-what-it-costs"},
-  {"date": "2026-10-19", "lead": "send_money:UGA:2025_1Q", "market": "uganda", "slug": "sending-200-dollars-to-uganda-what-it-costs"},
-  {"date": "2026-10-21", "lead": "send_money:GHA:2025_1Q", "market": "ghana", "slug": "sending-200-dollars-to-ghana-what-it-costs"},
-  {"date": "2026-10-21", "lead": "send_money:ZAF:2025_1Q", "market": "south-africa", "slug": "sending-200-dollars-to-south-africa-what-it-costs"},
-  {"date": "2026-10-27", "lead": "bill_move:uganda:2026-10-22", "market": "uganda", "slug": "uganda-one-year-bill-rises-to-14-50"},
-  {"date": "2026-12-02", "lead": "policy_move:ghana:2026-11-19", "market": "ghana", "slug": "ghana-policy-rate-cut-to-11"},
-  {"date": "2026-12-02", "lead": "bill_move:nigeria:2026-11-25", "market": "nigeria", "slug": "nigeria-one-year-bill-rises-to-16-60"},
-  {"date": "2026-12-07", "lead": "bill_move:tanzania:2026-12-02", "market": "tanzania", "slug": "tanzania-one-year-bill-rises-to-6-66"},
-  {"date": "2026-12-09", "lead": "policy_gap:malawi:2026-12-08", "market": "malawi", "slug": "malawi-one-year-bill-16-eight-points-under-policy-rate"},
-  {"date": "2026-12-11", "lead": "bill_move:nigeria:2026-12-09", "market": "nigeria", "slug": "nigeria-one-year-bill-rises-to-17-75"},
-  {"date": "2026-12-19", "lead": "news:ubos-cpi:2026-11", "market": "uganda", "slug": "uganda-diesel-ugx-7206-prices-november-2026"},
-  {"date": "2026-12-23", "lead": "bid_cover:tanzania:2026-12-16", "market": "tanzania", "slug": "tanzania-bill-auction-bids-cover-a-third"},
-  {"date": "2027-01-01", "lead": "news:cbk-mpc:2026-12-09", "market": "kenya", "slug": "kenya-bank-lending-rate-14-3-cbr-8-75-into-2027"}
- ]
+  "note": "Stories published from the story engine: which lead each was written from. scripts/story_finder.py skips these leads and weighs down a market written about in the last week.",
+  "stories": [
+    {
+      "date": "2026-10-12",
+      "lead": "send_money:KEN:2025_1Q",
+      "market": "kenya",
+      "slug": "sending-200-dollars-to-kenya-what-it-costs"
+    },
+    {
+      "date": "2026-10-16",
+      "lead": "send_money:NGA:2025_1Q",
+      "market": "nigeria",
+      "slug": "sending-200-dollars-to-nigeria-what-it-costs"
+    },
+    {
+      "date": "2026-10-19",
+      "lead": "send_money:UGA:2025_1Q",
+      "market": "uganda",
+      "slug": "sending-200-dollars-to-uganda-what-it-costs"
+    },
+    {
+      "date": "2026-10-21",
+      "lead": "send_money:GHA:2025_1Q",
+      "market": "ghana",
+      "slug": "sending-200-dollars-to-ghana-what-it-costs"
+    },
+    {
+      "date": "2026-10-21",
+      "lead": "send_money:ZAF:2025_1Q",
+      "market": "south-africa",
+      "slug": "sending-200-dollars-to-south-africa-what-it-costs"
+    },
+    {
+      "date": "2026-10-27",
+      "lead": "bill_move:uganda:2026-10-22",
+      "market": "uganda",
+      "slug": "uganda-one-year-bill-rises-to-14-50"
+    },
+    {
+      "date": "2026-12-02",
+      "lead": "policy_move:ghana:2026-11-19",
+      "market": "ghana",
+      "slug": "ghana-policy-rate-cut-to-11"
+    },
+    {
+      "date": "2026-12-02",
+      "lead": "bill_move:nigeria:2026-11-25",
+      "market": "nigeria",
+      "slug": "nigeria-one-year-bill-rises-to-16-60"
+    },
+    {
+      "date": "2026-12-07",
+      "lead": "bill_move:tanzania:2026-12-02",
+      "market": "tanzania",
+      "slug": "tanzania-one-year-bill-rises-to-6-66"
+    },
+    {
+      "date": "2026-12-09",
+      "lead": "policy_gap:malawi:2026-12-08",
+      "market": "malawi",
+      "slug": "malawi-one-year-bill-16-eight-points-under-policy-rate"
+    },
+    {
+      "date": "2026-12-11",
+      "lead": "bill_move:nigeria:2026-12-09",
+      "market": "nigeria",
+      "slug": "nigeria-one-year-bill-rises-to-17-75"
+    },
+    {
+      "date": "2026-12-19",
+      "lead": "news:ubos-cpi:2026-11",
+      "market": "uganda",
+      "slug": "uganda-diesel-ugx-7206-prices-november-2026"
+    },
+    {
+      "date": "2026-12-23",
+      "lead": "bid_cover:tanzania:2026-12-16",
+      "market": "tanzania",
+      "slug": "tanzania-bill-auction-bids-cover-a-third"
+    },
+    {
+      "date": "2026-12-25",
+      "lead": "bill_move:tanzania:2026-12-16",
+      "market": "tanzania",
+      "slug": "tanzania-182-day-bill-rises-to-7-40"
+    },
+    {
+      "date": "2027-01-01",
+      "lead": "news:cbk-mpc:2026-12-09",
+      "market": "kenya",
+      "slug": "kenya-bank-lending-rate-14-3-cbr-8-75-into-2027"
+    }
+  ]
 }

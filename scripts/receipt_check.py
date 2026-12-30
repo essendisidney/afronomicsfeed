@@ -34,6 +34,11 @@ DESKS = {
 }
 SECTORS = {"markets", "banking", "companies", "public-money", "cost-of-living", "africa"}
 KEY_NUMBERS = 3
+# Readers never see how a page was fetched: our tools have no place in a source name or a sentence.
+INTERNAL = re.compile(r"\bprobe\b(?=[^.\n]{0,20}\bworkflow\b)|\bour probe\b", re.I)
+# A headline carries at most two figures (docs/editorial/voice.md, section 6); years are not counted. Older ones stand.
+HEADLINE_FIGURES = 2
+HEADLINE_RULE_FROM = "2026-12-30"
 ADVICE = re.compile(r"\b(you should|we recommend|our advice is to)\s+(buy|sell|hold|subscribe|switch|apply)\b", re.I)
 
 
@@ -117,6 +122,9 @@ def problems(data: dict, body: str, file: str) -> list[str]:
     need_date(data.get("asOf"), "asOf")
     if m and iso(data.get("date")) != m.group(1):
         at("date", "must match the file name")
+    in_title = [f for f in figures(str(data.get("title") or "")) if not re.fullmatch(r"(19|20)\d\d", f)]
+    if iso(data.get("date")) >= HEADLINE_RULE_FROM and len(in_title) > HEADLINE_FIGURES:
+        at("title", f"{len(in_title)} figures; at most {HEADLINE_FIGURES}, so a reader who knows nothing about the subject gets the point")
     if data.get("type") not in ("data", "verdict"):
         at("type", "must be data or verdict")
     if data.get("status") not in ("draft", "checked", "published"):
@@ -182,6 +190,8 @@ def problems(data: dict, body: str, file: str) -> list[str]:
         at("body", "advice language (buy, sell, hold, subscribe, switch instructions)")
 
     if data.get("status") == "published":
+        if INTERNAL.search(yaml.safe_dump(data, allow_unicode=True, width=10**6)) or INTERNAL.search(body):
+            at("text", "names our own tooling (Probe workflow): cite the publisher only")
         if not str(data.get("disclosure") or "").strip() or "[" in str(data.get("disclosure")):
             at("disclosure", "must be confirmed before publishing")
         if data.get("verify"):

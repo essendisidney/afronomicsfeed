@@ -381,6 +381,48 @@
    "low": 8.9694,
    "high": 9.0219,
    "typical_move": 0.0085
+  },
+  {
+   "id": "KE-TB-2027-01-04-91",
+   "market": "kenya",
+   "tenor": 91,
+   "auction_value_date": "2027-01-04",
+   "bids_close": "2026-12-31T11:00:00Z",
+   "written_at": "2026-12-26T12:51:06Z",
+   "method": "v1",
+   "from_value_date": "2026-12-28",
+   "from_rate": 8.7471,
+   "low": 8.7363,
+   "high": 8.7509,
+   "typical_move": 0.005
+  },
+  {
+   "id": "KE-TB-2027-01-04-182",
+   "market": "kenya",
+   "tenor": 182,
+   "auction_value_date": "2027-01-04",
+   "bids_close": "2026-12-31T11:00:00Z",
+   "written_at": "2026-12-26T12:51:06Z",
+   "method": "v1",
+   "from_value_date": "2026-12-28",
+   "from_rate": 8.794,
+   "low": 8.7792,
+   "high": 8.7937,
+   "typical_move": 0.008
+  },
+  {
+   "id": "KE-TB-2027-01-04-364",
+   "market": "kenya",
+   "tenor": 364,
+   "auction_value_date": "2027-01-04",
+   "bids_close": "2026-12-31T11:00:00Z",
+   "written_at": "2026-12-26T12:51:06Z",
+   "method": "v1",
+   "from_value_date": "2026-12-28",
+   "from_rate": 8.9824,
+   "low": 8.9664,
+   "high": 9.0064,
+   "typical_move": 0.0085
   }
  ],
  "outcomes": [
@@ -647,6 +689,39 @@
    "miss_bps": 0.0,
    "side": null,
    "source": "https://www.centralbank.go.ke/uploads/91_day_historical_treasury_bill_results/949987500_RESULTS%202711-091%202685-182%202641-364%20DATED%2007-12-2026.pdf"
+  },
+  {
+   "id": "KE-TB-2026-12-14-91",
+   "graded_at": "2026-12-26T12:51:06Z",
+   "status": "graded",
+   "result_value_date": "2026-12-14",
+   "result_rate": 8.749,
+   "inside": true,
+   "miss_bps": 0.0,
+   "side": null,
+   "source": "https://centralbank.go.ke/wp-content/uploads/media/RESULTS-2712-091-2686-182-2642-364-DATED-14-12-2026.pdf"
+  },
+  {
+   "id": "KE-TB-2026-12-14-182",
+   "graded_at": "2026-12-26T12:51:06Z",
+   "status": "graded",
+   "result_value_date": "2026-12-14",
+   "result_rate": 8.8082,
+   "inside": true,
+   "miss_bps": 0.0,
+   "side": null,
+   "source": "https://centralbank.go.ke/wp-content/uploads/media/RESULTS-2712-091-2686-182-2642-364-DATED-14-12-2026.pdf"
+  },
+  {
+   "id": "KE-TB-2026-12-14-364",
+   "graded_at": "2026-12-26T12:51:06Z",
+   "status": "graded",
+   "result_value_date": "2026-12-14",
+   "result_rate": 8.9871,
+   "inside": true,
+   "miss_bps": 0.0,
+   "side": null,
+   "source": "https://centralbank.go.ke/wp-content/uploads/media/RESULTS-2712-091-2686-182-2642-364-DATED-14-12-2026.pdf"
   }
  ],
  "first_published": [

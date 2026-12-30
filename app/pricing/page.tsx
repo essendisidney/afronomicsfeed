@@ -68,7 +68,7 @@ const readerCopy: Record<string, { label?: string; detail?: string }> = {
   },
 };
 
-const bondMarkets = "Nigeria, Egypt, Kenya, Uganda, Zambia, Morocco and the eight WAEMU markets";
+const bondMarkets = "Nigeria, Egypt, Kenya, Uganda, Zambia, Morocco, South Africa and the eight WAEMU markets";
 
 const institutionalFaq: Array<{ q: string; a: React.ReactNode }> = [
   {
@@ -166,7 +166,8 @@ function cell(value: boolean | string) {
         <span className="sr-only">Not included</span>
       </>
     );
-  return <span className="text-xs text-ink-soft">{value}</span>;
+  // Wraps and hyphenates inside a narrow phone column ("By agree-ment") instead of running out of the table.
+  return <span lang="en" className="text-[11px] text-ink-soft [hyphens:auto] sm:text-xs">{value}</span>;
 }
 
 export default async function PricingPage({
@@ -385,15 +386,26 @@ export default async function PricingPage({
         <section className="mt-14">
           <SectionTitle kicker="Compare" title="What each plan includes" />
           <TableScroll label="What each plan includes" className="mt-4">
-            <table className="data-table min-w-[36rem]">
+            {/* On a phone all four plans fit beside the feature (short plan labels, tight cells) instead of two of them
+                hiding off to the right; at every width the plan columns share what the feature column leaves equally. */}
+            <table className="data-table table-fixed sm:min-w-[36rem]">
               <thead>
                 <tr>
-                  <th scope="col">Feature</th>
-                  {tiers.map((tier) => (
-                    <th key={tier.name} scope="col" className="text-center">
-                      {readerCopy[tier.name]?.label ?? tier.name}
-                    </th>
-                  ))}
+                  <th scope="col" className="w-[34%] sm:w-[44%]">Feature</th>
+                  {tiers.map((tier) => {
+                    const label = readerCopy[tier.name]?.label ?? tier.name;
+                    const short = label.split(" ")[0];
+                    return (
+                      <th key={tier.name} scope="col" className="px-1 text-center sm:px-2">
+                        {short === label ? label : (
+                          <>
+                            <span className="sm:hidden" aria-hidden="true">{short}</span>
+                            <span className="sr-only sm:not-sr-only">{label}</span>
+                          </>
+                        )}
+                      </th>
+                    );
+                  })}
                 </tr>
               </thead>
               <tbody>
@@ -403,7 +415,7 @@ export default async function PricingPage({
                       {label}
                     </th>
                     {values.map((value, index) => (
-                      <td key={index} className="text-center">
+                      <td key={index} className="px-0.5 text-center text-[12.5px] sm:px-2 sm:text-[0.9rem]">
                         {cell(value)}
                       </td>
                     ))}

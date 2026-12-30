@@ -64,7 +64,7 @@ export default function EastAfricaPage() {
         <p className="mt-3 max-w-3xl text-xs leading-5 text-muted">
           Rates are percent per year, as each publisher states them, and are not directly comparable across countries: Kenya and Tanzania publish a
           weighted average of accepted bids, Uganda the yield at the cut-off price. Bill dates are value (issue) dates. Policy rates are read from each
-          central bank’s website with the date the bank prints beside the rate, in its own format.
+          central bank’s website with the date the bank prints beside the rate.
         </p>
       </section>
 

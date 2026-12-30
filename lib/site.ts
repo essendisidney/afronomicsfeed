@@ -35,7 +35,7 @@ export const nav = [
     label: "Stories",
     short: "Stories",
     hint: "Verdicts, briefs, explainers, the Casebook",
-    match: ["/receipts", "/stories", "/brief", "/weekly", "/explainers", "/news", "/archive", "/topics", "/institutions", "/casebook"],
+    match: ["/receipts", "/stories", "/brief", "/weekly", "/explainers", "/news", "/archive", "/topics", "/institutions", "/casebook", "/reports"],
   },
   {
     href: "/numbers",
@@ -139,6 +139,7 @@ export const footerGroups = [
     title: "Analysis",
     links: [
       { href: "/brief", label: "Briefs" },
+      { href: "/reports/what-africa-paid-to-borrow-2026", label: "What Africa paid to borrow in 2026 (report)" },
       { href: "/morning", label: "The Morning" },
       { href: "/morning/sw", label: "Asubuhi (Kiswahili)" },
       { href: "/alerts", label: "Alerts" },
@@ -203,6 +204,7 @@ export const footerColumns = [
     title: "Stories",
     links: [
       { href: "/receipts", label: "All stories" },
+      { href: "/reports/what-africa-paid-to-borrow-2026", label: "2026 borrowing report" },
       { href: "/stories", label: "Briefs & explainers" },
       { href: "/weekly", label: "Weekly" },
       { href: "/casebook", label: "Casebook" },

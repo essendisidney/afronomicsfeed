@@ -1,5 +1,5 @@
 ---
-title: "Tanzania asked for TZS 488.7bn in bills, was offered TZS 162.5bn, and took every bid up to 9.00%"
+title: "Tanzania asked lenders for TZS 488.7bn and was offered a third of it"
 date: "2026-12-17"
 type: verdict
 status: published

@@ -193,8 +193,13 @@ BOND_SETS = [
     ("zambia/bond_auctions.json", "Zambia", ("auction_date",), "/markets/bonds/zambia"),
     ("uganda/bond_auctions.json", "Uganda", ("auction_date",), "/markets/bonds/uganda"),
     ("morocco/auctions.json", "Morocco", ("auction_date",), "/markets/bonds/morocco"),
+    ("southafrica/bond_auctions.json", "South Africa", ("auction_date",), "/markets/bonds/southafrica"),
     ("waemu/auctions.json", "WAEMU (UMOA-Titres)", ("operation_date",), "/markets/bonds/waemu"),
 ]
+
+
+# Publishers that hold weekly auctions but post the results in batches: days allowed after the latest result on file.
+BATCHED = {"South Africa": 120}
 
 
 def bonds(today: date) -> list[dict]:
@@ -214,7 +219,7 @@ def bonds(today: date) -> list[dict]:
             continue
         latest = max(dates)
         gap = rhythm(dates, 30)
-        due = latest + timedelta(days=gap + max(5, gap // 2))
+        due = latest + timedelta(days=BATCHED.get(name, gap + max(5, gap // 2)))
         every = "weekly" if gap <= 8 else "every two weeks" if gap <= 16 else "monthly" if gap <= 35 else f"every {gap} days"
         status = "late" if today > due else "ok"
         detail = f"latest result {latest:%d %b}" + ("; it usually auctions " if status == "late" else " (auctions ") + every + ("" if status == "late" else ")")

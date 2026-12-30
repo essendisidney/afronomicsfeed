@@ -40,7 +40,14 @@ const SLUG = /^[a-z0-9](?:[a-z0-9-]{0,58}[a-z0-9])?$/;
 const slugParam = (raw: string | null) => (raw != null && SLUG.test(raw) ? raw : null);
 
 /** The Today tiles that can be shared as a number (ids from lib/today-board.ts). */
-export const todayTileIds = ["bill-91", "bill-364", "cbr", "mmf"] as const;
+export const todayTileIds = [
+  "bill-91",
+  "bill-364",
+  "cbr",
+  "mmf",
+  ...["egypt", "nigeria", "ghana", "southafrica"].flatMap((m) => [`${m}-91`, `${m}-182`, `${m}-364`, `${m}-policy`]),
+  "kenya-364",
+];
 const RECEIPT_SLUG = /^20\d\d-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])-[a-z0-9]+(?:-[a-z0-9]+){0,12}$/;
 
 export const shareSources = ["whatsapp", "linkedin", "x", "copy", "native"] as const;

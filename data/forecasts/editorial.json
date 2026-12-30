@@ -1449,6 +1449,42 @@
    "unit": "points",
    "check_source": "Central Bank of Egypt, EGP T-Bills and USD T-Bills results (cbe.org.eg/en/auctions)",
    "check_date": "2027-01-31"
+  },
+  {
+   "id": "RC-2026-12-30-nigeria-2027-lenders-less-than-2026-rewrite-1",
+   "receipt": "2026-12-30-nigeria-2027-lenders-less-than-2026-rewrite",
+   "written_at": "2026-12-30T00:44:10Z",
+   "statement": "The 2027 Appropriation Act, as signed, keeps at least NGN 19.5trn for debt service",
+   "measure": "Debt service in Nigeria's 2027 Appropriation Act as signed by the President, NGN trillion",
+   "comparator": ">=",
+   "threshold": 19.5,
+   "unit": "NGN trillion",
+   "check_source": "Budget Office of the Federation (budgetoffice.gov.ng), 2027 Appropriation Act, or the President's signing statement",
+   "check_date": "2027-04-30"
+  },
+  {
+   "id": "RC-2026-12-30-nigeria-2027-lenders-less-than-2026-rewrite-2",
+   "receipt": "2026-12-30-nigeria-2027-lenders-less-than-2026-rewrite",
+   "written_at": "2026-12-30T00:44:10Z",
+   "statement": "Nigeria's 2027 debt line is raised above NGN 19.5trn by an amended or supplementary 2027 budget before the end of March 2028",
+   "measure": "Debt service in the latest amended or supplementary 2027 Appropriation Act in force on 31 March 2028, NGN trillion",
+   "comparator": ">",
+   "threshold": 19.5,
+   "unit": "NGN trillion",
+   "check_source": "Budget Office of the Federation (budgetoffice.gov.ng), 2027 Appropriation Act and any amendment",
+   "check_date": "2028-03-31"
+  },
+  {
+   "id": "RC-2026-12-30-nigeria-2027-lenders-less-than-2026-rewrite-3",
+   "receipt": "2026-12-30-nigeria-2027-lenders-less-than-2026-rewrite",
+   "written_at": "2026-12-30T00:44:10Z",
+   "statement": "Nigeria's total public debt is higher at 30 June 2027 than the NGN 166.79trn of 30 June 2026",
+   "measure": "Total public debt stock at 30 June 2027, Debt Management Office, NGN trillion",
+   "comparator": ">",
+   "threshold": 166.79,
+   "unit": "NGN trillion",
+   "check_source": "Debt Management Office Nigeria (dmo.gov.ng), total public debt stock as at 30 June 2027",
+   "check_date": "2027-10-31"
   }
  ],
  "outcomes": [],

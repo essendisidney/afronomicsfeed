@@ -140,6 +140,13 @@ which carry `PilotOffer`; the dated bond pages already had one. `PilotOffer` now
 `/markets/tbills/[country]/[date]` page, and its link carries `?from=tbills-<market>-<date>` so a pilot request made
 from it is attributed to that auction (D-039).
 
+**Status, 30 Dec 2026 (money sprint).** Still no gate open (0 payments, no pilot asking, D-004 not met; 5 blocked by
+D-034). Leak fixed instead: **the pilot key was explained only as an API header.** The one pilot who ever used a key
+(30 Oct) used it in the browser on `/downloads` (a sign-in and 10 full-history CSVs); the API has had 1 keyed call ever.
+The 26 Dec key (a Kenyan reader who had started a checkout) has 0 calls. The key email (`lib/billing/pilot-mail.ts`) and
+the form's success screen now lead with the no-code route, from one sentence in `lib/billing/pilot.ts`, with the API
+second; the success screen also no longer runs off a phone screen (534 px wide at 390 px before) (D-041).
+
 Not on the list until a gate opens: new Edge markets (§3), MCP connector and Snowflake (after the first payer), the
 consumer tools (D-001, parked), tenders (D-002), and local payment accounts outside Kenya (D-014).
 

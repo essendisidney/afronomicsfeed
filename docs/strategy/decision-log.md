@@ -469,3 +469,26 @@ what we changed. Newest at the bottom. Read this first every week.
 - **Exception to D-004** (no new markets before used pilots): South Africa was added at the founder's direct request.
 - **Not done:** Ghana's bonds. The Bank of Ghana's notices we found announce its 2026 bond sales but not their results.
   A named editor or board on /about waits for the founder: add them in `lib/people.ts`.
+
+### D-041 · 30 Dec 2026 · Pilot keys lead with the no-code downloads route (money sprint)
+- **Found (VERIFIED, read-only SQL, 30 Dec, counts only, 23–29 Dec against 16–22 Dec):** 0 real payments (1 test row
+  ever); deals 90 `prospect`, 35 `contacted`, 4 `pilot`, 1 `lost`, the only change the 26 Dec self-serve pilot; 1 lead
+  (5 ever; 4 genuine), 1 trial key issued (5 ever, 1 live), **0 key calls** (13 ever, last 30 Oct; no key used on more
+  than 1 day); `survey_answers` 0 rows, pilot-form answers FX 2, Eurobonds 1, inflation 1; events: `checkout_start` 1
+  (the first ever, `/pricing`, Kenya, 26 Dec, no payment followed), `pricing_cta_click` 6 (5 from that Kenyan reader on
+  26 Dec), pilot form 1 start and 1 submit, downloads 0 (all 0 the week before); page visitor-days 293 against 212
+  (US 207, UK 14, Kenya 10, Nigeria 8); `utm:linkedin/story` 49, google.com 25, chatgpt 13, bing.com 9. D-038: 0 `,pack`
+  clicks. D-039: 0 clicks on dated T-bill pages, 0 leads with `from=tbills-`.
+- **The leak:** of 13 keyed calls ever, 11 came from the one pilot who used a key (30 Oct), all in the browser: a
+  `/downloads` sign-in and 10 full-history CSVs. The other 2 were one key on 14 Oct; the API has had 1 keyed call. Yet the key email and the form's success
+  screen explained the key only as an `Authorization` header with a curl example. The 26 Dec key has 0 calls.
+- **No build-list item was open:** 5 is blocked by D-034; 6 needs a first payment; 7 needs an invoice request; 9 needs a
+  pilot to ask; 10 needs the D-004 result.
+- **Shipped:** one sentence in `lib/billing/pilot.ts` (`PILOT_NO_CODE_LINE`), first in the key email and the success
+  screen: open `/downloads`, paste the key once, every CSV gives the full history for 12 hours, the files open in Excel.
+  The API comes second. The "already has a key" answer says the same. The success screen's curl line now wraps, so the
+  page no longer grows to 534 px on a 390 px phone. Applies to keys issued from now on, including the desk's "send
+  pilot key"; nothing is sent to the 26 Dec holder (D-034). No price, Paystack, migration or new-email change.
+- **How we will know:** next Wednesday, `data_key_usage` rows on `/downloads/session` or `/data/...` for keys issued
+  after today, against none since 30 Oct. Small numbers: one sign-in is a signal, zero is not a verdict.
+

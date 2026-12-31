@@ -61,6 +61,6 @@ Kenya's annual inflation was **7.7%** in December 2026. Prices rose 0.7% in the 
 - Whether fares come back down after the festive season.
 - KNBS's January figures, due at the end of January 2027.
 
-See what prices have done to your shillings on our [Kenya inflation calculator](/rates/kenya/inflation), and compare what Kenya's Treasury bills pay on our [Kenya T-bill results](/markets/tbills/kenya). What did you pay this month? Add yours at [afronomicsfeed.com/pay](/pay).
+See what prices have done to your shillings on our [Kenya inflation calculator](/rates/kenya/inflation), and compare what Kenya's Treasury bills pay on our [Kenya T-bill results](/markets/kenya-tbills). What did you pay this month? Add yours at [afronomicsfeed.com/pay](/pay).
 
 *Information, not advice.*

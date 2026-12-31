@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <ProsePage crumbs={[{ href: "/", label: "Home" }, { label: "Privacy" }]} kicker="Legal" title="Privacy notice" lede="What we collect, why, and your rights under Kenya’s Data Protection Act, 2019.">
+    <ProsePage share={false} crumbs={[{ href: "/", label: "Home" }, { label: "Privacy" }]} kicker="Legal" title="Privacy notice" lede="What we collect, why, and your rights under Kenya’s Data Protection Act, 2019.">
       <h2>What we collect</h2>
       <ul>
         <li>

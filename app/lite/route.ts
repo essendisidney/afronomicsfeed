@@ -32,6 +32,10 @@ export async function GET(request: Request) {
     )
     .join("");
 
+  // "28 Dec 2026", not "2026-12-28": the low-data page is read by people, like the rest of the site.
+  const shortDate = new Intl.DateTimeFormat(sw ? "sw-KE" : "en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+  const day = (iso: string) => (/^\d{4}-\d{2}-\d{2}$/.test(iso) ? shortDate.format(new Date(`${iso}T00:00:00Z`)) : iso);
+
   const markets = billMarkets.map((m) => {
     const latest = latestBills(loadBillMarket(m.slug).rows);
     const cell = (t: 91 | 182 | 364) => {
@@ -39,7 +43,7 @@ export async function GET(request: Request) {
       return r ? `${r.rate.toFixed(2)}` : "–";
     };
     const date = (latest.get(364) ?? latest.get(91) ?? latest.get(182))?.latest.date ?? "";
-    return `<tr><td><a href="${m.href}">${esc(m.country)}</a></td><td>${cell(91)}</td><td>${cell(182)}</td><td>${cell(364)}</td><td>${date}</td></tr>`;
+    return `<tr><td><a href="${m.href}">${esc(m.country)}</a></td><td>${cell(91)}</td><td>${cell(182)}</td><td>${cell(364)}</td><td>${day(date)}</td></tr>`;
   });
 
   const fx = note.fx.moves.slice(0, 8).map((m) => `<tr><td>${esc(m.name)}</td><td>${m.now.toFixed(m.now >= 100 ? 1 : 3)}</td><td>${morningSigned(m.changePct)}%</td></tr>`).join("");
@@ -55,7 +59,7 @@ export async function GET(request: Request) {
 ${index ? `<p><b>${indexShort}</b> ${index.latest.value.toFixed(2)}% (${index.bpsWeek == null ? "" : `${morningSigned(index.bpsWeek, 0)} bps w/w`}) <small><a href="/markets/bill-index">?</a></small></p>` : ""}
 <h2>${t.bills}</h2><table><tr><th>${t.market}</th><th>91d</th><th>182d</th><th>364d</th><th>${t.date}</th></tr>${markets.join("")}</table>
 ${fx ? `<h2>${t.fx}</h2><table>${fx}</table>` : ""}
-<h2>${t.due}</h2><table>${due.map((d) => `<tr><td>${esc(d.market.country)}</td><td>${d.expected}</td></tr>`).join("")}</table>
+<h2>${t.due}</h2><table>${due.map((d) => `<tr><td>${esc(d.market.country)}</td><td>${day(d.expected)}</td></tr>`).join("")}</table>
 <small>Afronomics · afronomicsfeed.com · ${sw ? "Taarifa, si ushauri." : "Information, not advice."} <a href="/morning">Morning</a> · <a href="/markets/tbills">T-bills</a> · <a href="/rates/kenya">Kenya rates</a> · <a href="/subscribe">Email</a></small>
 </body></html>`;
   return new Response(html, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, s-maxage=900, stale-while-revalidate=3600" } });

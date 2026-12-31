@@ -14,7 +14,8 @@ export function SavingsCalculator({ presets, lang }: { presets: Preset[]; lang?:
   const labels = calcUi(lang ?? "en");
   const [monthly, setMonthly] = useState(1000);
   const [years, setYears] = useState(5);
-  const [rate, setRate] = useState(presets[0]?.rate ?? 8);
+  // Rounded as the preset buttons round it: a computed rate (e.g. 3.25 × 0.85) otherwise fills the box with 2.7624999999999997.
+  const [rate, setRate] = useState(presets[0] ? Number(presets[0].rate.toFixed(2)) : 8);
 
   const { total, paidIn } = savingsGrowth(monthly, years, rate);
   const shareLang = lang ?? "en";

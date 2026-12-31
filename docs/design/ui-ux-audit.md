@@ -943,3 +943,119 @@ skipped), `next build` (2,021 pages), `scripts/site-qa.mjs` PASS on the usual li
   entering results from the published notices. For the founder.
 - Still left: the 2026 launch-rate line (the founder will handle it); `/east-africa`'s alert box and Morning band
   (different products, kept).
+
+# Weekly pass 9: 31 December 2026 (ISO week 53, slice g–l)
+
+**Scope.** (a) Header, phone menu (opened, light and dark) and tab bar, footer, Today, `/pricing` (with the pilot and
+invoice forms), the pilot path (`/data/frontier-local-debt#pilot`, the footer and menu pilot buttons, `/thank-you`, and
+the address a prospect would type, `/pilot`), `/data/frontier-local-debt`, `/markets/bonds`, `/for-institutions`, `/pack`.
+(b) Pages changed in the last 7 days. `main` was squashed again on 26 Dec (`9ead0a1`, 1,378 files), so the week was
+read from the later commits: Today's country switch and plainer headlines (#437: `/`, `/about`, `/editorial-standards`,
+`/record`, `/pricing`, `/markets/bonds`, `/data/frontier-local-debt`, the Receipt view), South Africa's bond auctions
+(`/markets/bonds/southafrica` and its dated pages), the 2026 borrowing report (`/reports/what-africa-paid-to-borrow-2026`,
+#438), the pilot key's no-code route (D-041, `PilotForm`), six new Receipts (26–31 Dec), five Pulses and the 28 Dec
+fix to tables in a Receipt's night panel. (c) Slice g–l (week 53 mod 4 = 1): every sitemap page whose first segment
+starts g–l — `/guides/where-your-shilling-earns-most`, `/imprint`, `/institutions` and its 6 files (all checked),
+`/learn` and its 4 languages with 20 lessons (each index and 3 lessons, one per template, checked), the 4 `/legal/*`
+pages, `/licensing` — plus `/lite`, which is not in the sitemap. 63 pages in the pass list, at 390px and 1280px, light
+and dark, on a production build (`NODE_USE_ENV_PROXY=1`; Supabase and the upstreams unreachable from the sandbox).
+(d) Site QA on `main`: the latest run (52899802913, `59e827f`) and the one before it passed; run 52876263253 (01:09 UTC,
+`3929619`) **failed** with one copy finding on `/markets` 1280-light only. The artifact download
+(`productionresultssa*.blob.core.windows.net`) still answers 403 here, so the job log was read: no site change came
+between that run and the next green one, and `/markets` is the page that shows the Wire, other publishers' live
+headlines (the allowlist already carried one such headline, "10% rental guarantee"). Not reproducible on the tip; the
+cause is fixed below (finding 8).
+
+Screenshots: session scratchpad, `…/scratchpad/uiux-2026-12-31/` (`before-<page>-<width>-<theme>.png` and the matching
+`after-…`, 2x).
+
+## Baseline
+
+| Check | Before | After |
+| --- | --- | --- |
+| Site QA on `main` (CI, three runs) | 2 PASS, 1 FAIL (copy, `/markets`, a live Wire headline) | the Wire is outside the copy rules |
+| Site QA, usual list (86 pages × 4, 1,131 links; after: 87 with `/lite`, 1,132) | PASS | PASS |
+| Site QA, this pass's pages (63 × 4, 390 links; before on a build of `59e827f`) | FAIL, 2 (`/lite` has no site header or footer, by design) | PASS (allowlisted with the reason) |
+| `/institutions/cbk` height at 390px | 18,226px (22 full story cards, the newest 21 Oct) | 5,566px (5 Receipts to 31 Dec, then 22 one-line rows) |
+| `/learn` loan calculator figures visible at 390px | 1 of 3 per method (monthly; total interest and total repaid off-screen) | 3 of 3 |
+| `/learn` savings rate box on load | `2.7624999999999997` | `2.76` |
+| ISO dates on `/lite` (bill table and next auctions) | 15 | 0 |
+| `afronomicsfeed.com/pilot` | 404 | the pilot form (`/data/frontier-local-debt?from=short-pilot#pilot`) |
+| Share bars on the legal pages (terms, privacy, cookies, disclaimer, imprint) | 5 | 0 |
+
+## Findings, ranked (trust and conversion first)
+
+1. **The pilot address a prospect would type was a 404.** Every pilot button goes to
+   `/data/frontier-local-debt#pilot`, but "afronomicsfeed.com/pilot", the address someone would say on a call or in a
+   WhatsApp message, answered "This file is not on the desk". *Fixed:* `/pilot` is a short address (like `/pay`) that
+   lands on the pilot form, tagged `?from=short-pilot` so the form records where the request came from.
+2. **The loan calculator hid the totals on a phone.** On `/learn` (and the four language indexes) the result was a
+   four-column table; at 390px only "Monthly payment" was on screen, and "Total interest" (in bold) and "Total repaid",
+   the figures the lesson beside it tells readers to ask a lender for, sat behind a sideways scroll. *Fixed:* below
+   `sm` each method is one block with its three figures side by side, in whole shillings; the table stays from `sm`.
+3. **The savings calculator opened on a floating-point artefact.** The rate box read `2.7624999999999997` (the bank
+   savings average × 0.85) while its button said 2.76%. *Fixed:* the opening value is rounded as the buttons round it.
+4. **Institution pages were an 18,000px wall of cards, two months stale.** `/institutions/cbk` listed 22 briefs as full
+   cards (summary, three bullets, two rows of chips each), the newest from 21 October, while twenty Receipts this
+   quarter cite the CBK's own releases. *Fixed* (`app/institutions/[slug]/page.tsx`): "Latest Receipts citing CBK" (the
+   five newest whose sources link to the institution's own site; 31, 28, 26 and 24 Dec on CBK today), then the briefs
+   and explainers as one-line rows (kind, date, reading time, title; 44px targets). 18,226px → 5,566px on a phone.
+5. **The Arabic lessons printed their source date backwards.** The ISO date after each source ("· 2026-10-05") was
+   reordered by the right-to-left text into "-2026 05-10". *Fixed:* dated in the lesson's language like the "data to"
+   line under it ("5 أكتوبر 2026", "5 octobre 2026"), inside `<bdi>`.
+6. **`/lite`, the page for small data bundles, printed ISO dates** in its Treasury-bill table and its next-auctions
+   list ("2026-12-28", "2027-01-04"), as passes 7 and 8 removed elsewhere. *Fixed:* "28 Dec 2026" (Kiswahili "28 Des
+   2026").
+7. **Today's first-visit line looked like an empty text field.** Under the five rates, a full-width bordered box held
+   only "Come back tomorrow to see what changed since this visit." in muted text: the shape of an input, with nothing
+   to do. *Fixed:* the invitation keeps the line's height (nothing below moves when a return visit fills it) but drops
+   the border and fill; the box frames only a real "since your last visit" line.
+8. **Site QA could go red on another publisher's headline.** The copy rules read the whole page, including the Wire's
+   live headlines on `/markets`, `/news` and the country files; the 01:09 failure on `main` was one finding there,
+   gone at the next run. *Fixed:* `WireList` marks its list `data-third-party`, and `scripts/site-qa.mjs` hides marked
+   elements while it reads the copy (documented in `docs/qa.md`). Our own copy is still checked everywhere.
+9. **Smaller fixes:** the "Branded live-rates widget" was "updated the moment each result lands" (`lib/billing/ratecard.ts`,
+   on `/prices` and `/advertise`); results are read and checked first (pass 8, `data/latency.json`), so it now says
+   "updated as each result is read and checked" (price unchanged). `/licensing` headed its plans "Licences / Licences"
+   (kicker "Plans" now). The local-price country picker in the pilot and invoice forms was cut off at 390px ("Choose the
+   country your institution is incorp…"; now "Choose the country of incorporation"). The legal pages and the imprint
+   carried the six-button share bar under their title (removed: `ProsePage` takes `share={false}`). On `/learn` at
+   1280px the one-lesson Borrowing track stretched into a box two-thirds empty beside Saving (`items-start`). A
+   Receipt's chart tools wrapped "Share" alone onto a second line on a phone (two by two now).
+
+## Left, and why
+
+- **For the founder, today: the 2026 launch-rate promise goes wrong tomorrow.** `/prices` says "Launch rates hold for
+  twelve months for anyone who signs during 2026." and `/advertise` "Rates hold for twelve months for sponsors who sign
+  during launch"; the Morning sponsor line in the rate card says "sponsors who sign at launch keep the launch rate for a
+  year". From 1 January the first offer has expired on the page that makes it. Not changed: the founder will handle it.
+- **"less than this year's rewritten bill"**: the 30 Dec Receipt "Nigeria budgets NGN 19.5trn for its lenders in 2027,
+  less than this year's rewritten bill" is on Today's Government borrowing row; from tomorrow "this year" reads as 2027.
+  Editorial copy that is already in the social log; for the desk ("than 2026's rewritten bill").
+- **Today's "Kenyan institutions from KES 16,000"** against the Committee pack's KES 12,000 a month (carried over from
+  pass 8): a price line, so the founder's call.
+- **`/licensing` has three forms in a row** (pilot, local-price invoice, "Request a licence or a trial feed"); the last
+  overlaps the first. Kept: each feeds a different desk queue.
+- **The borrowing report's charts** (`lib/reports/borrowing-2026.ts`) draw 12.5-unit text in a 440-unit SVG, about 9px on
+  a phone, and the same function draws the committed PDF; enlarging it means reprinting the documents.
+- **South Africa's bond card** leads `/markets/bonds` with a newest auction of 29 Sept 2026; the gap is disclosed
+  ("South Africa's newest auctions arrive weeks late because its Treasury updates the workbook then").
+- **The measured experiments** (PilotOffer placement, the #353 pack line, D-039, D-041) untouched; the only change in
+  the pilot form is the country picker's placeholder text.
+- Carried over: `/data/frontier-local-debt` "Full history: free 30-day pilot" on every card; `/pricing` hero lede length;
+  the plan grid's feature column on phones; Nigeria's two "5y" rows without issue codes; JPMorgan's "new" index;
+  `/east-africa`'s alert box and Morning band; the `/markets` "10% rental guarantee" allowlist entry, now redundant.
+
+## Changed in code
+
+`next.config.ts`, `components/learn/LoanCalculator.tsx`, `components/learn/SavingsCalculator.tsx`,
+`app/institutions/[slug]/page.tsx`, `app/learn/[lang]/[slug]/page.tsx`, `app/learn/page.tsx`, `app/lite/route.ts`,
+`components/home/SinceLastVisit.tsx`, `components/data/WireList.tsx`, `scripts/site-qa.mjs`, `docs/qa.md`,
+`lib/billing/ratecard.ts`, `app/licensing/page.tsx`, `components/billing/PilotForm.tsx`,
+`components/billing/InvoiceRequestForm.tsx`, `components/data/ProsePage.tsx`, `app/legal/{terms,privacy,cookies,disclaimer}/page.tsx`,
+`app/imprint/page.tsx`, `components/charts/ChartTools.tsx`, `tests/site/pages.json` (`/lite`), `tests/site/allowlist.json`
+(`/lite` has no site header or footer by design). No prices or figures changed; one timing claim removed.
+
+Checks: `npx tsc --noEmit -p .`, `npx eslint` on changed files, `python3 -m pytest -q tests/site` (326 passed, 13
+skipped), `next build` (2,145 pages), `scripts/site-qa.mjs` PASS on the usual list (87 × 4) and on this pass's 63 pages
+(63 × 4), all with `--skip-links '^/api/data/'`.

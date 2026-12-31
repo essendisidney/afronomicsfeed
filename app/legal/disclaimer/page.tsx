@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function DisclaimerPage() {
   return (
-    <ProsePage crumbs={[{ href: "/", label: "Home" }, { label: "Disclaimer" }]} kicker="Legal" title="Disclaimer">
+    <ProsePage share={false} crumbs={[{ href: "/", label: "Home" }, { label: "Disclaimer" }]} kicker="Legal" title="Disclaimer">
       <p>{disclaimer}</p>
       <p>
         Data is compiled from third-party publishers and shown as they print it. Publishers revise figures; we refresh on the schedule set out

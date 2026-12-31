@@ -33,7 +33,12 @@ export function SinceLastVisit({ marks, stories, now }: { marks: Mark[]; stories
     /* eslint-enable react-hooks/set-state-in-effect */
   }, [marks, stories, now]);
   return (
-    <p className="mt-2 flex min-h-11 items-center overflow-hidden rounded-xl border border-rule bg-surface px-3 text-[13px] leading-5" aria-live="polite">
+    // The box only frames a real "since your last visit" line; the first-visit invitation keeps the height (nothing
+    // below moves) but not the border, which on a first visit read as an empty text field under the numbers.
+    <p
+      className={`mt-2 flex min-h-11 items-center overflow-hidden rounded-xl border text-[13px] leading-5 ${line ? "border-rule bg-surface px-3" : "border-transparent"}`}
+      aria-live="polite"
+    >
       <span className="truncate">
         {line ? (
           <span className="font-medium text-ink">{line}</span>

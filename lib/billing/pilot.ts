@@ -3,6 +3,8 @@
  * /data-api; handler at /api/pilot). Safe to import from client components: constants only.
  */
 
+import { SESSION_HOURS } from "@/lib/downloads-core";
+
 export const pilotMarkets = [
   { id: "egypt", label: "Egypt" },
   { id: "nigeria", label: "Nigeria" },
@@ -61,6 +63,14 @@ export function canonicalPersonalEmail(email: string) {
   }
   return `${local}@${domain}`;
 }
+
+/**
+ * The no-code way to use a pilot key (D-041): sign in once on /downloads and every CSV link on the site gives the full
+ * history in that browser. Said first in the key email and on the form's success screen, because the one pilot who
+ * used a key did it this way, not with an API header.
+ */
+export const DOWNLOADS_PATH = "/downloads";
+export const PILOT_NO_CODE_LINE = `No code needed: open ${DOWNLOADS_PATH}, paste the key once, and every CSV link on the site gives the full auction history in that browser for ${SESSION_HOURS} hours. The files open in Excel.`;
 
 /** What /api/pilot answers. */
 export type PilotResult =

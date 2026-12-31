@@ -35,6 +35,10 @@ Overclaim rules (in `COPY_RULES` in the script). Each is judged one sentence at 
 - "guaranteed" (unless the same sentence says *not / never / no* guarantee)
 - "best fund" / "best money market fund" (unless the same sentence says "by yield")
 
+Text inside an element marked `data-third-party` (the Wire's live publisher headlines, `components/data/WireList.tsx`)
+is left out of the copy check: it is other publishers' words, it changes every few minutes, and a headline there once
+turned `main` red for one run (31 Dec 2026). Mark only quoted third-party text this way, never our own copy.
+
 The limits are in `LIMITS` at the top of the script.
 
 ## Run it locally

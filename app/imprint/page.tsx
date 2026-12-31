@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function ImprintPage() {
   return (
-    <ProsePage crumbs={[{ href: "/", label: "Home" }, { label: "Imprint" }]} kicker="Legal" title="Publisher notice">
+    <ProsePage share={false} crumbs={[{ href: "/", label: "Home" }, { label: "Imprint" }]} kicker="Legal" title="Publisher notice">
       <p>
         <strong>{site.legalName}</strong> ({site.name}) is published from Nairobi, Kenya, by{" "}
         <a href={site.houseUrl} target="_blank" rel="noopener noreferrer">

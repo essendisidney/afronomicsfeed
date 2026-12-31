@@ -81,7 +81,7 @@ export function PilotForm({ siteUrl, localPricing = false }: { siteUrl: string; 
           <span className={label}>Local-institution price for *</span>
           <select required name="country" defaultValue="" className={field}>
             <option value="" disabled>
-              Choose the country your institution is incorporated in
+              Choose the country of incorporation
             </option>
             {localInstitutionPrices.map((p) => (
               <option key={p.id} value={p.id}>

@@ -17,7 +17,8 @@ export function WireList({
     return <EmptyNote>No publisher headlines in this window. The wire refreshes every 15 minutes.</EmptyNote>;
   }
   return (
-    <ul className="divide-y divide-rule">
+    // data-third-party: the headlines are the publishers' words, not ours, so the site QA copy rules skip them (docs/qa.md).
+    <ul className="divide-y divide-rule" data-third-party="wire">
       {items.map((item) => (
         <li key={item.id} className={compact ? "py-2.5" : "py-3.5"}>
           <a

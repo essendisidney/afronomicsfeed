@@ -79,7 +79,8 @@ export default function LearnPage() {
         ))}
       </nav>
 
-      <section className="grid gap-6 lg:grid-cols-2">
+      {/* items-start: a one-lesson track (Borrowing) no longer stretches into a mostly empty box beside a four-lesson one. */}
+      <section className="grid items-start gap-6 lg:grid-cols-2">
         {tracks.map((track) => (
           <div key={track.title} className="rounded-2xl border border-rule bg-surface px-5 py-5">
             <p className="text-[13px] font-semibold text-forest">{track.note}</p>

@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function CookiesPage() {
   return (
-    <ProsePage crumbs={[{ href: "/", label: "Home" }, { href: "/legal/privacy", label: "Legal" }, { label: "Cookies" }]} kicker="Legal" title="Cookies">
+    <ProsePage share={false} crumbs={[{ href: "/", label: "Home" }, { href: "/legal/privacy", label: "Legal" }, { label: "Cookies" }]} kicker="Legal" title="Cookies">
       <p>Afronomics does not use advertising or cross-site tracking cookies.</p>
       <ul>
         <li>

@@ -18,6 +18,10 @@ export function LoanCalculator({ bankAverage, lang }: { bankAverage: number | nu
   const m = Math.max(1, Math.round(months));
   const r = reducing(amount, rate, m);
   const f = flat(amount, rate, m);
+  const rows = [
+    { label: labels.reducing, payment: r.payment, interest: r.interest, repaid: amount + r.interest },
+    { label: labels.flat, payment: f.payment, interest: f.interest, repaid: amount + f.interest },
+  ];
   const equivalent = amount > 0 && rate > 0 ? flatAsReducing(amount, rate, m) : 0;
   const shareLang = lang ?? "en";
   const t = shareUi[shareLang];
@@ -40,7 +44,29 @@ export function LoanCalculator({ bankAverage, lang }: { bankAverage: number | nu
           <input type="number" min={1} max={360} value={months} onChange={(e) => setMonths(Math.min(360, Math.max(1, Number(e.target.value))))} className="mt-1 w-full rounded-xl border border-rule bg-paper px-3 py-2 text-[15px] text-ink" />
         </label>
       </div>
-      <div role="region" aria-label={t.loanTitle} tabIndex={0} className="mt-5 overflow-x-auto" aria-live="polite">
+      {/* Phones: one block per method, its three figures side by side, in whole units. As a four-column table the total interest and the
+          total repaid (the figures the lesson tells readers to ask for) sat off-screen at 390px. */}
+      <div className="mt-5 space-y-3 sm:hidden" aria-live="polite">
+        <p className="text-[12px] font-semibold text-muted">{labels.ifCharged(rate.toFixed(2))}</p>
+        {rows.map((row) => (
+          <div key={row.label}>
+            <p className="text-[14px] font-medium text-ink">{row.label}</p>
+            <dl className="mt-1 grid grid-cols-3 gap-px overflow-hidden rounded-xl bg-rule">
+              {[
+                { k: labels.monthly, v: row.payment },
+                { k: labels.totalInterest, v: row.interest, strong: true },
+                { k: labels.totalRepaid, v: row.repaid },
+              ].map((x) => (
+                <div key={x.k} className="flex flex-col justify-between bg-paper-2 px-2.5 py-2">
+                  <dt className="text-[11px] leading-4 text-muted">{x.k}</dt>
+                  <dd className={`mt-0.5 text-[14px] tabular-nums text-ink [overflow-wrap:anywhere] ${x.strong ? "font-semibold" : ""}`}>{whole(x.v)}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        ))}
+      </div>
+      <div role="region" aria-label={t.loanTitle} tabIndex={0} className="mt-5 hidden overflow-x-auto sm:block" aria-live="polite">
         <table className="data-table">
           <thead>
             <tr>
@@ -51,18 +77,14 @@ export function LoanCalculator({ bankAverage, lang }: { bankAverage: number | nu
             </tr>
           </thead>
           <tbody>
-            <tr>
-              <td>{labels.reducing}</td>
-              <td className="text-right">{kes(r.payment)}</td>
-              <td className="text-right font-semibold">{kes(r.interest)}</td>
-              <td className="text-right">{kes(amount + r.interest)}</td>
-            </tr>
-            <tr>
-              <td>{labels.flat}</td>
-              <td className="text-right">{kes(f.payment)}</td>
-              <td className="text-right font-semibold">{kes(f.interest)}</td>
-              <td className="text-right">{kes(amount + f.interest)}</td>
-            </tr>
+            {rows.map((row) => (
+              <tr key={row.label}>
+                <td>{row.label}</td>
+                <td className="text-right">{kes(row.payment)}</td>
+                <td className="text-right font-semibold">{kes(row.interest)}</td>
+                <td className="text-right">{kes(row.repaid)}</td>
+              </tr>
+            ))}
           </tbody>
         </table>
       </div>

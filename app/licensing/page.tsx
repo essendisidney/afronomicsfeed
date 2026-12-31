@@ -178,7 +178,7 @@ export default function LicensingPage() {
       </section>
 
       <section className="mt-14">
-        <SectionTitle kicker="Licences" title="Licences" note="Buy at checkout, or ask for an invoice in USD or KES. Not sure yet? Start a free 30-day pilot on the frontier local-debt page." />
+        <SectionTitle kicker="Plans" title="Licences" note="Buy at checkout, or ask for an invoice in USD or KES. Not sure yet? Start a free 30-day pilot on the frontier local-debt page." />
         <div className="mt-6 grid gap-px overflow-hidden rounded-2xl border border-rule bg-rule md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           {tiers.map((tier) => (
             <div key={tier.name} className="flex flex-col bg-surface px-5 py-6">

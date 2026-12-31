@@ -351,8 +351,15 @@ function inPageChecks({ limits, variant, primary }) {
     out.description = document.querySelector('meta[name="description"]')?.getAttribute("content") ?? null;
     out.h1 = [...document.querySelectorAll("h1")].map((h) => (h.innerText || h.textContent || "").trim().slice(0, 80));
     out.imagesWithoutAlt = [...document.querySelectorAll("img:not([alt])")].map((img) => img.currentSrc || img.src || describe(img));
-    // Visible copy only (not scripts or JSON-LD), as readers see it.
+    // Visible copy only (not scripts or JSON-LD), as readers see it. Text marked data-third-party (the Wire: other
+    // publishers' live headlines) is not our claim and changes by the minute, so it is hidden while the copy is read;
+    // on 31 Dec 2026 one copy finding on /markets alone turned main red (run 52876263253) and was gone at the next run,
+    // with no change to the site in between.
+    const quoted = [...document.querySelectorAll("[data-third-party]")];
+    const display = quoted.map((el) => el.style.display);
+    quoted.forEach((el) => (el.style.display = "none"));
     out.text = document.body.innerText;
+    quoted.forEach((el, i) => (el.style.display = display[i]));
   }
   return out;
 }

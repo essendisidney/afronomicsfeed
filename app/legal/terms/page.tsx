@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <ProsePage crumbs={[{ href: "/", label: "Home" }, { label: "Terms" }]} kicker="Legal" title="Terms of use">
+    <ProsePage share={false} crumbs={[{ href: "/", label: "Home" }, { label: "Terms" }]} kicker="Legal" title="Terms of use">
       <h2>Using the site</h2>
       <p>
         You may read, share and cite Afronomics freely, with the credit “Source: Afronomics” and a link. The free API and CSV downloads are for

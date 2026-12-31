@@ -65,11 +65,12 @@ export function ChartTools({ chart }: { chart: ChartExport }) {
   }
 
   const btn =
-    "inline-flex min-h-11 items-center rounded-lg border border-rule bg-surface px-3 text-[13px] font-semibold text-ink hover:border-ink-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-accent)] disabled:opacity-60";
+    "inline-flex min-h-11 items-center justify-center rounded-lg border border-rule bg-surface px-3 text-[13px] font-semibold text-ink hover:border-ink-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-accent)] disabled:opacity-60";
 
   return (
     <div className="mt-3 border-t border-rule pt-3">
-      <div className="flex flex-wrap gap-2">
+      {/* Two by two on a phone: in one wrapping row "Share" fell alone onto a second line under the other three. */}
+      <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
         <button type="button" className={btn} disabled={busy} onClick={() => download("png")}>
           Download PNG
         </button>

@@ -27,7 +27,7 @@ import time
 import warnings
 from collections import Counter, defaultdict
 from datetime import date, datetime, timezone
-from urllib.parse import quote, urljoin
+from urllib.parse import quote, urljoin, urlsplit
 
 import requests
 
@@ -36,7 +36,8 @@ from bills_common import ROOT, UA  # noqa: E402
 
 warnings.filterwarnings("ignore")
 OUT = ROOT / "data" / "southafrica" / "bond_auctions.json"
-PAGE = "https://investor.treasury.gov.za/Debt%20Operations%20and%20Data/Historical%20Results/Fixed-rate%20bonds/"
+HOST = "investor.treasury.gov.za"
+PAGE = f"https://{HOST}/Debt%20Operations%20and%20Data/Historical%20Results/Fixed-rate%20bonds/"
 LABELS = {
     "auction date": "auction_date",
     "settlement date": "settlement_date",
@@ -72,7 +73,10 @@ def get(url: str) -> bytes:
 
 def workbook_urls(html: str) -> list[str]:
     found = re.findall(r'href="([^"]*Fixed-rate[^"]*\.xlsx?)"', html, flags=re.I)
-    return list(dict.fromkeys(quote(urljoin(PAGE, u.replace("&amp;", "&")), safe=":/%") for u in found))
+    urls = (quote(urljoin(PAGE, u.replace("&amp;", "&")), safe=":/%") for u in found)
+    # Only the Treasury's own workbooks: each URL is fetched and published as the rows' source link, so a link on the
+    # page to another host (or another scheme) is never followed or shown to readers.
+    return list(dict.fromkeys(u for u in urls if urlsplit(u).scheme == "https" and urlsplit(u).hostname == HOST))
 
 
 def sheets(content: bytes):

@@ -1521,6 +1521,42 @@
    "unit": "% a year",
    "check_source": "Reserve Bank of Malawi Treasury bill auction results (rbm.mw)",
    "check_date": "2027-02-05"
+  },
+  {
+   "id": "RC-2027-01-01-nigeria-4-percent-digital-tax-below-kenya-uganda-tanzania-1",
+   "receipt": "2027-01-01-nigeria-4-percent-digital-tax-below-kenya-uganda-tanzania",
+   "written_at": "2027-01-01T00:48:53Z",
+   "statement": "Kenya still taxes foreign digital sellers at an effective 3% or more of gross turnover after its 2027 Finance Act",
+   "measure": "Kenya's Significant Economic Presence Tax, effective rate on gross turnover (deemed profit share × rate), in force on 31 July 2027, %",
+   "comparator": ">=",
+   "threshold": 3,
+   "unit": "% of gross turnover",
+   "check_source": "Kenya Revenue Authority (kra.go.ke) and the Finance Act, 2027 as published on Kenya Law",
+   "check_date": "2027-07-31"
+  },
+  {
+   "id": "RC-2027-01-01-nigeria-4-percent-digital-tax-below-kenya-uganda-tanzania-2",
+   "receipt": "2027-01-01-nigeria-4-percent-digital-tax-below-kenya-uganda-tanzania",
+   "written_at": "2027-01-01T00:48:53Z",
+   "statement": "Mainland Tanzania's digital service tax is still 3% or more of turnover after its 2027 Finance Act",
+   "measure": "Tanzania's income tax rate on payments to non-resident providers of electronic services, in force on 31 July 2027, %",
+   "comparator": ">=",
+   "threshold": 3,
+   "unit": "% of turnover",
+   "check_source": "Tanzania Revenue Authority (tra.go.tz), Introduction of Income Tax and VAT on Electronic Services, and the Finance Act, 2027",
+   "check_date": "2027-07-31"
+  },
+  {
+   "id": "RC-2027-01-01-nigeria-4-percent-digital-tax-below-kenya-uganda-tanzania-3",
+   "receipt": "2027-01-01-nigeria-4-percent-digital-tax-below-kenya-uganda-tanzania",
+   "written_at": "2027-01-01T00:48:53Z",
+   "statement": "Nigeria's VAT rate is still no higher than 7.5% at the end of 2027",
+   "measure": "Nigeria's standard VAT rate in force on 31 December 2027, %",
+   "comparator": "<=",
+   "threshold": 7.5,
+   "unit": "%",
+   "check_source": "Nigeria Revenue Service (nrs.gov.ng) and the Nigeria Tax Act as amended",
+   "check_date": "2027-12-31"
   }
  ],
  "outcomes": [],

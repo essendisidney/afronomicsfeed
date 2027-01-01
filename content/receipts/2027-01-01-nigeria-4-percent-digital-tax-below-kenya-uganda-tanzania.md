@@ -14,7 +14,7 @@ labels:
   - Analysis
   - Opinion
 asOf: "2027-01-01"
-summary: "From today Nigeria taxes a foreign digital seller at not less than 4% of its Nigerian revenue where no tax is withheld. Add 7.5% VAT and, of every NGN 1,000 a household pays, at least NGN 106.98 goes to the state. Kenya takes KES 163.79, Mainland Tanzania TZS 177.97 and Uganda UGX 194.92. The rules, the arithmetic and three dated calls."
+summary: "From 1 January 2027 Nigeria taxes a foreign digital seller at not less than 4% of its Nigerian revenue where no tax is withheld. Add 7.5% VAT and, of every NGN 1,000 a household pays, at least NGN 106.98 goes to the state. Kenya takes KES 163.79, Mainland Tanzania TZS 177.97 and Uganda UGX 194.92. The rules, the arithmetic and three dated calls."
 desk: "Afronomics Africa Desk"
 disclosure: "Afronomics and its founder have no financial interest in this matter."
 sources:
@@ -93,7 +93,7 @@ followUps:
   - { date: "2027-07-31", what: "Kenya's, Uganda's and Tanzania's 2027 Finance Acts: did any of the three change its tax on foreign digital sellers?" }
   - { date: "2027-12-31", what: "Nigeria's VAT rate at year end, against 7.5%." }
 tiles:
-  - label: "Tax in every NGN 1,000 a Nigerian household pays a foreign digital service, from today"
+  - label: "Tax in every NGN 1,000 a Nigerian household pays a foreign digital service, from 1 January 2027"
     value: "NGN 106.98"
     note: "At least: 7.5% VAT plus the 4% minimum, where no tax is withheld"
     source: "Channels Television, Oyedele signs VAT Modification Order, two others as implementation begins Jan 1, 2027"
@@ -118,9 +118,9 @@ forYou:
 verify: []
 ---
 
-From today, a Nigerian household that pays **NGN 1,000** for a foreign streaming, cloud or app service hands at least **NGN 106.98** of it to the state.
+From 1 January 2027, a Nigerian household that pays **NGN 1,000** for a foreign streaming, cloud or app service hands at least **NGN 106.98** of it to the state.
 
-That is 7.5% VAT plus Nigeria's new minimum tax on foreign digital sellers, which took effect this morning: not less than 4% of their Nigerian revenue wherever no tax has been withheld. Nothing in the reports we read asks a household to withhold tax on a subscription, so for what households buy the minimum is the starting point.
+That is 7.5% VAT plus Nigeria's new minimum tax on foreign digital sellers, which took effect on 1 January 2027: not less than 4% of their Nigerian revenue wherever no tax has been withheld. Nothing in the reports we read asks a household to withhold tax on a subscription, so for what households buy the minimum is the starting point.
 
 It sounds like a lot. It is the lightest of four. In Kenya the same 1,000 carries **KES 163.79** of tax, in Mainland Tanzania **TZS 177.97**, and in Uganda **UGX 194.92**. Nigeria has joined Kenya, Uganda and Tanzania in taxing foreign platforms on what they sell, not on what they earn.
 

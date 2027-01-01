@@ -1485,6 +1485,78 @@
    "unit": "NGN trillion",
    "check_source": "Debt Management Office Nigeria (dmo.gov.ng), total public debt stock as at 30 June 2027",
    "check_date": "2027-10-31"
+  },
+  {
+   "id": "RC-2026-12-31-three-biggest-bill-falls-only-zambia-bids-more-1",
+   "receipt": "2026-12-31-three-biggest-bill-falls-only-zambia-bids-more",
+   "written_at": "2026-12-31T01:09:42Z",
+   "statement": "Bids at the Bank of Ghana's Treasury bill tenders held in January 2027 total less than the targets set for those tenders",
+   "measure": "Total 91-, 182- and 364-day bids tendered at all Bank of Ghana tenders held in January 2027, as % of the sum of their published targets",
+   "comparator": "<",
+   "threshold": 100,
+   "unit": "% of target",
+   "check_source": "Bank of Ghana tender results notices (bog.gov.gh)",
+   "check_date": "2027-02-05"
+  },
+  {
+   "id": "RC-2026-12-31-three-biggest-bill-falls-only-zambia-bids-more-2",
+   "receipt": "2026-12-31-three-biggest-bill-falls-only-zambia-bids-more",
+   "written_at": "2026-12-31T01:09:42Z",
+   "statement": "Bids at the Bank of Zambia's Treasury bill tenders held in January 2027 total more than the amount offered",
+   "measure": "Total bids (face value) at all Bank of Zambia Treasury bill tenders held in January 2027, as % of the total amount offered",
+   "comparator": ">",
+   "threshold": 100,
+   "unit": "% of amount offered",
+   "check_source": "Bank of Zambia Treasury bill auction results (boz.zm)",
+   "check_date": "2027-02-05"
+  },
+  {
+   "id": "RC-2026-12-31-three-biggest-bill-falls-only-zambia-bids-more-3",
+   "receipt": "2026-12-31-three-biggest-bill-falls-only-zambia-bids-more",
+   "written_at": "2026-12-31T01:09:42Z",
+   "statement": "Malawi's 364-day Treasury bill still clears at 16.00% at the last Reserve Bank of Malawi auction of January 2027",
+   "measure": "Average yield on the 364-day bill at the last Reserve Bank of Malawi Treasury bill auction held in January 2027, % a year",
+   "comparator": "is",
+   "threshold": 16,
+   "unit": "% a year",
+   "check_source": "Reserve Bank of Malawi Treasury bill auction results (rbm.mw)",
+   "check_date": "2027-02-05"
+  },
+  {
+   "id": "RC-2027-01-01-nigeria-4-percent-digital-tax-below-kenya-uganda-tanzania-1",
+   "receipt": "2027-01-01-nigeria-4-percent-digital-tax-below-kenya-uganda-tanzania",
+   "written_at": "2027-01-01T00:48:53Z",
+   "statement": "Kenya still taxes foreign digital sellers at an effective 3% or more of gross turnover after its 2027 Finance Act",
+   "measure": "Kenya's Significant Economic Presence Tax, effective rate on gross turnover (deemed profit share × rate), in force on 31 July 2027, %",
+   "comparator": ">=",
+   "threshold": 3,
+   "unit": "% of gross turnover",
+   "check_source": "Kenya Revenue Authority (kra.go.ke) and the Finance Act, 2027 as published on Kenya Law",
+   "check_date": "2027-07-31"
+  },
+  {
+   "id": "RC-2027-01-01-nigeria-4-percent-digital-tax-below-kenya-uganda-tanzania-2",
+   "receipt": "2027-01-01-nigeria-4-percent-digital-tax-below-kenya-uganda-tanzania",
+   "written_at": "2027-01-01T00:48:53Z",
+   "statement": "Mainland Tanzania's digital service tax is still 3% or more of turnover after its 2027 Finance Act",
+   "measure": "Tanzania's income tax rate on payments to non-resident providers of electronic services, in force on 31 July 2027, %",
+   "comparator": ">=",
+   "threshold": 3,
+   "unit": "% of turnover",
+   "check_source": "Tanzania Revenue Authority (tra.go.tz), Introduction of Income Tax and VAT on Electronic Services, and the Finance Act, 2027",
+   "check_date": "2027-07-31"
+  },
+  {
+   "id": "RC-2027-01-01-nigeria-4-percent-digital-tax-below-kenya-uganda-tanzania-3",
+   "receipt": "2027-01-01-nigeria-4-percent-digital-tax-below-kenya-uganda-tanzania",
+   "written_at": "2027-01-01T00:48:53Z",
+   "statement": "Nigeria's VAT rate is still no higher than 7.5% at the end of 2027",
+   "measure": "Nigeria's standard VAT rate in force on 31 December 2027, %",
+   "comparator": "<=",
+   "threshold": 7.5,
+   "unit": "%",
+   "check_source": "Nigeria Revenue Service (nrs.gov.ng) and the Nigeria Tax Act as amended",
+   "check_date": "2027-12-31"
   }
  ],
  "outcomes": [],

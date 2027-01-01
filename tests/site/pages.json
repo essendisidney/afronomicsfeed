@@ -79,6 +79,7 @@
     "/thank-you",
     "/data/inflation",
     "/learn",
+    "/lite",
     { "path": "/qa-this-page-does-not-exist", "status": 404, "label": "404 page" }
   ]
 }

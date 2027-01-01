@@ -25,7 +25,7 @@
  },
  "overall": {
   "timed": 56,
-  "results": 143,
+  "results": 144,
   "p50_h": 6.1,
   "p90_h": 20.8
  },
@@ -166,7 +166,7 @@
    "kind": "bonds",
    "market": "egypt",
    "name": "Egypt",
-   "results": 11,
+   "results": 12,
    "timed": 0,
    "p50_h": null,
    "p90_h": null,
@@ -230,6 +230,15 @@
   }
  ],
  "results": [
+  {
+   "key": "bonds:egypt:2026-12-31",
+   "kind": "bonds",
+   "market": "egypt",
+   "date": "2026-12-31",
+   "first_seen_at": "2026-12-31T19:52:14+00:00",
+   "published_at": null,
+   "published_how": null
+  },
   {
    "key": "bonds:morocco:2026-12-29",
    "kind": "bonds",
@@ -1574,5 +1583,5 @@
    "published_how": null
   }
  ],
- "updated_at": "2026-12-29T21:21:37+00:00"
+ "updated_at": "2026-12-31T19:56:08+00:00"
 }

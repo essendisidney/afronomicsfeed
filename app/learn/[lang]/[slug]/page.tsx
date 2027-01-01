@@ -51,7 +51,8 @@ export default async function LearnLessonPage({ params }: { params: Promise<{ la
                   <a href={s.url} target="_blank" rel="noopener noreferrer" className="text-forest underline underline-offset-2">
                     {s.name}
                   </a>{" "}
-                  <span className="text-muted">· {s.date}</span>
+                  {/* A raw ISO date read "-2026 05-10" inside the Arabic lessons (right-to-left); dated in the lesson's language. */}
+                  <span className="text-muted">· <bdi>{/^\d{4}-\d{2}-\d{2}$/.test(s.date) ? dateFmt(lang).format(new Date(s.date)) : s.date}</bdi></span>
                 </li>
               ))}
             </ul>

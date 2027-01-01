@@ -133,6 +133,8 @@ const nextConfig: NextConfig = {
     return [
       // Short addresses for sharing by word of mouth and on WhatsApp.
       { source: "/pay", destination: "/rates/what-readers-paid", permanent: false },
+      // A prospect told "afronomicsfeed.com/pilot" got the 404 page; the pilot form lives on the frontier local-debt page.
+      { source: "/pilot", destination: "/data/frontier-local-debt?from=short-pilot#pilot", permanent: false },
       ...legacy.map(([source, destination]) => ({ source, destination, permanent: true })),
       ...parked.map(([source, destination]) => ({ source, destination, permanent: true })),
     ];

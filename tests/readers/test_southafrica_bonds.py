@@ -56,3 +56,17 @@ def test_dates_outside_the_workbooks_year_are_refused():
 def test_bond_names():
     assert [za.bond_name(v) for v in ("R'186", "186", 186.0, "R2037", None)] == ["R186", "R186", "R186", "R2037", None]
     assert za.iso(datetime(2026, 4, 7)) == za.iso("7 April 2026") == "2026-04-07"
+
+
+def test_only_the_treasurys_own_workbooks_are_followed():
+    html = (
+        '<a href="Fixed-rate%20bond%20auctions%20-%202026-27.xlsx">new</a>'
+        '<a href="/Debt/Fixed-rate bond auctions - 2013-14.xls">old</a>'
+        '<a href="https://evil.example/Fixed-rate%20bonds.xlsx">other host</a>'
+        '<a href="http://investor.treasury.gov.za/Fixed-rate.xlsx">plain http</a>'
+        '<a href="javascript:alert(1)//Fixed-rate.xlsx">script</a>'
+        '<a href="//investor.treasury.gov.za.evil.example/Fixed-rate.xlsx">look-alike</a>'
+    )
+    urls = za.workbook_urls(html)
+    assert len(urls) == 2
+    assert all(u.startswith("https://investor.treasury.gov.za/") for u in urls)

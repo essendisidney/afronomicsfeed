@@ -1559,6 +1559,87 @@
    "check_date": "2027-12-31"
   }
  ],
- "outcomes": [],
+ "outcomes": [
+  {
+   "call": "RC-2026-10-14-quickmart-ipo-1",
+   "value": "yes",
+   "source_url": "https://businessdailyafrica.com/bd/markets/capital-markets/quickmart-investors-gain-sh5-6bn-on-first-day-of-trading-5668900",
+   "quote": "Thursday, November 12, 2026: first day of trading; applications Sh18.41 billion against a Sh15 billion IPO (Bizna Kenya), 122.73% of the offer, above the 75% minimum",
+   "recorded_at": "2027-01-02T01:05:00Z",
+   "recorded_by": "Afronomics Markets Desk"
+  },
+  {
+   "call": "RC-2026-10-14-quickmart-ipo-2",
+   "value": 122.73,
+   "source_url": "https://biznakenya.com/quickmart-shares-rise-18-7pc-in-strong-nse-debut/",
+   "quote": "Applications totalled Sh18.41 billion against a Sh15 billion IPO: 18.41 / 15 = 122.73%",
+   "recorded_at": "2027-01-02T01:05:00Z",
+   "recorded_by": "Afronomics Markets Desk"
+  },
+  {
+   "call": "RC-2026-10-14-quickmart-ipo-3",
+   "value": 8.9,
+   "source_url": "https://businessdailyafrica.com/bd/markets/capital-markets/quickmart-investors-gain-sh5-6bn-on-first-day-of-trading-5668900",
+   "quote": "closed the first day at an average of Sh8.90 a unit (also Bizna Kenya: Sh8.90, gaining 18.7 per cent)",
+   "recorded_at": "2027-01-02T01:05:00Z",
+   "recorded_by": "Afronomics Markets Desk"
+  },
+  {
+   "call": "RC-2026-10-15-dangote-refinery-ipo-1",
+   "value": 8.44,
+   "source_url": "https://biznakenya.com/dangote-kenya-gdr-offer-allotted-set-nse-listing/",
+   "quote": "allocation of 157,783,940 GDRs at KES 53.50; all valid applications fully allotted: 157,783,940 x 53.50 = KES 8.44bn (Proshare: investment value of approximately KSh8.44bn)",
+   "recorded_at": "2027-01-02T01:05:00Z",
+   "recorded_by": "Afronomics Markets Desk"
+  },
+  {
+   "call": "RC-2026-10-15-dangote-refinery-ipo-2",
+   "value": "yes",
+   "source_url": "https://proshare.co/articles/dangote-refinery-gdrs-listed-on-nairobi-securities-exchange-extending-cross-border-investor-access-to-kenya",
+   "quote": "The ordinary shares listed on the Nigerian Exchange on December 1, 2026, under the ticker DANGREF (also Legit.ng: debut on the NGX on December 1, 2026)",
+   "recorded_at": "2027-01-02T01:05:00Z",
+   "recorded_by": "Afronomics Markets Desk"
+  },
+  {
+   "call": "RC-2026-10-15-dangote-refinery-ipo-3",
+   "value": "yes",
+   "source_url": "https://proshare.co/articles/dangote-refinery-gdrs-listed-on-nairobi-securities-exchange-extending-cross-border-investor-access-to-kenya",
+   "quote": "Trading in the GDRs commenced on December 1, 2026",
+   "recorded_at": "2027-01-02T01:05:00Z",
+   "recorded_by": "Afronomics Markets Desk"
+  },
+  {
+   "call": "RC-2026-12-03-december-bond-long-money-1",
+   "value": 12.79,
+   "source_url": "https://centralbank.go.ke/wp-content/uploads/documents/Weekly-CBK-Bulletin-December-18-2026.pdf",
+   "quote": "Table 5, 9-Dec-26 RE-OPEN FXD1/2020/015: Amount offered 30,000.00; Bids received 57,649.67; Amount Accepted 45,644.19; Average interest Rate (%) 12.79",
+   "recorded_at": "2027-01-02T01:05:00Z",
+   "recorded_by": "Afronomics Markets Desk"
+  },
+  {
+   "call": "RC-2026-12-03-december-bond-long-money-2",
+   "value": 12.79,
+   "source_url": "https://centralbank.go.ke/wp-content/uploads/documents/Weekly-CBK-Bulletin-December-18-2026.pdf",
+   "quote": "Table 5, 9-Dec-26 RE-OPEN FXD1/2020/015: Amount offered 30,000.00; Bids received 57,649.67; Amount Accepted 45,644.19; Average interest Rate (%) 12.79",
+   "recorded_at": "2027-01-02T01:05:00Z",
+   "recorded_by": "Afronomics Markets Desk"
+  },
+  {
+   "call": "RC-2026-12-03-december-bond-long-money-3",
+   "value": 45644.19,
+   "source_url": "https://centralbank.go.ke/wp-content/uploads/documents/Weekly-CBK-Bulletin-December-18-2026.pdf",
+   "quote": "Table 5, 9-Dec-26 RE-OPEN FXD1/2020/015: Amount offered 30,000.00; Bids received 57,649.67; Amount Accepted 45,644.19; Average interest Rate (%) 12.79",
+   "recorded_at": "2027-01-02T01:05:00Z",
+   "recorded_by": "Afronomics Markets Desk"
+  },
+  {
+   "call": "RC-2026-12-06-egypt-one-year-bill-26-35-2",
+   "value": 20.0,
+   "source_url": "https://english.ahram.org.eg/News/586140.aspx",
+   "quote": "kept its key interest rates unchanged at its final MPC meeting of 2026 (17 December 2026): overnight deposit rate 20 percent, overnight lending rate 21 percent",
+   "recorded_at": "2027-01-02T01:05:00Z",
+   "recorded_by": "Afronomics Markets Desk"
+  }
+ ],
  "not_recorded": []
 }

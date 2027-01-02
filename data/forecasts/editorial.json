@@ -1557,6 +1557,42 @@
    "unit": "%",
    "check_source": "Nigeria Revenue Service (nrs.gov.ng) and the Nigeria Tax Act as amended",
    "check_date": "2027-12-31"
+  },
+  {
+   "id": "RC-2027-01-02-our-calls-graded-nine-held-one-missed-three-owed-1",
+   "receipt": "2027-01-02-our-calls-graded-nine-held-one-missed-three-owed",
+   "written_at": "2027-01-02T01:26:43Z",
+   "statement": "FXD1/2019/015 sells in the auction of 6 January 2027 at a lower rate than the 12.79% FXD1/2020/015 fetched on 9 December 2026",
+   "measure": "Weighted average rate of accepted bids for FXD1/2019/015, CBK Treasury bond results for the issue dated 11 January 2027, %",
+   "comparator": "<",
+   "threshold": 12.79,
+   "unit": "%",
+   "check_source": "Central Bank of Kenya, Treasury bond results for FXD1/2019/015, FXD1/2019/020 and FXD1/2026/030 dated 11 January 2027, or the CBK Weekly Bulletin that carries them",
+   "check_date": "2027-01-15"
+  },
+  {
+   "id": "RC-2027-01-02-our-calls-graded-nine-held-one-missed-three-owed-2",
+   "receipt": "2027-01-02-our-calls-graded-nine-held-one-missed-three-owed",
+   "written_at": "2027-01-02T01:26:43Z",
+   "statement": "The CBK accepts less than the KES 70bn offered across the three bonds dated 11 January 2027",
+   "measure": "Total amount accepted for FXD1/2019/015, FXD1/2019/020 and FXD1/2026/030 dated 11 January 2027, KES m",
+   "comparator": "<",
+   "threshold": 70000,
+   "unit": "KES m",
+   "check_source": "Central Bank of Kenya, Treasury bond results dated 11 January 2027, or the CBK Weekly Bulletin that carries them",
+   "check_date": "2027-01-15"
+  },
+  {
+   "id": "RC-2027-01-02-our-calls-graded-nine-held-one-missed-three-owed-3",
+   "receipt": "2027-01-02-our-calls-graded-nine-held-one-missed-three-owed",
+   "written_at": "2027-01-02T01:26:43Z",
+   "statement": "All three calls we could not grade on 2 January 2027 have an outcome on our public ledger by 31 January 2027",
+   "measure": "Number of the calls RC-2026-10-24-diaspora-remittances-fall-1, RC-2026-10-24-pending-bills-1 and RC-2026-10-24-pending-bills-2 with no outcome in data/forecasts/editorial.json on 31 January 2027",
+   "comparator": "<=",
+   "threshold": 0,
+   "unit": "calls",
+   "check_source": "Afronomics editorial calls ledger, data/forecasts/editorial.json on GitHub (essendisidney/afronomicsfeed), as it stands on 31 January 2027",
+   "check_date": "2027-01-31"
   }
  ],
  "outcomes": [

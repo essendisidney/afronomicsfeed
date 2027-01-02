@@ -161,7 +161,7 @@ Today is a lesson as much as a Receipt. The way to read any forecaster's record,
 
 ## History
 
-(Facts) This is the first time the desk has graded its own calls. The ledger in `data/forecasts/editorial.json` is public on GitHub, records each call when its Receipt is published, and adds each outcome once, with the link and the quoted figure. A wrong call is never edited; a correction would be a new call.
+(Facts) This is the first time the desk has graded its own calls. Our calls ledger is public on GitHub, records each call when its Receipt is published, and adds each outcome once, with the link and the quoted figure. A wrong call is never edited; a correction would be a new call.
 
 (Analysis) The miss has a shape. Every other call asked whether an event would happen, or where an official rate would land. The first-day close asked what buyers would pay for a new share on its first afternoon, and they paid 18.67% over the offer price. That is the kind of number a desk should call with a wider band, or not at all.
 
@@ -200,7 +200,7 @@ If the three ungraded calls all hold when we open their tables, the record is tw
 
 ### The outcomes as recorded on the ledger
 
-Each graded call now carries an outcome in `data/forecasts/editorial.json`: the value, the link opened and the words or table cell quoted. The three ungraded calls carry none until the documents are opened.
+Each graded call now carries an outcome on the public ledger: the value, the link opened and the words or table cell quoted. The three ungraded calls carry none until the documents are opened.
 
 ### Trackers
 
